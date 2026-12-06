@@ -19,5 +19,9 @@ These are free-license stock photos from Unsplash, used under the Unsplash Licen
 | summer-friends.webp | Edward Lawrence | https://unsplash.com/photos/Wo0t0XMxF_k |
 | kitchen-doorway.webp | Patrick Marion | https://unsplash.com/photos/dJ2W7tb21q8 |
 | grill-friends.webp | Land O'Lakes, Inc. | https://unsplash.com/photos/KORnu0JAWDI |
+| outdoor-long-table.webp | Patty Zavala | https://unsplash.com/photos/s3CrWglL_Uw |
+| string-lights-table.webp | Matthew Buchanan | https://unsplash.com/photos/Xaz9hnAl7qg |
+| table-setting.webp | Annie Spratt | https://unsplash.com/photos/TQSB-suJu1k |
+| passing-dishes.webp | Dan DeAlmeida | https://unsplash.com/photos/4aM_QE-HRLw |
 
 Two photos (grandfather-kitchen and grill-friends) were uploaded by a brand account (Land O'Lakes). They're under the same free license and show no branding, but swap them out first if that's a concern.

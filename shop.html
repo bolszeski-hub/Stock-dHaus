@@ -11,12 +11,12 @@
 <meta property="og:description" content="What are you cooking for? Shop by occasion or by cut. Every cut comes with its papers; members save on every order.">
 <meta property="og:image" content="https://stockd-haus.vercel.app/images/people/long-table-friends.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F4F0E8">
+<meta name="theme-color" content="#FAF8F3">
 <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -24,20 +24,20 @@
 
 <main>
 
-<section class="opener" aria-labelledby="shop-title">
-<div class="wrap cols cols--7-5 cols--end">
-<div>
-<h1 id="shop-title" class="h1">What are you <em>cooking for?</em></h1>
+<section class="split" aria-labelledby="shop-title">
+<div class="split-media"><img src="images/people/table-setting.webp" alt="" width="1400" height="2104" fetchpriority="high" style="object-position: center 60%"><p class="credit">Stand-in photo: Annie Spratt / Unsplash</p></div>
+<div class="split-text">
+<p class="eyebrow">Shop</p>
+<h1 id="shop-title" class="h1 caps">What <em>are you</em> cooking <em>for?</em></h1>
 <p class="lede" id="shop-line">Start with the occasion, or go straight to the cut. Every cut comes with its papers, and members save on every order.</p>
-</div>
-<div class="small muted">
+<div class="small muted" style="margin-top: 28px">
 <p>Ships Monday to Wednesday from Atlanta.</p>
 <p>Arrives frozen or partially frozen, or we replace it.</p>
 </div>
 </div>
 </section>
 
-<section class="band band--flush-top" aria-label="Products">
+<section class="band" aria-label="Products" style="padding-top: clamp(56px, 7vw, 96px)">
 <div class="wrap">
 <div id="brand-note" hidden style="margin-bottom: 40px"></div>
 <div class="chips" role="group" aria-label="Shop by" style="margin-bottom: 14px">
@@ -95,10 +95,9 @@
     } else {
       chips.innerHTML = chip('occasion', '', 'Every occasion') + S.occasions.map(function (o) { return chip('occasion', o.id, o.name); }).join('');
       var o = S.occasions.find(function (x) { return x.id === state.occasion; });
-      occ.innerHTML = o ? '<div class="occasion-intro"><p class="kicker">' + o.when + '</p><h2 class="h2">' + o.name + '.</h2><p class="muted">' + S.esc(o.line) + ' <a href="table.html#rituals">The rituals</a></p></div>'
-        : state.q || state.brand ? '' : '<ul class="seasons" style="margin-top: 28px">' + S.occasions.map(function (x) {
-          return '<li class="season is-in">' + S.img(x.photo, x.alt) + '<div class="season-body"><p class="season-when">' + x.when + '</p><h2 class="h3"><a href="shop.html?occasion=' + x.id + '" data-occ="' + x.id + '">' + x.name + '</a></h2><p>' + S.esc(x.line) + '</p></div></li>';
-        }).join('') + '</ul><p class="credit">Stand-in photos: ' + S.occasions.map(function () { return S.esc(S.PHOTOS[x.photo][0]); }).join(', ') + ' / Unsplash.</p>';
+      occ.innerHTML = o ? '<div class="occasion-intro"><p class="eyebrow">' + o.when + '</p><h2 class="h2">' + o.name + '.</h2><p class="muted">' + S.esc(o.line) + ' <a href="table.html#rituals">The rituals</a></p></div>'
+        : state.q || state.brand ? '' : '<ul class="seasons" style="margin-top: 28px">' + S.occasions.map(function (x) { return S.seasonTile(x, { occ: true, still: true, tag: 'See what to cook', h: 2 }); }).join('') +
+          '</ul><p class="credit">' + S.seasonCredit(S.occasions) + '</p>';
     }
     var brand = S.brand(state.brand), note = document.getElementById('brand-note');
     note.hidden = !brand;

@@ -65,7 +65,11 @@
     'frying-pan': ['Kevin McCutcheon', 'APDMfLHZiRA', 1400, 1847],
     'summer-friends': ['Edward Lawrence', 'Wo0t0XMxF_k', 1400, 2100],
     'kitchen-doorway': ['Patrick Marion', 'dJ2W7tb21q8', 1400, 933],
-    'grill-friends': ["Land O'Lakes, Inc.", 'KORnu0JAWDI', 1600, 1067]
+    'grill-friends': ["Land O'Lakes, Inc.", 'KORnu0JAWDI', 1600, 1067],
+    'outdoor-long-table': ['Patty Zavala', 's3CrWglL_Uw', 2000, 1333],
+    'string-lights-table': ['Matthew Buchanan', 'Xaz9hnAl7qg', 2000, 1328],
+    'table-setting': ['Annie Spratt', 'TQSB-suJu1k', 1400, 2104],
+    'passing-dishes': ['Dan DeAlmeida', '4aM_QE-HRLw', 2000, 1333]
   };
   S.credit = function (key) {
     var c = S.PHOTOS[key];
@@ -138,6 +142,19 @@
     return '<svg class="table-svg" viewBox="0 0 590 230" role="img" aria-label="A long table set for ' + seats + ', with one more place set at the end">' +
       '<rect class="tbl" x="40" y="78" width="420" height="74" rx="6"/>' + out +
       '<text x="552" y="96">+1</text></svg>';
+  };
+
+  // ---------- season tile: photo, words and a small label ----------
+  S.seasonTile = function (o, opts) {
+    opts = opts || {};
+    var href = o.href || 'shop.html?occasion=' + o.id;
+    var h = opts.h || 3;
+    return '<li class="season"' + (opts.still ? '' : ' data-reveal') + '>' + S.img(o.photo, o.alt) +
+      '<div class="season-body"><p class="season-when">' + o.when + '</p><h' + h + ' class="h3"><a href="' + href + '"' + (opts.occ ? ' data-occ="' + o.id + '"' : '') + '>' + o.name + '</a></h' + h + '>' +
+      '<p>' + S.esc(o.line) + '</p><span class="tag" aria-hidden="true">' + (o.tag || opts.tag || 'Shop the table') + '</span></div></li>';
+  };
+  S.seasonCredit = function (list) {
+    return 'Stand-in photos: ' + list.map(function (o) { return S.esc(S.PHOTOS[o.photo][0]); }).join(', ') + ' / Unsplash.';
   };
 
   // ---------- shipping ----------
@@ -289,15 +306,18 @@
     '<span class="ann-short">Ships Mon–Wed from ' + set.warehouse + '. Arrives frozen, or we replace it.</span> <a href="shipping.html">How it works</a>';
   var header = document.createElement('header');
   header.className = 'site-header';
-  header.innerHTML = '<div class="wrap">' +
-    '<a class="wordmark" href="index.html" aria-label="Stock\'dHaus, home">' + WORDMARK + '</a>' +
-    '<nav id="site-nav" class="nav" aria-label="Main">' + nav.map(function (n) { return link(n); }).join('') + extra.map(function (n, i) { return link(n, 'nav-extra' + (i === 0 ? ' first' : '')); }).join('') + '</nav>' +
-    '<div class="header-tools">' +
-    '<button class="icon-btn" type="button" data-open-search aria-label="Search">' + ICON.search + '</button>' +
-    '<a class="icon-btn" href="account.html" aria-label="Member account">' + ICON.account + '</a>' +
-    '<button class="icon-btn" type="button" data-open-cart aria-label="Your order">' + ICON.cart + '<span class="cart-count" hidden>0</span></button>' +
+  header.innerHTML = '<div class="wrap header-row">' +
+    '<div class="header-left">' +
     '<button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">' + ICON.menu + '</button>' +
-    '</div></div>';
+    '<button class="icon-btn" type="button" data-open-search aria-label="Search">' + ICON.search + '</button>' +
+    '</div>' +
+    '<a class="wordmark" href="index.html" aria-label="Stock\'dHaus, home">' + WORDMARK + '</a>' +
+    '<div class="header-tools">' +
+    '<a class="icon-btn hide-sm" href="account.html" aria-label="Member account">' + ICON.account + '</a>' +
+    '<button class="icon-btn" type="button" data-open-cart aria-label="Your order">' + ICON.cart + '<span class="cart-count" hidden>0</span></button>' +
+    '</div>' +
+    '<nav id="site-nav" class="nav" aria-label="Main">' + nav.map(function (n) { return link(n); }).join('') + extra.map(function (n, i) { return link(n, 'nav-extra' + (i === 0 ? ' first' : '')); }).join('') + '</nav>' +
+    '</div>';
   document.body.prepend(header);
   document.body.prepend(announce);
   document.body.prepend(skip);
@@ -305,22 +325,33 @@
   var main = document.querySelector('main');
   if (main && !main.id) main.id = 'main';
 
+  // On pages that open with a full-bleed photo, the header sits on the photo until you scroll.
+  var hasHero = !!(main && main.firstElementChild && main.firstElementChild.classList.contains('hero'));
+  document.body.classList.toggle('has-hero', hasHero);
+  function measure() { document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px'); }
+  function onScroll() { header.classList.toggle('is-solid', window.scrollY > 24); }
+  measure(); onScroll();
+  window.addEventListener('resize', measure);
+  window.addEventListener('scroll', onScroll, { passive: true });
+
   var footer = document.createElement('footer');
   footer.className = 'site-footer';
-  footer.innerHTML = '<div class="wrap">' +
-    '<div class="footer-close">' +
-    '<p class="display">Gather <em>well.</em></p>' +
-    '<div><p>The Thursday note: one cut, one way to cook it, and one question for the table. In your inbox before the weekend.</p>' +
-    '<form class="inline-form" data-signup style="margin-top: 18px"><label class="visually-hidden" for="news-email">Email address</label>' +
-    '<input class="input" id="news-email" type="email" autocomplete="email" placeholder="Your email" required><button class="btn" type="submit">Send me the note</button></form></div>' +
-    '</div>' +
+  footer.innerHTML = '<section class="photo-band footer-note" aria-labelledby="note-title">' + S.img('candlelit', '') +
+    '<div class="wrap"><p class="eyebrow">The Thursday note</p>' +
+    '<h2 id="note-title" class="h2 caps">Gather <em>well</em></h2>' +
+    '<p class="lede">One cut, one way to cook it and one question for the table, in your inbox before the weekend.</p>' +
+    '<form class="inline-form" data-signup><label class="visually-hidden" for="news-email">Email address</label>' +
+    '<input class="input" id="news-email" type="email" autocomplete="email" placeholder="Your email" required><button class="btn btn--light" type="submit">Send me the note</button></form>' +
+    '</div><p class="hero-credit">' + S.credit('candlelit') + '</p></section>' +
+    '<div class="wrap">' +
     '<div class="footer-cols">' +
-    '<div class="footer-about"><p class="wordmark">' + WORDMARK + '</p><p>Cook for your people. Good beef and a reason to set the table, for home cooks across the Southeast. From the people at Stock\'d Up.</p></div>' +
+    '<div class="footer-about"><h2>Stock\'dHaus</h2><p>Cook for your people. Good beef and a reason to set the table, for home cooks across the Southeast. From the people at Stock\'d Up.</p></div>' +
     '<div><h2>Shop</h2><a href="shop.html">Everything</a><a href="shop.html?view=occasion">By occasion</a><a href="table.html#kits">Room for One More</a><a href="gifting.html">Gifting</a></div>' +
     '<div><h2>The table</h2><a href="table.html">The Table</a><a href="table.html#rituals">The rituals</a><a href="gatherings.html">Gatherings</a><a href="table.html#notes">Cooking notes</a></div>' +
     '<div><h2>Members</h2><a href="membership.html">Membership</a><a href="account.html">Your account</a><a href="faq.html#auto-renewal">Auto-renewal terms</a></div>' +
     '<div><h2>Help</h2><a href="shipping.html">Shipping & Guarantee</a><a href="label.html">Reading the label</a><a href="faq.html">FAQ</a><a href="our-story.html">Our Story</a><a href="mailto:trade@stockdupbrands.com">Restaurants & trade</a></div>' +
     '</div>' +
+    '<p class="footer-mark" aria-hidden="true">' + WORDMARK + '</p>' +
     '<div class="footer-meta"><span>© 2026 Stock\'d Up Brands. Atlanta, Georgia.</span><span><a href="faq.html#legal">Terms, privacy and policies</a> · <a href="images/people/CREDITS.md">Photo credits</a></span></div>' +
     '<p class="preview-flag">Preview for review. Sample prices. Stand-in photos. Checkout and membership sign-up are not connected.</p>' +
     '</div>';

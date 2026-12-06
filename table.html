@@ -11,12 +11,12 @@
 <meta property="og:description" content="The table is the point: rituals for the year, Room for One More Host Kits, prompt cards and cooking notes.">
 <meta property="og:image" content="https://stockd-haus.vercel.app/images/people/grandfather-kitchen.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F4F0E8">
+<meta name="theme-color" content="#FAF8F3">
 <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -27,11 +27,11 @@
 <section class="hero hero--page" aria-labelledby="page-title">
 <img src="images/people/grandfather-kitchen.webp" alt="" width="1600" height="1067" fetchpriority="high">
 <div class="wrap">
-<p class="kicker">The Table</p>
-<h1 id="page-title" class="h1">The table is <em>the point.</em></h1>
+<p class="eyebrow">The Table</p>
+<h1 id="page-title" class="h1 caps">The table <em>is the</em> point</h1>
 <p class="lede">Everything we send is in service of an evening: a few rituals to build a year around, a card that gets people talking, and kits for when the guest list grows.</p>
-<p class="hero-credit">Stand-in photo: Land O'Lakes, Inc. / Unsplash</p>
 </div>
+<p class="hero-credit">Stand-in photo: Land O'Lakes, Inc. / Unsplash</p>
 </section>
 
 <section class="band" id="rituals" aria-labelledby="rituals-title">
@@ -109,13 +109,10 @@
 <script>
 (function () {
   var S = window.SH;
-  var rituals = S.occasions.slice(0, 1).concat([{ id: 'one-more', name: 'Room for One More', when: 'Once a month', photo: 'kitchen-doorway', alt: 'Friends crowded into a small kitchen during a dinner party', line: 'Set one more place than you need. A Host Kit feeds eight or twelve.', href: '#kits' }]).concat(S.occasions.slice(1));
-  document.getElementById('seasons').innerHTML = rituals.map(function (o) {
-    return '<li class="season" data-reveal>' + S.img(o.photo, o.alt) +
-      '<div class="season-body"><p class="season-when">' + o.when + '</p><h3 class="h3"><a href="' + (o.href || 'shop.html?occasion=' + o.id) + '">' + o.name + '</a></h3><p>' + S.esc(o.line) + '</p></div></li>';
-  }).join('');
+  var rituals = S.occasions.slice(0, 1).concat([{ id: 'one-more', name: 'Room for One More', when: 'Once a month', photo: 'kitchen-doorway', alt: 'Friends crowded into a small kitchen during a dinner party', line: 'Set one more place than you need. A Host Kit feeds eight or twelve.', href: '#kits', tag: 'See the kits' }]).concat(S.occasions.slice(1));
+  document.getElementById('seasons').innerHTML = rituals.map(function (o) { return S.seasonTile(o); }).join('');
   document.getElementById('seasons').style.setProperty('--n', rituals.length);
-  document.getElementById('seasons-credit').innerHTML = 'Stand-in photos: ' + rituals.map(function (o) { return S.esc(S.PHOTOS[o.photo][0]); }).join(', ') + ' / Unsplash.';
+  document.getElementById('seasons-credit').innerHTML = S.seasonCredit(rituals);
   document.getElementById('kit-svg').innerHTML = S.tableSvg(12);
   document.getElementById('kit-cards').innerHTML = ['room-for-one-more-8', 'room-for-one-more-12'].map(function (id) { return S.card(S.product(id)); }).join('');
   document.getElementById('table-card').innerHTML = S.promptCard({

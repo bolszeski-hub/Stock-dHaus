@@ -1,24 +1,38 @@
-# Stock'dHaus design system: "Set a place"
+# Stock'dHaus design system: "Set a place", hospitality edition
 
-This replaces the earlier "provisions ledger" direction, which read as a price list. The new site is built around people, not products. Somebody should land on it and think of their own table and the people around it. The beef is how that evening happens, so it comes second.
+The site is built around people, not products. Somebody should land on it and think of their own table and the people around it. The beef is how that evening happens, so it comes second.
 
-The colors and the feel come from the Stock'dHaus brand deck: linen pages, ink evenings, cognac warmth, Fraunces headlines. The site is its own thing. It doesn't borrow from the Stock'd Up or WC Wagyu sites.
+The colors come from the Stock'dHaus brand deck. The presentation borrows from four hospitality brands Lindsey pointed to:
+- **Blackberry Farm:** barn dinners, and a place-led brand that extends into a shop.
+- **White Oak Pastures:** provenance and a plain-spoken, farm-to-door voice.
+- **Outstanding in the Field:** the long-table format.
+- **Serenbe:** chef's-table community dinners.
+
+What we took from them, and what we didn't, is listed under **References** below. The site doesn't copy any of them, and it doesn't borrow from the Stock'd Up or WC Wagyu sites.
 
 ## The idea in one line
 
 **Cook for your people.** Every page answers two questions: *who are you cooking for?* and *what will make that easier?* People come first and product second. The membership fees appear on the Membership page and nowhere else.
+
+## References
+
+| From | What we took | What we left |
+|---|---|---|
+| Blackberry Farm | Thin capital headlines with small italic joining words. Tiny spaced capital labels. Square outlined buttons. Photo collages with a thin frame. A dark footer with a big spaced wordmark. The shop as "bring the evening home." | The resort and luxury register. |
+| Outstanding in the Field | A full-bleed long table as the hero. Staggered photo collages. Events listed by date, place and seats. | Their wording ("the table arrives…") and their script logo. |
+| Serenbe | Centered wordmark with the menu underneath. A panel laid over the edge of a photo. Event pages that read like a ticket: date, time, seats, one button. | The wellness positioning. We make no health or wellness claims. |
+| White Oak Pastures | Photo tiles with a small black label. A plain FAQ voice for shipping. Provenance said once, simply. | Farm and pasture imagery. Our beef isn't raised on a farm we can show, and WC Wagyu is Australian. **For us, the place is the table, not a farm.** |
 
 ## What this is not
 
 - **Not a price sheet.**
   - No savings arithmetic, no "members pay $X" next to list price, no calculators.
   - Products show one price and a quiet line saying members save.
-- **Not an AI template.** These are banned:
-  - uppercase eyebrow labels over every heading;
-  - three identical icon cards;
-  - centered heading, then subtext, then a grid, repeated down the page.
+- **Not an AI template.**
+  - Labels, collages and frames vary from section to section, so no layout repeats.
+  - No three identical icon cards.
 - **Nothing on this list:**
-  - Western, cowboy or ranch imagery; rustic kitsch; gold-leaf flash;
+  - Western, cowboy, ranch or pasture imagery; rustic kitsch; gold-leaf flash;
   - health or wellness claims;
   - "% OFF" heroes, hype or emoji;
   - anything implying US-raised beef.
@@ -26,116 +40,139 @@ The colors and the feel come from the Stock'dHaus brand deck: linen pages, ink e
 
 ## Color
 
-The core is the deck's family colors. I added three: candle, sage and clay.
+The core is the deck's family colors. Four were added: paper, candle, sage and clay. Sage became the house green, taking the role the olive and forest greens play in the references.
 
 | Token | Hex | Role |
 |---|---|---|
-| `--linen` | `#F4F0E8` | Default page. Paper, napkins, afternoon light. |
-| `--bone` | `#EDE8DC` | Quiet alternate band; form surfaces on linen. |
-| `--ink` | `#100E0D` | Text on light. The "evening" bands. |
-| `--pine` | `#2A2420` | Deep brown-black band for membership and footer. Softer than ink. |
-| `--ember` | `#8A5A35` | Cognac. Links and accents on light; a full band for Room for One More (linen text on it). |
-| `--ember-lt` | `#E0A654` | Candlelight accent on dark only: links, times, rules. Never on linen (fails contrast). |
+| `--paper` *(new)* | `#FAF8F3` | Default page. A warm white, close to the references' cream. |
+| `--linen` | `#F4F0E8` | Alternate band (`.band--bone`); panels laid over photos. |
+| `--bone` | `#EDE8DC` | The prompt card's backdrop; placeholder photo blocks. |
+| `--ink` | `#100E0D` | Headings. Primary buttons. Black tier labels. |
+| `--text` | `#3A342E` | Body copy on light. |
+| `--pine` | `#2A2420` | Footer and the membership join band. |
+| `--ember` | `#8A5A35` | Cognac. Small capital labels, link underlines, the Gold tier band. |
+| `--ember-lt` | `#E0A654` | Accent on dark only. Never on paper or linen. |
 | `--muted` | `#5E554A` | Secondary text on light. |
 | `--muted-dk` | `#C9C1B6` | Secondary text on dark. |
-| `--rule` | `#CDBFAA` | Hairlines on light. |
-| `--candle` *(new)* | `#F3DDB3` | The prompt card's stock and warm highlights. |
-| `--sage` *(new)* | `#4F5944` | Herb green for the seasonal band (First Fire, Long Table). Linen text on it. |
-| `--clay` *(new)* | `#A2492B` | Used sparingly: the "one more" place setting and the focus ring on light. |
+| `--rule` | `#D9CFBF` | Decorative hairlines only. |
+| `--field` *(new)* | `#857867` | Borders on fields, chips and other controls, at 3:1 or better. |
+| `--candle` | `#F3DDB3` | The prompt card's stock; small labels on photos; highlights. |
+| `--sage` | `#4F5944` | Announce bar, "Our pick" flag, selected states, callouts. |
+| `--clay` | `#A2492B` | Focus ring on light. |
 
 **Contrast** (WCAG ratios, computed):
-- ink on linen: 16.9:1
-- muted on linen: 6.4:1
-- muted on bone: 6.0:1
+- ink on paper: 18.1:1
+- text on paper: 11.6:1
+- muted on paper: 6.9:1
+- ember on paper: 5.5:1
+- sage on paper: 7.0:1
+- clay on paper: 5.6:1
+- paper on sage: 7.0:1
+- paper on pine: 14.4:1
+- muted-dk on pine: 8.6:1
+- candle on ink: 14.5:1
 - ember on linen: 5.1:1
-- ember on bone: 4.8:1
-- linen on ember: 5.1:1
-- linen on sage: 6.5:1
-- candle on sage: 5.6:1
-- ember-lt on ink: 8.9:1
-- ember-lt on pine: 7.1:1
-- muted-dk on ink: 10.8:1
-- clay on linen: 5.2:1
-- ink on candle: 14.5:1
-- muted on candle: 5.5:1
+- text on linen: 10.8:1
+- field on paper: 4.1:1
+- field on linen: 3.8:1
 
 **Banned pairings:**
-- ember-lt on linen (1.9:1);
-- ember on candle (4.4:1), so the prompt card uses ink and muted only;
-- ember-lt on sage (3.4:1), so use candle there;
-- muted-dk on sage (4.1:1);
-- ember on ember-lt (2.7:1).
+- ember-lt on paper or linen (under 2:1);
+- ember on candle (4.4:1);
+- ember-lt on sage (3.4:1);
+- rule for any control border (1.5:1), so use field.
 
 ## Type
 
-- **Fraunces** for display and headings. Variable; use `SOFT 100` and optical size, weight 300–500, and italic for the human moments (times of day, names, the prompt card). Large, light and tightly leaded.
-- **DM Sans** for body, UI and numbers. 17–18px body, 1.6 line height.
-- These are the deck's typefaces, kept so the site and deck feel like one house. The logo designer may still change them.
+- **Cormorant** for display and headings: a fine, high-contrast serif in the Blackberry Farm register. Use weights 300–600, with italics.
+  - **Capitals style** (`.caps`): light capitals with small lowercase italic joining words, e.g. "COOK *for* YOUR PEOPLE". It's for heroes and the main section titles.
+  - **Mixed case** (Serenbe and Outstanding in the Field style) for page openers, card titles and statements.
+- **DM Sans** for body, UI, numbers and the small spaced capital labels.
+- This replaces Fraunces from the deck. The deck can follow, or the logo designer can choose a final pair.
 
 | Style | Size | Notes |
 |---|---|---|
-| Display | clamp(52px, 9vw, 128px) / 0.95 | Fraunces 340, SOFT 100, −0.02em. Hero and closing only. |
-| H1 | clamp(42px, 6vw, 84px) / 1.0 | Page openers. |
-| H2 | clamp(32px, 4vw, 54px) / 1.05 | Section heads. |
-| H3 | 24–28px / 1.2 | Fraunces 420. |
-| Lede | clamp(20px, 2vw, 25px) / 1.45 | Fraunces 340, for the opening paragraph of a section. |
-| Kicker | 17–19px | **Fraunces italic in ember**, sentence case ("Sunday, 3:30 p.m."). This replaces uppercase eyebrows. |
-| Body | 17px (phone) to 18px | DM Sans 400. |
+| Hero H1 (`.caps`) | clamp(42px, 7vw, 104px) / 0.96 | Cormorant 300, capitals, +0.015em. Italic joining words at 400. |
+| H1 | clamp(42px, 5.8vw, 82px) / 1.0 | Cormorant 400, mixed case. |
+| H2 | clamp(34px, 4vw, 58px) / 1.04 | Mixed case, or capitals with `.caps`. |
+| H3 | 25–30px / 1.15 | Cormorant 500. |
+| Lede | clamp(22px, 2.1vw, 27px) / 1.4 | Cormorant 400. |
+| Statement | clamp(30px, 3.4vw, 48px) / 1.18 | Cormorant 400, with an italic close. |
+| Label (`.eyebrow`) | 12px / 700 / +0.18em | DM Sans capitals in ember on light, candle on photos. One per section, above the title. |
+| Body | 16.5px (phone) to 17px / 1.7 | DM Sans 400 in `--text`. |
+| Buttons and text links | 12.5px / 700 / +0.16em | DM Sans capitals. |
 | Fine | 14px | Terms, credits, placeholders. |
 
 ## Space, shape, motion
 
-- **Width and spacing:** 1240px max content width. Side padding is clamp(20px, 5vw, 56px). Bands have clamp(72px, 10vw, 144px) of vertical padding.
-- **Layouts are editorial and asymmetric:**
-  - photos bleed to the edge;
-  - text sits off-center;
-  - captions hang under photos like a magazine.
-- **Shape:**
-  - Photos have a 4px radius.
-  - Buttons are pills, 999px and 52px tall, as in the deck.
-  - Cards have a 6px radius.
-  - There's one soft shadow, used for the prompt card and overlays.
-- **Motion:** slow rises (600ms, ease-out) as sections enter. Nothing moves when `prefers-reduced-motion` is set.
+- **Width and spacing:** 1280px max content width. Side padding is clamp(20px, 5vw, 64px). Bands have clamp(80px, 11vw, 160px) of vertical padding, generous like the references.
+- **Shape:** square throughout.
+  - Photos, cards, fields and buttons have a 0 radius.
+  - The prompt card is the one exception, at 3px, because it's a physical card.
+- **Buttons:** 50px tall, uppercase labels.
+  - Primary is solid ink.
+  - Secondary is a 1px outline.
+  - On photos, the outline is white.
+  - Text links are spaced capitals with a 1px ember underline.
+- **Shadow:** one soft shadow, for the prompt card and overlays.
+- **Motion:** slow rises (800ms, ease-out) as sections enter. Nothing moves when `prefers-reduced-motion` is set.
 
 ## Photography
 
-- **People, not product.** Long tables, hands passing plates, the person at the grill, the kitchen that fills up anyway.
+- **People and tables, not product.**
+  - Long tables outdoors and in, hands passing plates, the person at the grill, the kitchen that fills up anyway, string lights after dark.
+  - No farm or pasture landscapes, because they would suggest the beef is raised here.
 - **Stand-ins:** until the January shoot, the site uses **free-license stock photos from Unsplash** (Unsplash License). Every one carries a small "Stand-in photo" credit naming the photographer. The full list is in `images/people/CREDITS.md`.
 - **Treatment:**
-  - warm and natural, never desaturated;
-  - a dark scrim from the bottom-left when text sits on a photo;
+  - warm and natural;
+  - full-bleed with a soft center scrim when words sit on a photo;
   - a crop that keeps faces and hands.
-- **Cuts:** cuts are never shown with a stock or generated photo. On the product card and product page they appear as their label until real product photography exists.
+- **January shoot list (hero-level):**
+  - a long table outdoors at golden hour;
+  - the host at the grill;
+  - a crowded kitchen;
+  - a toast;
+  - the Table Book on a counter;
+  - a box on a doorstep, with no branding other than ours.
+- **Cuts:** cuts are never shown with a stock or generated photo. They appear as their label until real product photography exists.
 
 ## Signature components
 
-1. **The moments.** On Home, a Sunday told in times of day, from Thursday's note to the last story at the table.
-   - Each moment pairs an italic time with one sentence and one photo.
-   - The bands get darker as the evening goes: linen, then bone, then ink.
-2. **The prompt card.** A physical-looking card on candle stock, tilted slightly, with an ember rule.
-   - The front has a question for the table. The back has the cooking method in a line.
-   - A button turns it over.
-   - It appears on Home, The Table, product pages and Gatherings.
-3. **The extra place.** A top-down table drawn in SVG: place settings in ink line, and one more in clay with a "+1". It's the mark for Room for One More.
-4. **Label card** (the product card).
-   - A cut is shown as its label: a colored band for its tier (Black is ink with an ember-lt rule, Gold is cognac/ember, White is bone), the cut name in Fraunces, the papers in one line, and one price.
-   - "Members save" sits quietly beneath. There are no member prices.
-5. **Seasons row.** Portrait photo cards for the rituals (Sunday Supper, First Fire, Long Table, Holiday Table) that scroll sideways on phones.
+1. **Full-bleed hero.** One photo edge to edge, with the header laid over it. A centered small label, then a capitals headline, one line of lede, a white outline button and a text link.
+2. **Collage.** Three photos staggered: one tall, one square set lower, one landscape. Used for the opening statement on Home and for how an evening goes on Gatherings.
+3. **A Sunday, as it goes.** Five moments, Thursday 7:00 a.m. to Sunday 9:20 p.m., each a portrait photo with a label time, a title and a sentence.
+   - On desktop, every other one sits lower.
+   - On phones, they scroll sideways.
+4. **The frame.** A thin ruled box with the object breaking out of its left edge. Here the object is the prompt card on a bone block, in the place of Blackberry Farm's book photo.
+5. **The prompt card.** Candle stock, tilted, with an ember rule. The front has a question; a button turns it over to show the method.
+6. **Photo band.** A full-bleed photo under a 56% scrim, with centered words. Used for Room for One More and for the Thursday note at the top of every footer.
+7. **Season tiles.** Photo tiles with a label time, a title, a line and a small black label ("Shop the table"). The whole tile is the link.
+8. **Overlap.** A linen panel laid over the edge of a photo, for the membership invitation and "Host your own."
+9. **Events.** Gatherings listed like tickets: photo, date, title, place, who's cooking, seats, one button.
+10. **Label card** (the product card). A cut shown as its label:
+    - a tier band (Black is ink with an ember-lt rule, Gold is cognac, White is linen);
+    - the cut name in Cormorant;
+    - the papers in one line;
+    - one price.
+11. **The extra place.** The SVG table with one more place set, on The Table page.
 
 ## Components
 
-- **Header.** Linen, sticky and slim: the wordmark in Fraunces, five links, and search, account and cart icons. On phones, a full-screen ink menu.
-- **Announce bar.** Ink. "Ships Monday to Wednesday from Atlanta. Arrives frozen or partially frozen, or we replace it." On phones it shortens to "Ships Mon–Wed from Atlanta. Arrives frozen, or we replace it." so it stays on two lines.
-- **Buttons.**
-  - Primary is an ink pill on light and a linen pill on dark.
-  - Secondary is outlined.
-  - Text links are underlined with an offset.
+- **Header.**
+  - Paper. On pages that open with a full-bleed photo, it's transparent over the photo until you scroll.
+  - On desktop, search sits left, the wordmark is centered in spaced Cormorant capitals, and account and cart sit right. The menu runs centered underneath in small capitals.
+  - On phones: Menu and search, then the wordmark, then the cart. The full-screen menu is paper.
+- **Announce bar.** Sage, in small capitals: "Ships Monday to Wednesday from Atlanta. Arrives frozen or partially frozen, or we replace it." Shorter on phones.
+- **Footer.**
+  - It opens with the Thursday note as a photo band ("GATHER *well*").
+  - Then come the pine columns, a large spaced wordmark, and the legal line.
 - **Forms.**
-  - 52px fields on bone, a 1px rule border, and a 2px clay focus ring.
+  - 50px square fields on white with a field-color border and a 2px clay focus ring.
   - The join form keeps the auto-renew terms directly above a separate consent box.
-- **Accordions.** Native `details`, with a Fraunces summary and a plus that turns.
+- **Shipping page.** One narrow column in a plain FAQ voice, after White Oak Pastures, with the guarantee in a sage callout.
+- **Accordions.** Native `details`, with a Cormorant summary and a plus that turns.
 - **Cart drawer.** One subtotal, ship day, ZIP check, gift note, and the guarantee. Members' savings are applied at checkout and not itemized in the cart.
-- **Photo credits.** Plain text under each photo ("Stand-in photo: Name / Unsplash"), not links, so they don't add tab stops. The footer links the full list.
+- **Photo credits.** Plain text ("Stand-in photo: Name / Unsplash"), not links, so they don't add tab stops. The footer links the full list.
 - **Placeholders.** `[placeholder: …]` in italic on a candle highlight, so every gap is visible in review.
 
 ## Voice
