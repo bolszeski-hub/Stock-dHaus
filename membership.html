@@ -3,62 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Membership — Stock'd Haus</title>
-<meta name="description" content="Join the Haus: member pricing across our brands and first access to new drops.">
+<title>Membership · Stock'dHaus</title>
+<meta name="description" content="Porch, Table or Hearth: one annual fee, 10 to 20% off every order, and a savings guarantee. Cancel online.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stock'dHaus">
+<meta property="og:title" content="Membership · Stock'dHaus">
+<meta property="og:description" content="Porch, Table or Hearth: one annual fee, 10 to 20% off every order, and a savings guarantee. Cancel online.">
+<meta property="og:image" content="https://stockd-haus.vercel.app/images/real-carving.webp">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#100E0D">
 <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/store.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,600;1,500&amp;family=Schibsted+Grotesk:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="membership">
 
 <main>
-<section class="page-top section">
-<div class="wrap">
-<div class="split split--top">
+
+<section class="section page-head" aria-labelledby="page-title">
+<div class="wrap split">
 <div>
-<p class="eyebrow">Membership</p>
-<h1 class="display display--md" style="margin: 0">Join the Haus.</h1>
-<p class="lede" style="margin-top: 28px">Members save on every order across all our brands and get first access to new drops. [Membership model to confirm: for example, dues returned as store credit, or a flat member discount.]</p>
+<h1 id="page-title" class="h1">One annual fee. Member price on everything.</h1>
+<p class="lede">Choose a tier, and every product in the shop shows your price next to list. If your savings don't cover the fee by renewal, we credit the difference. Cancel online whenever you like.</p>
 </div>
-<div class="price-card">
-<p class="eyebrow eyebrow--center">Stock'd Haus Membership</p>
-<p class="amt js-member-price">$19.99</p>
-<p class="per">per month [confirm]</p>
-<ul class="path-list" style="text-align: left; margin: 28px 0">
-<li>Member pricing on [most products]</li>
-<li>First access to new and limited drops</li>
-<li>[Member benefit to confirm]</li>
-<li>Cancel anytime [confirm]</li>
+<ul class="ruled push small glance" aria-label="At a glance">
+<li><b>Porch</b> · $79 a year · 10% off</li>
+<li><b>Table</b> · $199 a year · 15% off</li>
+<li><b>Hearth</b> · $499 a year · 20% off, plus WC Wagyu Black and two Long Table seats</li>
+<li class="muted">Not a members-only shop: anyone can buy at list price.</li>
 </ul>
-<button class="btn btn--block" type="button" id="join">Join the Haus</button>
-<p class="fine" style="margin-top: 12px">Membership sign-up connects when the store launches.</p>
-</div>
-</div>
 </div>
 </section>
-<section class="section section--alt" aria-labelledby="how-title">
+
+<section class="section section--tight" aria-labelledby="tiers-title" style="padding-top: 0; border-top: 0">
 <div class="wrap">
-<div class="section-head"><p class="eyebrow" data-reveal>How it works</p><h2 id="how-title" class="h2" data-reveal style="--d:.1s">Three steps</h2></div>
-<ol class="rules steps-3">
-<li data-reveal><div class="numeral">01</div><h3>Join</h3><p>Sign up online. [How billing works to confirm.]</p></li>
-<li data-reveal style="--d:.1s"><div class="numeral">02</div><h3>Shop at member prices</h3><p>Member pricing shows on every product page while you're signed in.</p></li>
-<li data-reveal style="--d:.2s"><div class="numeral">03</div><h3>Get it first</h3><p>New brands and limited cuts go to members before anyone else.</p></li>
-</ol>
+<h2 id="tiers-title" class="visually-hidden">The tiers</h2>
+<div id="tiers"></div>
 </div>
 </section>
+
+<section class="section on-light" id="join" aria-labelledby="join-title">
+<div class="wrap split">
+<div>
+<h2 id="join-title" class="h2">Join.</h2>
+<p class="muted" style="margin-top: 16px">Pick a tier and read the renewal terms. They sit right above the button on purpose.</p>
+<form class="join-form" id="join-form" novalidate>
+<fieldset>
+<legend class="label">Tier</legend>
+<div class="tier-radios" id="tier-radios"></div>
+</fieldset>
+<div class="join-terms" id="join-terms" aria-live="polite"></div>
+<label class="check"><input type="checkbox" id="consent" required> <span id="consent-text"></span></label>
+<button class="btn btn--block" type="submit" id="join-btn">Join</button>
+<p class="fine">Membership sign-up connects at launch, <em class="ph">[placeholder: launch date, February 2027]</em>. Payment runs through Shopify and Appstle at launch.</p>
+</form>
+</div>
+<div class="push">
+<h3 class="h3" style="margin-bottom: 12px">What's guaranteed</h3>
+<dl class="spec">
+<div><dt>Savings guarantee</dt><dd>If your member savings over the year don't cover your fee, we credit the difference to your account at renewal.</dd></div>
+<div><dt>30-day refund</dt><dd>Cancel within 30 days of joining for a full refund of the fee. <em class="ph">[placeholder: confirm how discounts already used are treated]</em></dd></div>
+<div><dt>Cancel online</dt><dd>One button in your account. No phone call, no retention script. Benefits run to the end of the year you paid for.</dd></div>
+<div><dt>Arrival</dt><dd>Arrives frozen or partially frozen, or we replace it. This covers every order, member or not.</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="calc-title">
+<div class="wrap">
+<div class="head-row">
+<h2 id="calc-title" class="h2">Does it pay for itself? Do the arithmetic.</h2>
+<p class="muted">Move the slider to what you'd spend in a year at list price. The table shows each tier's savings against its fee.</p>
+</div>
+<div class="calc">
+<div class="calc-in">
+<label class="label" for="spend">A year of orders at list price</label>
+<output id="spend-out" for="spend" class="num">$1,500</output>
+<input type="range" id="spend" min="0" max="6000" step="50" value="1500" aria-describedby="spend-help">
+<p class="fine" id="spend-help">For scale: one WC Wagyu Gold Ribeye, MS6, lists at $89.00 <em class="ph">[sample price]</em>.</p>
+<p class="calc-say" id="calc-say" aria-live="polite"></p>
+</div>
+<div>
+<table class="calc-table" aria-describedby="calc-note">
+<thead><tr><th scope="col">Tier</th><th scope="col">Fee</th><th scope="col">You save</th><th scope="col">Net</th></tr></thead>
+<tbody id="calc-body"></tbody>
+</table>
+<p class="fine" id="calc-note" style="margin-top: 12px">Net is savings minus the fee. With the savings guarantee, a negative net is credited back to you at renewal, so the most a membership can cost you is nothing.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section on-light" aria-labelledby="hearth-title">
+<div class="wrap split split--5-7">
+<div>
+<h2 id="hearth-title" class="h2">Hearth, in more detail.</h2>
+<p class="muted" style="margin-top: 16px">For the house that hosts most weekends and wants first call on the rarest cuts.</p>
+</div>
+<dl class="spec">
+<div><dt>WC Wagyu Black allocation</dt><dd>A set allocation of fullblood, 100% wagyu each year. <em class="ph">[placeholder: cuts and quantity]</em></dd></div>
+<div><dt>Two Long Table seats</dt><dd>Two seats a year at a Long Table dinner. <a href="gatherings.html">See Gatherings</a>.</dd></div>
+<div><dt>A named contact</dt><dd>One person at the house who knows your table and answers your email. <em class="ph">[placeholder: hours and how to reach them]</em></dd></div>
+<div><dt>20% off every order</dt><dd>The deepest member price, shown on every product.</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="section" aria-labelledby="mfaq-title">
+<div class="wrap split split--5-7">
+<h2 id="mfaq-title" class="h2">Questions about membership.</h2>
+<div class="acc">
+<details><summary>Do I have to be a member to buy?</summary><div class="acc-body"><p>No. Anyone can buy at list price. Members pay the member price shown next to it.</p></div></details>
+<details><summary>Is this a subscription box?</summary><div class="acc-body"><p>No. The membership renews once a year. Nothing ships unless you order it.</p></div></details>
+<details><summary>How does the savings guarantee work?</summary><div class="acc-body"><p>We track what you saved over your membership year. If it's less than your fee at renewal, we credit the difference to your account. <em class="ph">[placeholder: credit or refund, and whether it applies if you cancel]</em></p></div></details>
+<details><summary>Can I change tiers?</summary><div class="acc-body"><p><em class="ph">[placeholder: upgrade and downgrade rules, and how the fee is prorated]</em></p></div></details>
+<details><summary>Can I give a membership as a gift?</summary><div class="acc-body"><p><em class="ph">[placeholder: gift memberships at launch, yes or no]</em> Gift cards are available now. <a href="gifting.html">See Gifting</a>.</p></div></details>
+<details><summary>How do I cancel?</summary><div class="acc-body"><p>In your account, under Membership, choose Cancel. It takes effect at the end of your paid year, or immediately with a full refund within 30 days of joining. <a href="faq.html#auto-renewal">Full auto-renewal terms</a>.</p></div></details>
+</div>
+</div>
+</section>
+
 </main>
 
 <script src="assets/js/catalog.js"></script>
-<script src="assets/js/store.js"></script>
+<script src="assets/js/site.js"></script>
 <script>
-document.querySelectorAll('.js-member-price').forEach(function (el) { el.textContent = SH.money(SH.settings.membershipCents); });
-document.getElementById('join').addEventListener('click', function () { SH.toast('Membership sign-up connects when the store launches.'); });
+(function () {
+  var S = window.SH;
+  document.getElementById('tiers').innerHTML = S.tierTable();
+
+  // join form
+  var chosen = S.coreTier().id;
+  var radios = document.getElementById('tier-radios');
+  radios.innerHTML = S.tiers.map(function (t) {
+    return '<label class="tier-radio"><input type="radio" name="tier" value="' + t.id + '"' + (t.id === chosen ? ' checked' : '') + '>' +
+      '<span><b>' + t.name + '</b> · ' + S.money(t.feeCents) + ' a year · ' + t.pct + '% off</span></label>';
+  }).join('');
+  function renewDate() { var d = new Date(); d.setFullYear(d.getFullYear() + 1); return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
+  function drawJoin() {
+    var t = S.tier(chosen);
+    document.getElementById('join-terms').innerHTML =
+      '<dl class="spec"><div><dt>Due today</dt><dd class="num">' + S.money(t.feeCents) + '</dd></div>' +
+      '<div><dt>Renews</dt><dd>' + renewDate() + ', then every year, at ' + S.money(t.feeCents) + ' a year, until you cancel</dd></div>' +
+      '<div><dt>Cancel</dt><dd>Online, in your account, any time</dd></div></dl>';
+    document.getElementById('consent-text').textContent = 'I understand my ' + t.name + ' membership renews automatically every year at ' + S.money(t.feeCents) +
+      ', charged to my card, until I cancel. I can cancel online at any time.';
+    document.getElementById('join-btn').textContent = 'Join ' + t.name + ' · ' + S.money(t.feeCents) + ' a year';
+  }
+  radios.addEventListener('change', function (e) { chosen = e.target.value; drawJoin(); });
+  document.addEventListener('click', function (e) {
+    var j = e.target.closest('[data-join]'); if (!j) return;
+    chosen = j.dataset.join;
+    radios.querySelector('input[value="' + chosen + '"]').checked = true;
+    drawJoin();
+    document.getElementById('join').scrollIntoView();
+    radios.querySelector('input:checked').focus({ preventScroll: true });
+  });
+  document.getElementById('join-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = document.getElementById('consent');
+    if (!c.checked) { S.toast('Please read and tick the renewal terms first.'); c.focus(); return; }
+    S.toast('Membership sign-up connects at launch.');
+  });
+  drawJoin();
+
+  // fee-payback calculator
+  var spend = document.getElementById('spend');
+  function calc() {
+    var cents = +spend.value * 100;
+    document.getElementById('spend-out').textContent = S.money(cents);
+    var rows = S.tiers.map(function (t) { var save = Math.round(cents * t.pct / 100); return { t: t, save: save, net: save - t.feeCents }; });
+    var best = rows.reduce(function (a, b) { return b.net > a.net ? b : a; });
+    document.getElementById('calc-body').innerHTML = rows.map(function (r) {
+      return '<tr' + (r === best && r.net > 0 ? ' class="best"' : '') + '><td>' + r.t.name + ' · ' + r.t.pct + '%</td><td>' + S.money(r.t.feeCents) + '</td><td>' + S.money(r.save) + '</td>' +
+        '<td class="' + (r.net >= 0 ? 'net-pos' : '') + '">' + (r.net >= 0 ? '+' + S.money(r.net) : '−' + S.money(-r.net) + ' <span class="fine">credited</span>') + '</td></tr>';
+    }).join('');
+    document.getElementById('calc-say').innerHTML = best.net > 0
+      ? 'At ' + S.money(cents) + ' a year, <b>' + best.t.name + '</b> leaves you ' + S.money(best.net) + ' ahead after its fee.'
+      : 'At ' + S.money(cents) + ' a year, no tier pays for itself yet. The savings guarantee would credit the difference, but buying at list price is fine too.';
+  }
+  spend.addEventListener('input', calc);
+  calc();
+  S.reveal();
+})();
 </script>
 </body>
 </html>

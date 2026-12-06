@@ -3,120 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Product — Stock'd Haus</title>
-<meta name="description" content="Premium meat and seafood from the Stock'd Up family of brands.">
+<title>Product · Stock'dHaus</title>
+<meta name="description" content="Bloodline, marble score, origin, list and member price, how to cook it, and the arrival guarantee.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stock'dHaus">
+<meta property="og:title" content="Product · Stock'dHaus">
+<meta property="og:description" content="Bloodline, marble score, origin, list and member price, how to cook it, and the arrival guarantee.">
+<meta property="og:image" content="https://stockd-haus.vercel.app/images/real-carving.webp">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#100E0D">
 <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/store.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,600;1,500&amp;family=Schibsted+Grotesk:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body data-page="product">
+<body data-page="shop">
 
-<main class="page-top section" style="padding-bottom: clamp(64px, 8vw, 104px)">
+<main>
+<section class="section section--tight" aria-label="Product">
 <div class="wrap" id="pdp"></div>
-</main>
+</section>
 
-<section class="section section--alt" aria-labelledby="more-title" style="padding-block: clamp(64px, 8vw, 104px)">
+<section class="section on-light" aria-labelledby="papers-title" id="papers-section">
 <div class="wrap">
-<div class="shop-head">
-<div><p class="eyebrow">Complete the order</p><h2 id="more-title" class="h2">You might also like</h2></div>
-<p class="muted small" id="more-ship"></p>
+<div class="head-row"><h2 id="papers-title" class="h2">The papers.</h2><p class="muted">What's printed on the label of this cut, and where it sits on the grading chart.</p></div>
+<div class="pdp-blocks" style="margin-top: 0">
+<div id="pdp-papers"></div>
+<div id="pdp-grade"></div>
 </div>
-<div class="rail" id="more"></div>
 </div>
 </section>
 
+<section class="section" aria-labelledby="more-title">
+<div class="wrap">
+<div class="head-row"><h2 id="more-title" class="h2">More for the same table.</h2><a class="quiet" href="shop.html">Back to the shop</a></div>
+<div class="cards cards--3" id="more"></div>
+</div>
+</section>
+</main>
+
 <script src="assets/js/catalog.js"></script>
-<script src="assets/js/store.js"></script>
+<script src="assets/js/site.js"></script>
 <script>
 (function () {
   var S = window.SH, set = S.settings;
   var p = S.product(S.param('id')) || S.products[0];
-  var variant = p.variants ? p.variants[0] : null;
-  var plan = 'once', qty = 1;
-  var brand = S.brandName(p.brand);
-  document.title = brand + ' ' + p.name + ' — Stock\'d Haus';
+  var variant = p.variants ? p.variants[0] : null, qty = 1;
+  var brand = S.brandName(p.brand), b = S.brand(p.brand) || {};
+  var isWagyu = p.brand === 'wc-wagyu';
+  document.title = (p.brand === 'stockd-haus' ? '' : brand + ' ') + p.name.replace(/\[|\]/g, '') + ' · Stock\'dHaus';
+  function unit() { return variant ? variant.price : p.price; }
 
-  function unitPrice() {
-    var base = variant ? variant.price : p.price;
-    return plan === 'subscribe' ? Math.round(base * (100 - set.subscribeSavePercent) / 100) : base;
-  }
+  var cook = isWagyu
+    ? '<p><b>Take the chill off.</b> Out of the fridge 30 to 45 minutes before cooking, so it cooks evenly.</p>' +
+      '<p><b>Keep it simple.</b> Salt is all you need. Skip heavy marinades and rubs.</p>' +
+      '<p><b>Sear it hot.</b> A heavy pan, like cast iron, over high heat. Wagyu releases its own fat, so you need little or no oil. Rest a few minutes before slicing.</p>' +
+      '<p><b>Match the portion to the score.</b> The higher the score, the richer the steak. Slice Black thin and share it; serve White and Gold as a full steak.</p>' +
+      '<p><a href="article.html?id=how-to-cook-wagyu">How to cook wagyu, in full</a></p>'
+    : p.kit ? '<p><em class="ph">[placeholder: the cook\'s timeline for this kit, from thaw to table]</em></p>'
+    : p.giftCard ? '<p>They choose the cuts; the papers and cooking notes come with every product.</p>'
+    : '<p><em class="ph">[placeholder: how to cook this, from ' + S.esc(brand) + ']</em></p>';
+
   var root = document.getElementById('pdp');
-  root.innerHTML =
-    '<div class="pdp">' +
-    '<div class="pdp-media">' + S.media(p) + '</div>' +
-    '<div>' +
+  root.innerHTML = '<div class="pdp">' +
+    '<div><div class="pdp-media">' + (p.image ? '<img src="' + p.image + '" alt="' + S.esc(brand + ' ' + p.name) + '" width="1400" height="1045">' : '<span class="photo-ph" style="position:absolute;inset:0">[Photo: ' + S.esc(p.kit ? 'the kit laid out on a long table' : brand + ' product') + ', January shoot]</span>') + '</div>' +
+    (p.image && isWagyu ? '<p class="caption">Stand-in photo until the January shoot.</p>' : '') + '</div>' +
+    '<div class="pdp-buy">' +
     '<p class="crumbs"><a href="shop.html">Shop</a> / <a href="shop.html?brand=' + p.brand + '">' + S.esc(brand) + '</a></p>' +
-    '<p class="card-brand">' + S.esc(brand) + (p.tier ? ' · ' + p.tier + ' tier' : '') + '</p>' +
-    '<h1>' + S.esc(p.name) + '</h1>' +
-    '<p class="card-size" style="margin: 0 0 18px">' + S.esc(p.size || '') + '</p>' +
-    '<p class="pdp-price"><span id="price"></span>' + (p.compareAt ? '<s>' + S.money(p.compareAt) + '</s>' : '') + '</p>' +
-    (p.variants ? '<div class="opt"><p class="opt-label">' + (p.giftCard ? 'Amount' : p.brand === 'wc-wagyu' ? 'Marble score' : 'Option') + ': <b id="vlabel"></b></p><div class="swatches" id="variants">' +
-      p.variants.map(function (v, i) { return '<button type="button" data-v="' + i + '" aria-pressed="' + (i === 0) + '">' + S.esc(v.label) + '</button>'; }).join('') +
-      '</div>' + (p.brand === 'wc-wagyu' ? '<p class="fine" style="margin-top: 10px">The higher the score, the richer the steak. <a href="https://windycitywagyu.vercel.app/our-grading.html" target="_blank" rel="noopener">How WC Wagyu grades →</a></p>' : '') + '</div>' : '') +
-    (p.subscribable ? '<div class="opt"><p class="opt-label">Purchase option</p><div class="plans">' +
-      '<label class="plan"><input type="radio" name="plan" value="once" checked><span><b>One-time purchase</b></span><span class="plan-price" data-plan="once"></span></label>' +
-      '<label class="plan"><input type="radio" name="plan" value="subscribe"><span><b>Subscribe and save ' + set.subscribeSavePercent + '%</b><small>Delivered every month. Skip or cancel anytime [confirm].</small></span><span class="plan-price" data-plan="subscribe"></span></label>' +
-      '</div></div>' : '') +
-    '<div class="buy-row"><div class="qty"><button type="button" id="dec" aria-label="Decrease quantity">−</button><output id="qty" aria-live="polite">1</output><button type="button" id="inc" aria-label="Increase quantity">+</button></div>' +
-    '<button class="btn" type="button" id="add">Add to cart</button></div>' +
-    '<div class="pdp-notes">' + (p.giftCard ? '<span>Delivered by email</span><span>Never expires [confirm]</span>' :
-      (S.isExclusive(p.brand) ? '<span>' + S.esc(S.exclusiveNote(brand)) + '</span>' : '') + '<span>Ships frozen and vacuum-sealed</span><span>Free shipping on orders of ' + S.money(set.freeShippingCents) + ' or more</span><span>Members save on every order</span>') + '</div>' +
-    '<div class="acc">' +
-    '<details open><summary>About this product</summary><div class="acc-body"><p>' + S.esc(p.description || '[Product description to come from ' + brand + '.]') + '</p></div></details>' +
-    (p.giftCard ? '' :
-    '<details><summary>Storage and thawing</summary><div class="acc-body"><p>Move everything to the freezer as soon as it arrives, still sealed.</p><p>Thaw in the fridge, still sealed, for 24 to 48 hours; large cuts may need up to 72 hours. Never thaw on the counter.</p><p>Cook within 3 to 4 days of thawing, and do not refreeze. [confirm]</p></div></details>' +
-    '<details><summary>Shipping</summary><div class="acc-body"><p>Packed frozen in an insulated cooler and shipped Monday to Thursday. Free shipping on orders of ' + S.money(set.freeShippingCents) + ' or more; a flat ' + S.money(set.flatShippingCents) + ' below that. [confirm]</p><p><a href="help.html#shipping">Full shipping details →</a></p></div></details>' +
-    '<details><summary>Sending it as a gift</summary><div class="acc-body"><p>Enter their address at checkout and we ship it straight to them. Tick "This is a gift" in your cart to add a message, and we tuck it into the box.</p></div></details>') +
+    S.papersLine(p) +
+    '<h1>' + S.txt(p.name) + '</h1>' +
+    '<p class="pdp-sub">' + S.txt([p.size, p.serves].filter(Boolean).join(' · ')) + '</p>' +
+    (S.isExclusive(p.brand) ? '<p class="small" style="color: var(--gold)">' + S.esc(S.exclusiveNote(brand)) + '</p>' : '') +
+    '<div id="price"></div>' +
+    (p.variants ? '<div class="opt"><p class="opt-label" id="opt-label">' + (p.giftCard ? 'Amount' : 'Marble score') + ': <b id="vlabel"></b></p><div class="swatches" role="group" aria-labelledby="opt-label">' +
+      p.variants.map(function (v, i) { return '<button type="button" data-v="' + i + '" aria-pressed="' + (i === 0) + '">' + S.esc(v.label) + '</button>'; }).join('') + '</div>' +
+      (isWagyu ? '<p class="fine" style="margin-top: 10px">The higher the score, the richer the steak. <a href="#papers-section">See it on the grading chart</a>.</p>' : '') + '</div>' : '') +
+    (p.price == null
+      ? '<div class="buy-row"><a class="btn" href="table.html#kits">About Host Kits</a></div><p class="fine">Contents and price are set before launch.</p>'
+      : '<div class="buy-row"><div class="qty"><button type="button" id="dec" aria-label="One fewer">−</button><output id="qty" aria-live="polite">1</output><button type="button" id="inc" aria-label="One more">+</button></div>' +
+        '<button class="btn" type="button" id="add">Add to order</button></div>') +
+    (p.giftCard ? '<p class="fine">Delivered by email. Gift cards are sold at face value, not at member price.</p>' : '<div id="pdp-zip" style="margin-top: 24px"></div>' +
+      '<div class="guarantee" style="margin-top: 24px"><p class="aside" style="font-size: 21px">' + S.GUARANTEE + '</p></div>') +
+    '<div class="acc" style="margin-top: 32px">' +
+    '<details open><summary>About this ' + (p.giftCard ? 'gift' : p.kit ? 'kit' : 'cut') + '</summary><div class="acc-body"><p>' + S.txt(p.description || '[placeholder: product description from ' + brand + ']') + '</p></div></details>' +
+    '<details><summary>How to cook it</summary><div class="acc-body">' + cook + '</div></details>' +
+    (p.giftCard ? '' : '<details><summary>Storage and thawing</summary><div class="acc-body"><p>Move everything to the freezer as soon as it arrives, still sealed.</p><p>Thaw in the fridge, still sealed, for 24 to 48 hours; large cuts may need up to 72 hours. Never thaw on the counter.</p><p>Cook within 3 to 4 days of thawing, and do not refreeze. <em class="ph">[placeholder: confirm storage guidance]</em></p></div></details>' +
+      '<details><summary>Shipping and the guarantee</summary><div class="acc-body"><p>Packed frozen and shipped ' + S.shipDayNames + ' from ' + set.warehouse + '. Free shipping on orders of ' + S.money(set.freeShippingCents) + ' or more; a flat ' + S.price(set.flatShippingCents) + ' below that <em class="ph">[sample]</em>.</p><p>' + S.GUARANTEE + ' <a href="shipping.html">Shipping and the guarantee in full</a>.</p></div></details>') +
     '</div></div></div>';
 
-  var priceEl = document.getElementById('price');
   function update() {
-    priceEl.textContent = S.money(unitPrice());
+    var c = unit();
+    document.getElementById('price').innerHTML = S.pricePair(c, p, true) + (S.eligible(p) ? S.tierPrices(c) : '');
     var vl = document.getElementById('vlabel'); if (vl && variant) vl.textContent = variant.label;
-    document.querySelectorAll('[data-plan]').forEach(function (el) {
-      var base = variant ? variant.price : p.price;
-      el.textContent = S.money(el.dataset.plan === 'subscribe' ? Math.round(base * (100 - set.subscribeSavePercent) / 100) : base);
-    });
-    document.getElementById('qty').textContent = qty;
+    var q = document.getElementById('qty'); if (q) q.textContent = qty;
+    if (bar) bar.querySelector('.sb-price').innerHTML = (c == null ? '' : S.price(c) + ' list · ' + S.price(S.memberCents(c, S.coreTier().pct)) + ' Table') + (variant ? ' · ' + S.esc(variant.label) : '');
+    if (p.tier) document.getElementById('pdp-papers').innerHTML = S.papers(p, variant ? variant.label : null);
   }
   root.addEventListener('click', function (e) {
     var v = e.target.closest('[data-v]');
-    if (v) {
-      variant = p.variants[+v.dataset.v];
-      root.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', b === v); });
-      update();
-    }
+    if (v) { variant = p.variants[+v.dataset.v]; root.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === v); }); update(); }
     if (e.target.closest('#inc')) { qty++; update(); }
     if (e.target.closest('#dec')) { qty = Math.max(1, qty - 1); update(); }
-    if (e.target.closest('#add')) {
-      S.addToCart({ id: p.id, name: p.name, brand: p.brand, size: p.size, image: p.image, price: unitPrice(),
-        variant: variant ? variant.label : '', plan: plan, qty: qty });
-    }
+    if (e.target.closest('#add')) S.addToCart({ id: p.id, name: p.name, brand: p.brand, size: p.size, image: p.image, price: unit(), variant: variant ? variant.label : '', eligible: S.eligible(p), qty: qty });
   });
-  root.addEventListener('change', function (e) { if (e.target.name === 'plan') { plan = e.target.value; update(); } });
-  var bar = document.createElement('div');
-  bar.className = 'sticky-buy';
-  bar.innerHTML = '<div class="sb-text"><p class="sb-name">' + S.esc(brand + ' ' + p.name) + '</p><p class="sb-price"></p></div><button class="btn" type="button">Add to cart</button>';
-  document.body.appendChild(bar);
-  bar.querySelector('button').addEventListener('click', function () { document.getElementById('add').click(); });
-  var addBtn = document.getElementById('add');
-  function barCheck() { bar.classList.toggle('is-on', addBtn.getBoundingClientRect().bottom < 0); }
-  window.addEventListener('scroll', barCheck, { passive: true }); barCheck();
-  var baseUpdate = update;
-  update = function () { baseUpdate(); bar.querySelector('.sb-price').textContent = S.money(unitPrice()) + (variant ? ' · ' + variant.label : ''); };
+
+  // papers + grading chart (WC Wagyu); other products show the papers with placeholders
+  var ps = document.getElementById('papers-section');
+  if (p.giftCard) ps.remove();
+  else {
+    document.getElementById('pdp-papers').innerHTML = S.papers(p, variant ? variant.label : null);
+    document.getElementById('pdp-grade').innerHTML = p.tier ? S.gradeChart(p.tier) + '<p style="margin-top: 16px"><a href="label.html">How to read the label</a></p>'
+      : '<p class="muted">' + (p.kit ? 'Each cut in the kit comes with its own papers.' : 'Grading for ' + S.esc(brand) + ': <em class="ph">[placeholder: grade, bloodline and origin from the brand]</em>') + '</p>';
+  }
+  var zip = document.getElementById('pdp-zip'); if (zip) S.zipCheck(zip, { secondary: true });
+
+  // mobile buy bar
+  var bar = null, addBtn = document.getElementById('add');
+  if (addBtn) {
+    bar = document.createElement('div');
+    bar.className = 'sticky-buy';
+    bar.innerHTML = '<div><p><b>' + S.txt(p.name) + '</b></p><p class="sb-price muted"></p></div><button class="btn btn--sm" type="button">Add to order</button>';
+    document.body.appendChild(bar);
+    bar.querySelector('button').addEventListener('click', function () { addBtn.click(); });
+    var check = function () { bar.classList.toggle('is-on', addBtn.getBoundingClientRect().bottom < 0); };
+    window.addEventListener('scroll', check, { passive: true }); check();
+  }
   update();
 
-  // Complete the order: other products, same brand first
   var others = S.products.filter(function (x) { return x.id !== p.id && !x.giftCard; })
-    .sort(function (a, b) { return (b.brand === p.brand) - (a.brand === p.brand) || (a.featured || 99) - (b.featured || 99); }).slice(0, 8);
+    .sort(function (a, c) { return (c.brand === p.brand) - (a.brand === p.brand) || (a.featured || 99) - (c.featured || 99); }).slice(0, 3);
   document.getElementById('more').innerHTML = others.map(S.card).join('');
-  document.getElementById('more-ship').textContent = 'Orders of ' + S.money(set.freeShippingCents) + ' or more ship free.';
   S.reveal();
 })();
 </script>
