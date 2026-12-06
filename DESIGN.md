@@ -40,46 +40,47 @@ What we took from them, and what we didn't, is listed under **References** below
 
 ## Color
 
-The core is the deck's family colors. Four were added: paper, candle, sage and clay. Sage became the house green, taking the role the olive and forest greens play in the references.
+The deck's family colors, with no red and no green. Pages are cream; sections alternate with bone and with solid dark bands in black, dark brown and cognac. Gold is the one bright accent, and it only appears on dark.
 
 | Token | Hex | Role |
 |---|---|---|
-| `--paper` *(new)* | `#FAF8F3` | Default page. A warm white, close to the references' cream. |
-| `--linen` | `#F4F0E8` | Alternate band (`.band--bone`); panels laid over photos. |
-| `--bone` | `#EDE8DC` | The prompt card's backdrop; placeholder photo blocks. |
-| `--ink` | `#100E0D` | Headings. Primary buttons. Black tier labels. |
+| `--linen` (`--paper` is the same value) | `#F4F0E8` | Default page. Text on dark bands. |
+| `--bone` | `#EDE8DC` | Alternate light band (`.band--bone`); light panels, label bands, the cart footer, placeholder photo blocks. |
+| `--ink` | `#100E0D` | Headings. Primary buttons. Black tier labels. Solid black bands (`.band--ink`) and the announce bar. |
 | `--text` | `#3A342E` | Body copy on light. |
-| `--pine` | `#2A2420` | Footer and the membership join band. |
-| `--ember` | `#8A5A35` | Cognac. Small capital labels, link underlines, the Gold tier band. |
-| `--ember-lt` | `#E0A654` | Accent on dark only. Never on paper or linen. |
+| `--pine` | `#2A2420` | Dark brown. Footer, the join band, the membership and "Host your own" panels, the Shop opener, the product "for the table" band. |
+| `--ember` | `#8A5A35` | Cognac. Small capital labels and link underlines on light; the Gold tier band; the prompt-card block; the guarantee callout; season tags; the "Our pick" flag; selected states; focus ring on light. |
+| `--ember-lt` | `#E0A654` | Gold. Italic words in headlines on dark bands and photos ("Gather *well*"), labels on dark, "Haus" in the wordmark on dark. Never on linen or bone. |
 | `--muted` | `#5E554A` | Secondary text on light. |
 | `--muted-dk` | `#C9C1B6` | Secondary text on dark. |
 | `--rule` | `#D9CFBF` | Decorative hairlines only. |
-| `--field` *(new)* | `#857867` | Borders on fields, chips and other controls, at 3:1 or better. |
-| `--candle` | `#F3DDB3` | The prompt card's stock; small labels on photos; highlights. |
-| `--sage` | `#4F5944` | Announce bar, "Our pick" flag, selected states, callouts. |
-| `--clay` | `#A2492B` | Focus ring on light. |
+| `--field` | `#857867` | Borders on fields, chips and other controls, at 3:1 or better. |
+| `--candle` | `#F3DDB3` | The prompt card's stock; placeholder highlights; focus ring on dark. |
+
+**Where the dark bands go:**
+- Home: the Sunday strip is black; Room for One More is a photo under a cognac tint; the membership panel is dark brown.
+- Gatherings: "Find your seat" is black; "Host your own" is a dark-brown panel.
+- Shop: the opener's text panel is dark brown.
+- Product: "It comes with something to talk about" is dark brown.
+- The Table: the Host Kits band is cognac.
+- Shipping: the guarantee is a cognac callout.
+- Every page ends with the "Gather *well*" photo band and the dark-brown footer.
 
 **Contrast** (WCAG ratios, computed):
-- ink on paper: 18.1:1
-- text on paper: 11.6:1
-- muted on paper: 6.9:1
-- ember on paper: 5.5:1
-- sage on paper: 7.0:1
-- clay on paper: 5.6:1
-- paper on sage: 7.0:1
-- paper on pine: 14.4:1
-- muted-dk on pine: 8.6:1
-- candle on ink: 14.5:1
-- ember on linen: 5.1:1
-- text on linen: 10.8:1
-- field on paper: 4.1:1
-- field on linen: 3.8:1
+- ink on linen: 16.9:1
+- text on linen: 10.8:1; on bone: 10.0:1
+- muted on linen: 6.4:1; on bone: 6.0:1
+- ember on linen: 5.1:1; on bone: 4.8:1
+- linen on ink: 16.9:1; on pine: 13.5:1; on ember: 5.1:1
+- muted-dk on ink: 10.8:1; on pine: 8.6:1
+- ember-lt on ink: 8.9:1; on pine: 7.1:1
+- ink on candle: 14.5:1
+- field on linen: 3.8:1; on bone: 3.5:1
 
 **Banned pairings:**
-- ember-lt on paper or linen (under 2:1);
-- ember on candle (4.4:1);
-- ember-lt on sage (3.4:1);
+- ember-lt on linen or bone (1.9:1);
+- ember-lt on ember (2.7:1), so text on cognac is linen;
+- ember or candle text on each other (4.4:1);
 - rule for any control border (1.5:1), so use field.
 
 ## Type
@@ -98,7 +99,7 @@ The core is the deck's family colors. Four were added: paper, candle, sage and c
 | H3 | 25–30px / 1.15 | Cormorant 500. |
 | Lede | clamp(22px, 2.1vw, 27px) / 1.4 | Cormorant 400. |
 | Statement | clamp(30px, 3.4vw, 48px) / 1.18 | Cormorant 400, with an italic close. |
-| Label (`.eyebrow`) | 12px / 700 / +0.18em | DM Sans capitals in ember on light, candle on photos. One per section, above the title. |
+| Label (`.eyebrow`) | 12px / 700 / +0.18em | DM Sans capitals in ember on light, gold on dark bands and photos. One per section, above the title. |
 | Body | 16.5px (phone) to 17px / 1.7 | DM Sans 400 in `--text`. |
 | Buttons and text links | 12.5px / 700 / +0.16em | DM Sans capitals. |
 | Fine | 14px | Terms, credits, placeholders. |
@@ -147,10 +148,10 @@ The core is the deck's family colors. Four were added: paper, candle, sage and c
 5. **The prompt card.** Candle stock, tilted, with an ember rule. The front has a question; a button turns it over to show the method.
 6. **Photo band.** A full-bleed photo under a 56% scrim, with centered words. Used for Room for One More and for the Thursday note at the top of every footer.
 7. **Season tiles.** Photo tiles with a label time, a title, a line and a small black label ("Shop the table"). The whole tile is the link.
-8. **Overlap.** A linen panel laid over the edge of a photo, for the membership invitation and "Host your own."
+8. **Overlap.** A dark-brown panel laid over the edge of a photo, for the membership invitation and "Host your own."
 9. **Events.** Gatherings listed like tickets: photo, date, title, place, who's cooking, seats, one button.
 10. **Label card** (the product card). A cut shown as its label:
-    - a tier band (Black is ink with an ember-lt rule, Gold is cognac, White is linen);
+    - a tier band (Black is ink with an ember-lt rule, Gold is cognac, White is bone);
     - the cut name in Cormorant;
     - the papers in one line;
     - one price.
@@ -159,17 +160,17 @@ The core is the deck's family colors. Four were added: paper, candle, sage and c
 ## Components
 
 - **Header.**
-  - Paper. On pages that open with a full-bleed photo, it's transparent over the photo until you scroll.
+  - Linen. On pages that open with a full-bleed photo, it's transparent over the photo until you scroll.
   - On desktop, search sits left, the wordmark is centered in spaced Cormorant capitals, and account and cart sit right. The menu runs centered underneath in small capitals.
-  - On phones: Menu and search, then the wordmark, then the cart. The full-screen menu is paper.
-- **Announce bar.** Sage, in small capitals: "Ships Monday to Wednesday from Atlanta. Arrives frozen or partially frozen, or we replace it." Shorter on phones.
+  - On phones: Menu and search, then the wordmark, then the cart. The full-screen menu is linen.
+- **Announce bar.** Black, in small capitals with a gold link: "Ships Monday to Wednesday from Atlanta. Arrives frozen or partially frozen, or we replace it." Shorter on phones.
 - **Footer.**
   - It opens with the Thursday note as a photo band ("GATHER *well*").
   - Then come the pine columns, a large spaced wordmark, and the legal line.
 - **Forms.**
-  - 50px square fields on white with a field-color border and a 2px clay focus ring.
+  - 50px square fields on white with a field-color border and a 2px cognac focus ring.
   - The join form keeps the auto-renew terms directly above a separate consent box.
-- **Shipping page.** One narrow column in a plain FAQ voice, after White Oak Pastures, with the guarantee in a sage callout.
+- **Shipping page.** One narrow column in a plain FAQ voice, after White Oak Pastures, with the guarantee in a cognac callout.
 - **Accordions.** Native `details`, with a Cormorant summary and a plus that turns.
 - **Cart drawer.** One subtotal, ship day, ZIP check, gift note, and the guarantee. Members' savings are applied at checkout and not itemized in the cart.
 - **Photo credits.** Plain text ("Stand-in photo: Name / Unsplash"), not links, so they don't add tab stops. The footer links the full list.
