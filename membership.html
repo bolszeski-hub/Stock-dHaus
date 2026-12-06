@@ -29,7 +29,7 @@
 <div class="wrap">
 <p class="eyebrow">Membership</p>
 <h1 id="page-title" class="h1 caps">Pull up <em>a</em> chair</h1>
-<p class="lede">Membership is how Stock'dHaus becomes part of your week. You save on every order, the Thursday note lands before the weekend, and every so often there's a reason to set one more place.</p>
+<p class="lede">Members pay less on every order, hear first about limited cuts and Long Table dinners, and get a note every Thursday with one cut and one way to cook it.</p>
 <div class="btns"><a class="btn btn--light" href="#tiers-title">Find your way in</a></div>
 </div>
 <p class="hero-credit">Stand-in photo: Kwami Fattah Al Sissi / Unsplash</p>
@@ -41,8 +41,8 @@
 <h2 id="what-title" class="h2">What changes when you join.</h2>
 </div>
 <div class="promises" data-reveal>
+<div class="promise"><h3 class="h3">Your member price on everything.</h3><p>Every cut, every Host Kit, every order. The member price is printed next to the list price across the shop, so you can see the difference before you join.</p></div>
 <div class="promise"><h3 class="h3">Thursday's note.</h3><p>One cut, one way to cook it and one question for the table. It's in your inbox before the weekend gets busy.</p></div>
-<div class="promise"><h3 class="h3">Your member price on everything.</h3><p>Every cut, every Host Kit, every order, applied at checkout. Anyone can shop here. Members just save.</p></div>
 <div class="promise"><h3 class="h3">The Table Book.</h3><p>A welcome guide covering how to read the label, how to cook for eight or twelve, and a year of prompts for the table. <em class="ph">[placeholder: print, digital or both]</em></p></div>
 <div class="promise"><h3 class="h3">First word on the Long Table.</h3><p>Dates for Long Table dinners go to members before anyone else. <a href="gatherings.html">Gatherings</a></p></div>
 </div>
@@ -53,7 +53,7 @@
 <div class="wrap">
 <div class="head">
 <h2 id="tiers-title" class="h2 caps">Three ways <em>in</em></h2>
-<p class="muted">One fee a year. Pick the one that sounds like your house. It renews each year until you cancel, and you can cancel online whenever you like.</p>
+<p class="muted">One fee a year. The more you cook, the further up it makes sense to go. It renews each year until you cancel, and you can cancel online whenever you like.</p>
 </div>
 <div class="tiers" id="tiers"></div>
 </div>
@@ -95,7 +95,7 @@
 <div class="wrap cols cols--4-8">
 <h2 id="mfaq-title" class="h2">Questions people ask.</h2>
 <div class="acc">
-<details><summary>Do I have to be a member to buy?</summary><div class="acc-body"><p>No. Anyone can buy, at the price on the page. Members get their member price at checkout.</p></div></details>
+<details><summary>Do I have to be a member to buy?</summary><div class="acc-body"><p>No. Anyone can buy at the list price. The member price is shown next to it, and members get it at checkout.</p></div></details>
 <details><summary>Is this a subscription box?</summary><div class="acc-body"><p>No. Membership renews once a year. Nothing ships unless you order it.</p></div></details>
 <details><summary>Which tier should I choose?</summary><div class="acc-body"><p>Go by how often people end up at your table. Porch suits a cook who hosts now and then. Table is for the house that does Sunday supper most weeks. Hearth is for the house everyone ends up at, with WC Wagyu Black and seats at the Long Table.</p></div></details>
 <details><summary>Can I change tiers?</summary><div class="acc-body"><p><em class="ph">[placeholder: upgrade and downgrade rules, and how the fee is prorated]</em></p></div></details>
@@ -121,6 +121,7 @@
       '<p class="tier-for">' + S.esc(t.for) + '</p>' +
       '<p class="tier-fee"><b class="num">' + S.money(t.feeCents) + '</b> a year</p>' +
       '<p class="tier-pct">' + t.pct + '% off every order</p>' +
+      '<p class="tier-payback">The fee is covered at about ' + S.money(Math.round(t.feeCents / t.pct)  * 100) + ' a year in orders.</p>' +
       '<ul>' + t.perks.map(function (x) { return '<li>' + S.txt(x) + '</li>'; }).join('') + '</ul>' +
       '<button class="btn btn--block' + (t.core ? '' : ' btn--ghost') + '" type="button" data-join="' + t.id + '">Join ' + t.name + '</button>' +
       '<p class="credit">' + S.credit(t.photo) + '</p>' +

@@ -1,18 +1,43 @@
-# Stock'dHaus design system: "Set a place", hospitality edition
+# Stock'dHaus design system: the cook's long table
 
-The site is built around people, not products. Somebody should land on it and think of their own table and the people around it. The beef is how that evening happens, so it comes second.
+**Proof in the product. Connection at the table.** The site leads with the cook and the cut. The table is what their cooking earns, so it comes last on the page, not first.
 
-The colors come from the Stock'dHaus brand deck. The presentation borrows from four hospitality brands Lindsey pointed to:
-- **Blackberry Farm:** barn dinners, and a place-led brand that extends into a shop.
-- **White Oak Pastures:** provenance and a plain-spoken, farm-to-door voice.
-- **Outstanding in the Field:** the long-table format.
-- **Serenbe:** chef's-table community dinners.
+This follows the December 2026 research report (v3), which scored a cook-led site at 4.6 and a gathering-led one at 3.8. An earlier version of this site was gathering-led, and it read as Lindsey's starting hypothesis and not as what the research found.
 
-What we took from them, and what we didn't, is listed under **References** below. The site doesn't copy any of them, and it doesn't borrow from the Stock'd Up or WC Wagyu sites.
+## What the research says buyers care about
+
+The lead member is the Host Cook: 35 to 55, household income of $150K or more, a Southeast suburban homeowner who does the cooking and already pays for graded meat. In the report's words, they'll pay a fee for "better meat with proof, member pricing, and fewer weekend errands," and they stay for "the dinners they're proud of."
+
+| What they care about | Where the site answers it |
+|---|---|
+| **Proof.** Grade and provenance are what separate buyers. | The label section on Home, The Label in the main menu, one grading chart used on Home, The Label and product pages. |
+| **A visible payback.** The fee works only if the saving can be seen. | The member price sits next to the list price on every card, product page and in the cart. Home has one example. The three fees and the point where each is covered stay on the Membership page. No calculator. |
+| **It arrives frozen.** Thawed or late boxes are the category's top complaint. | The guarantee and the ship days are in the bar at the top, the facts row on Home, the ZIP check on Home, on product pages and in the cart. |
+| **Fewer errands, and confidence before guests arrive.** | How membership works in three steps; cooking notes; Host Kits with quantities and a timeline. |
+| **The dinners they're proud of.** | The prompt card, Room for One More, and shop by occasion. These support the story and don't lead it. |
+
+Two rules from the report:
+- **Warmth must not dilute the proof.** Product pages, labels and the grading page stay strict. Warmth lives in the photography, the kits, the inserts and the emails.
+- **Savings are shown, not shouted.** Lindsey asked that savings be visible without being the focus, and without a calculator.
+
+The look still borrows from four hospitality brands Lindsey pointed to: Blackberry Farm, White Oak Pastures, Outstanding in the Field and Serenbe. What we took from them is under **References**.
 
 ## The idea in one line
 
-**Cook for your people.** Every page answers two questions: *who are you cooking for?* and *what will make that easier?* People come first and product second. The membership fees appear on the Membership page and nowhere else.
+**Cook for your people.** Every page answers the cook's questions in this order: *what exactly am I serving, what does it cost me, will it arrive cold,* and then *what will make the evening easier?*
+
+## Home, in order
+
+1. Hero: the long table, with "Cook for your people" and the offer in one sentence.
+2. Facts row: proof on every cut, member prices, ship days, the arrival guarantee.
+3. Who we are: Stock'd Up supplies restaurant kitchens, and Stock'dHaus brings the same cuts home to the cook.
+4. The label, on black: a real label next to what each line means.
+5. Four cuts from the shop, each with the list price and the member price.
+6. How membership works in three steps, with one member-and-list example.
+7. Shipping: the guarantee and a ZIP check.
+8. In every box: the method and a question for the table.
+9. Host Kits: Room for One More.
+10. Shop by occasion.
 
 ## References
 
@@ -26,8 +51,9 @@ What we took from them, and what we didn't, is listed under **References** below
 ## What this is not
 
 - **Not a price sheet.**
-  - No savings arithmetic, no "members pay $X" next to list price, no calculators.
-  - Products show one price and a quiet line saying members save.
+  - The member price is one small line under the list price. No calculators, no savings arithmetic, no "% OFF".
+  - The three annual fees appear on the Membership page only.
+- **Not a hospitality brand.** The report's warning: if Stock'dHaus looks like one, it competes on mood against brands with bigger budgets.
 - **Not an AI template.**
   - Labels, collages and frames vary from section to section, so no layout repeats.
   - No three identical icon cards.
@@ -58,7 +84,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 | `--candle` | `#F3DDB3` | The prompt card's stock; placeholder highlights; focus ring on dark. |
 
 **Where the dark bands go:**
-- Home: "What a good night looks like" is black; Room for One More is a photo under a cognac tint; the membership panel is dark brown.
+- Home: the label section is black; the prompt card sits on a cognac block; Room for One More is a photo under a cognac tint.
 - Gatherings: "Find your seat" is black; "Host your own" is a dark-brown panel.
 - Shop: the opener's text panel is dark brown.
 - Product: "It comes with something to talk about" is dark brown.
@@ -140,21 +166,19 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 ## Signature components
 
 1. **Full-bleed hero.** One photo edge to edge, with the header laid over it. A centered small label, then a capitals headline, one line of lede, a white outline button and a text link.
-2. **Collage.** Three photos staggered: one tall, one square set lower, one landscape. Used for the opening statement on Home and for how an evening goes on Gatherings.
-3. **What a good night looks like.** Five moments from an evening, each a portrait photo with a title and a sentence. No days and no clock times: Lindsey asked that a schedule not be a focus.
-   - On desktop, every other one sits lower.
-   - On phones, they scroll sideways.
-4. **The frame.** A thin ruled box with the object breaking out of its left edge. Here the object is the prompt card on a bone block, in the place of Blackberry Farm's book photo.
-5. **The prompt card.** Candle stock, tilted, with an ember rule. The front has a question; a button turns it over to show the method.
+2. **Collage.** Three photos staggered: one tall, one square set lower, one landscape. Used for "who we are" on Home (the cook at the grill, the kitchen, the table) and for how an evening goes on Gatherings.
+3. **The label, explained.** A full-size label on a black band, next to what each line means. This is the proof, and it sits near the top of Home.
+4. **The frame.** A thin ruled box with the object breaking out of its left edge. Here the object is the prompt card on a cognac block, in the place of Blackberry Farm's book photo.
+5. **The prompt card.** Candle stock, tilted, with an ember rule. One side is the method for the cut; the other is a question for the table. A button turns it over.
 6. **Photo band.** A full-bleed photo under a 56% scrim, with centered words. Used for Room for One More and for the Thursday note at the top of every footer.
 7. **Season tiles.** Photo tiles with a label time, a title, a line and a small black label ("Shop the table"). The whole tile is the link.
-8. **Overlap.** A dark-brown panel laid over the edge of a photo, for the membership invitation and "Host your own."
+8. **Overlap.** A dark-brown panel laid over the edge of a photo, for "Host your own" on Gatherings.
 9. **Events.** Gatherings listed like tickets: photo, date, title, place, who's cooking, seats, one button.
 10. **Label card** (the product card). A cut shown as its label:
     - a tier band (Black is ink with an ember-lt rule, Gold is cognac, White is bone);
     - the cut name in Cormorant;
     - the papers in one line;
-    - one price.
+    - the list price, with the member price in a smaller line under it.
 11. **The extra place.** The SVG table with one more place set, on The Table page.
 
 ## Components
@@ -172,7 +196,9 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
   - The join form keeps the auto-renew terms directly above a separate consent box.
 - **Shipping page.** One narrow column in a plain FAQ voice, after White Oak Pastures, with the guarantee in a cognac callout.
 - **Accordions.** Native `details`, with a Cormorant summary and a plus that turns.
-- **Cart drawer.** One subtotal, ship day, ZIP check, gift note, and the guarantee. Members' savings are applied at checkout and not itemized in the cart.
+- **Cart drawer.** The subtotal at list price, one line saying what members would pay for the same order, ship day, ZIP check, gift note, and the guarantee.
+- **Facts row.** Four short facts under the Home hero, in small capitals with one line each.
+- **Menu.** Shop, Membership, The Label, The Table, Gatherings, Our Story. The Label is in the main menu because the report calls it the brand's anchor page.
 - **Photo credits.** Plain text ("Stand-in photo: Name / Unsplash"), not links, so they don't add tab stops. The footer links the full list.
 - **Placeholders.** `[placeholder: …]` in italic on a candle highlight, so every gap is visible in review.
 

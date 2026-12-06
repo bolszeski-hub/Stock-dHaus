@@ -38,6 +38,16 @@
   };
   S.eligible = function (p) { return p.memberEligible !== false; };
   S.SAVE_LINE = 'Members save on every order.';
+  // Member prices, shown quietly next to the list price. The range runs from the top tier's
+  // discount to the first tier's, so no tier fee or name is needed outside the Membership page.
+  S.memberRange = function (cents) {
+    var pcts = S.tiers.map(function (t) { return t.pct; });
+    return { lo: Math.round(cents * (100 - Math.max.apply(null, pcts)) / 100), hi: Math.round(cents * (100 - Math.min.apply(null, pcts)) / 100) };
+  };
+  S.memberText = function (cents) {
+    var r = S.memberRange(cents);
+    return 'Members pay ' + S.price(r.lo) + ' to ' + S.price(r.hi);
+  };
 
   var ICON = {
     search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
@@ -248,7 +258,8 @@
     var flag = S.isExclusive(p.brand) ? '<p class="lcard-flag">U.S. exclusive</p>' : '';
     var from = S.fromPrice(p);
     var priceHtml = from == null ? '<p class="lcard-price"><em class="ph">[placeholder: price]</em></p>'
-      : '<p class="lcard-price">' + (p.variants ? '<small>From</small>' : '') + S.price(from) + '</p>';
+      : '<p class="lcard-price">' + (p.variants ? '<small>From</small>' : '') + S.price(from) +
+        (S.eligible(p) ? '<span class="lcard-member">Members from ' + S.price(S.memberRange(from).lo) + '</span>' : '') + '</p>';
     var action = p.price == null || p.variants ? '<a class="btn btn--ghost btn--sm" href="product.html?id=' + p.id + '" tabindex="-1" aria-hidden="true">' + (p.giftCard ? 'Choose' : p.variants ? 'Choose' : 'Details') + '</a>'
       : '<button class="btn btn--ghost btn--sm" type="button" data-quick="' + p.id + '" aria-label="Add ' + S.esc(brand + ' ' + p.name.replace(/\[|\]/g, '')) + ' to your order">Add</button>';
     var bits = S.papersBits(p).filter(Boolean);
@@ -288,12 +299,13 @@
   // ---------- shell ----------
   var nav = [
     ['shop.html', 'Shop', 'shop'],
-    ['table.html', 'The Table', 'table'],
     ['membership.html', 'Membership', 'membership'],
+    ['label.html', 'The Label', 'label'],
+    ['table.html', 'The Table', 'table'],
     ['gatherings.html', 'Gatherings', 'gatherings'],
     ['our-story.html', 'Our Story', 'story']
   ];
-  var extra = [['gifting.html', 'Gifting', 'gifting'], ['label.html', 'The Label', 'label'], ['shipping.html', 'Shipping & Guarantee', 'shipping'], ['faq.html', 'FAQ', 'faq'], ['account.html', 'Member account', 'account']];
+  var extra = [['gifting.html', 'Gifting', 'gifting'], ['shipping.html', 'Shipping & Guarantee', 'shipping'], ['faq.html', 'FAQ', 'faq'], ['account.html', 'Member account', 'account']];
   function link(n, cls) { return '<a href="' + n[0] + '"' + (cls ? ' class="' + cls + '"' : '') + (n[2] === page ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }
   var WORDMARK = 'Stock\'d<i>Haus</i>';
 
@@ -431,7 +443,7 @@
     '<div class="drawer-lines"></div>' +
     '<div class="drawer-foot">' +
     '<p class="subtotal"><span>Subtotal</span><b class="t-sub num"></b></p>' +
-    '<p class="drawer-note">' + S.SAVE_LINE + ' Your member price is applied at checkout. <a href="membership.html">About membership</a></p>' +
+    '<p class="drawer-note t-member"></p>' +
     '<p class="drawer-note t-ship"></p>' +
     '<div class="cart-zip" style="margin-top: 16px"></div>' +
     '<label class="check" style="margin: 16px 0 8px"><input type="checkbox" id="gift-check"> This is a gift. Add a note and we\'ll print it for the box.</label>' +
@@ -468,6 +480,14 @@
     var badge = header.querySelector('.cart-count');
     badge.textContent = t.count; badge.hidden = t.count === 0;
     drawer.querySelector('.t-sub').textContent = S.price(t.sub);
+    // what members would pay for this order: only member-eligible lines are discounted
+    var m = S.cart.reduce(function (a, l) {
+      var prod = S.product(l.id), r = prod && S.eligible(prod) ? S.memberRange(l.price) : { lo: l.price, hi: l.price };
+      a.lo += r.lo * l.qty; a.hi += r.hi * l.qty; return a;
+    }, { lo: 0, hi: 0 });
+    drawer.querySelector('.t-member').innerHTML = m.lo < t.sub
+      ? 'Members would pay ' + S.price(m.lo) + ' to ' + S.price(m.hi) + ' for this order. <a href="membership.html">About membership</a>'
+      : 'Members save on every order. <a href="membership.html">About membership</a>';
     var left = set.freeShippingCents - t.sub;
     drawer.querySelector('.t-ship').innerHTML = S.esc(S.shipText()) + ' ' + (left > 0 ? S.money(left) + ' more and it ships free <em class="ph">[sample threshold]</em>.' : 'This order ships free <em class="ph">[sample threshold]</em>.');
     drawer.querySelector('.drawer-lines').innerHTML = S.cart.length ? S.cart.map(lineHtml).join('') :

@@ -25,11 +25,11 @@
 <main>
 
 <section class="split split--dark" aria-labelledby="shop-title">
-<div class="split-media"><img src="images/people/table-setting.webp" alt="" width="1400" height="2104" fetchpriority="high" style="object-position: center 60%"><p class="credit">Stand-in photo: Annie Spratt / Unsplash</p></div>
+<div class="split-media"><img src="images/people/grill-apron.webp" alt="" width="1600" height="1068" fetchpriority="high" style="object-position: 60% center"><p class="credit">Stand-in photo: Vincent Keiman / Unsplash</p></div>
 <div class="split-text">
 <p class="eyebrow">Shop</p>
-<h1 id="shop-title" class="h1 caps">What <em>are you</em> cooking <em>for?</em></h1>
-<p class="lede" id="shop-line">Start with the occasion, or go straight to the cut. Every cut comes with its papers, and members save on every order.</p>
+<h1 id="shop-title" class="h1 caps">Every cut <em>carries its</em> papers</h1>
+<p class="lede" id="shop-line">Shop by cut or by occasion. Each one shows its grade, the price anyone pays and the price members pay.</p>
 <div class="small muted" style="margin-top: 28px">
 <p>Ships Monday to Wednesday from Atlanta.</p>
 <p>Arrives frozen or partially frozen, or we replace it.</p>
@@ -41,8 +41,8 @@
 <div class="wrap">
 <div id="brand-note" hidden style="margin-bottom: 40px"></div>
 <div class="chips" role="group" aria-label="Shop by" style="margin-bottom: 14px">
+<button type="button" class="chip" data-view="protein">By cut</button>
 <button type="button" class="chip" data-view="occasion">By occasion</button>
-<button type="button" class="chip" data-view="protein">By what it is</button>
 </div>
 <div class="chips" id="chips" role="group" aria-label="Filter"></div>
 <div id="occasion-list"></div>
@@ -56,6 +56,7 @@
 <option value="name">Name, A to Z</option>
 </select></div>
 </div>
+<h2 class="visually-hidden">Products</h2>
 <p class="result-count" id="count" aria-live="polite"></p>
 <div class="cards cards--3" id="grid"></div>
 <p class="fine" style="margin-top: 24px">Prices are samples. Until the January shoot, each cut is shown as its label rather than a photo.</p>
@@ -70,7 +71,7 @@
 (function () {
   var S = window.SH;
   var state = {
-    view: S.param('view') === 'protein' || S.param('category') ? 'protein' : 'occasion',
+    view: S.param('view') === 'occasion' || S.param('occasion') ? 'occasion' : 'protein',
     category: S.param('category') || '', occasion: S.param('occasion') || '', brand: S.param('brand') || '',
     q: (S.param('q') || '').toLowerCase(), sort: 'featured'
   };
@@ -78,7 +79,7 @@
 
   function syncUrl() {
     var url = new URL(location.href);
-    ['view', 'category', 'occasion', 'brand'].forEach(function (k) { if (state[k] && !(k === 'view' && state[k] === 'occasion')) url.searchParams.set(k, state[k]); else url.searchParams.delete(k); });
+    ['view', 'category', 'occasion', 'brand'].forEach(function (k) { if (state[k] && !(k === 'view' && state[k] === 'protein')) url.searchParams.set(k, state[k]); else url.searchParams.delete(k); });
     history.replaceState(null, '', url);
   }
   function chip(group, val, label, n) {

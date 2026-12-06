@@ -390,12 +390,15 @@ button { cursor: pointer; }
 .lcard-foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .lcard-price { font-size: 19px; font-weight: 500; margin: 0; line-height: 1.2; color: var(--ink); }
 .lcard-price small { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+/* the member price sits under the list price, smaller: there to be seen, not to lead */
+.lcard-member { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--ember); }
 .lcard .btn { position: relative; z-index: 2; --fg: var(--ink); --bg: var(--paper); flex: none; }
 
 /* single price + quiet member line */
 .price { font-size: clamp(28px, 3vw, 34px); font-weight: 500; letter-spacing: -.01em; margin: 0; color: var(--ink); }
 .price small { font-size: 15px; font-weight: 400; color: var(--muted); margin-right: 6px; }
 .save-line { font-size: 15px; color: var(--fg-2); margin-top: 6px; }
+.save-line b { font-weight: 500; color: var(--ember); }
 
 /* ---------- tiers (Membership only) ---------- */
 .tiers { display: grid; gap: 22px; }
@@ -429,6 +432,30 @@ button { cursor: pointer; }
 .steps > li::before { content: counter(s, upper-roman); display: block; font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--accent); margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .steps .h3 { margin-bottom: 10px; }
 .steps p { color: var(--fg-2); }
+
+/* facts bar under the Home hero: the four things the research says buyers check first */
+.facts-band { background: var(--bone); border-bottom: 1px solid var(--rule); }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.facts li { padding: 22px 16px 22px 0; border-top: 1px solid var(--rule); }
+.facts li:nth-child(-n+2) { border-top: 0; }
+.facts li:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--rule); }
+.facts b { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
+.facts span { display: block; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+@media (min-width: 900px) {
+  .facts { grid-template-columns: repeat(4, 1fr); }
+  .facts li, .facts li:nth-child(even) { padding: 28px 28px; border-top: 0; border-left: 1px solid var(--rule); }
+  .facts li:first-child { border-left: 0; padding-left: 0; }
+}
+/* the label shown as a figure on Home */
+.label-fig { margin: 0; }
+.label-fig figcaption { margin-top: 14px; }
+/* one member-and-list example */
+.price-eg { max-width: 760px; margin: clamp(44px, 5vw, 72px) auto 0; padding: 30px clamp(20px, 4vw, 44px); text-align: center; background: var(--linen); border: 1px solid var(--rule); }
+.price-eg-what { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ember); margin: 0 0 12px; }
+.price-eg-line { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; color: var(--ink); margin: 0 0 10px; }
+.price-eg-line b { font-weight: 500; white-space: nowrap; }
+.zip-panel { background: var(--bone); border: 1px solid var(--rule); padding: clamp(28px, 4vw, 48px); }
+.tier-payback { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
 
 /* promises */
 .promises { display: grid; border-top: 1px solid var(--line); }

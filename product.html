@@ -28,18 +28,7 @@
 <div class="wrap" id="pdp"></div>
 </section>
 
-<section class="band band--pine" aria-labelledby="table-title" id="for-table">
-<div class="wrap cols cols--center">
-<div data-reveal>
-<p class="kicker">For the table</p>
-<h2 id="table-title" class="h2">It comes with something to talk about.</h2>
-<p class="muted" style="margin-top: 20px">Every box carries a prompt card. On the front is a question for the table. On the back is how to cook what's in the box, in one line.</p>
-</div>
-<div id="pdp-card"></div>
-</div>
-</section>
-
-<section class="band" aria-labelledby="papers-title" id="papers-section">
+<section class="band band--bone" aria-labelledby="papers-title" id="papers-section">
 <div class="wrap cols cols--5-7">
 <div data-reveal>
 <h2 id="papers-title" class="h2">Where it sits on the chart.</h2>
@@ -49,7 +38,18 @@
 </div>
 </section>
 
-<section class="band band--bone" aria-labelledby="more-title">
+<section class="band band--pine" aria-labelledby="table-title" id="for-table">
+<div class="wrap cols cols--center">
+<div data-reveal>
+<p class="kicker">In every box</p>
+<h2 id="table-title" class="h2">It comes with the method, and a question for the table.</h2>
+<p class="muted" style="margin-top: 20px">Every box carries a card. One side is how to cook what's in the box, in one line. The other is a question to read out once the plates are down.</p>
+</div>
+<div id="pdp-card"></div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="more-title">
 <div class="wrap">
 <div class="head"><h2 id="more-title" class="h2">More for the same table.</h2></div>
 <div class="cards cards--3" id="more"></div>
@@ -108,7 +108,7 @@
   function update() {
     var c = unit();
     document.getElementById('price').innerHTML = c == null ? '<p class="price"><em class="ph">[placeholder: price]</em></p>'
-      : '<p class="price num">' + S.price(c) + '</p>' + (S.eligible(p) ? '<p class="save-line">' + S.SAVE_LINE + ' <a href="membership.html">Membership</a></p>' : '');
+      : '<p class="price num">' + S.price(c) + '</p>' + (S.eligible(p) ? '<p class="save-line"><b>' + S.memberText(c) + '.</b> Anyone can buy at the price above. <a href="membership.html">About membership</a></p>' : '');
     var vl = document.getElementById('vlabel'); if (vl && variant) vl.textContent = variant.label;
     var q = document.getElementById('qty'); if (q) q.textContent = qty;
     if (bar) bar.querySelector('.sb-price').textContent = (c == null ? '' : S.price(c)) + (variant ? ' · ' + variant.label : '');
