@@ -4,47 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shop · Stock'dHaus</title>
-<meta name="description" content="Shop wagyu, beef, pork, poultry and seafood by protein or by occasion. List and member prices side by side on every cut.">
+<meta name="description" content="What are you cooking for? Shop by occasion or by cut. Every cut comes with its papers; members save on every order.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stock'dHaus">
 <meta property="og:title" content="Shop · Stock'dHaus">
-<meta property="og:description" content="Shop wagyu, beef, pork, poultry and seafood by protein or by occasion. List and member prices side by side on every cut.">
-<meta property="og:image" content="https://stockd-haus.vercel.app/images/real-carving.webp">
+<meta property="og:description" content="What are you cooking for? Shop by occasion or by cut. Every cut comes with its papers; members save on every order.">
+<meta property="og:image" content="https://stockd-haus.vercel.app/images/people/long-table-friends.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#100E0D">
+<meta name="theme-color" content="#F4F0E8">
 <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,600;1,500&amp;family=Schibsted+Grotesk:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&amp;display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="shop">
 
 <main>
-<section class="section page-head" aria-labelledby="shop-title">
-<div class="wrap split">
+
+<section class="opener" aria-labelledby="shop-title">
+<div class="wrap cols cols--7-5 cols--end">
 <div>
-<h1 id="shop-title" class="h1">The shop.</h1>
-<p class="lede" id="shop-line">Every cut shows two prices: list, and what Table members pay. Anyone can buy. Shop by what it is, or by what you're cooking for.</p>
+<h1 id="shop-title" class="h1">What are you <em>cooking for?</em></h1>
+<p class="lede" id="shop-line">Start with the occasion, or go straight to the cut. Every cut comes with its papers, and members save on every order.</p>
 </div>
-<div class="push small">
-<p class="muted" style="margin-bottom: 8px">Ships Monday to Wednesday from Atlanta.</p>
-<p class="muted">Arrives frozen or partially frozen, or we replace it.</p>
+<div class="small muted">
+<p>Ships Monday to Wednesday from Atlanta.</p>
+<p>Arrives frozen or partially frozen, or we replace it.</p>
 </div>
 </div>
 </section>
 
-<section class="section section--tight" style="padding-top: 0; border-top: 0" aria-label="Products">
+<section class="band band--flush-top" aria-label="Products">
 <div class="wrap">
-<div class="brand-note" id="brand-note" hidden></div>
-<div class="view-tabs" role="group" aria-label="Shop by">
-<button type="button" class="chip" data-view="protein">By protein</button>
+<div id="brand-note" hidden style="margin-bottom: 40px"></div>
+<div class="chips" role="group" aria-label="Shop by" style="margin-bottom: 14px">
 <button type="button" class="chip" data-view="occasion">By occasion</button>
+<button type="button" class="chip" data-view="protein">By what it is</button>
 </div>
+<div class="chips" id="chips" role="group" aria-label="Filter"></div>
 <div id="occasion-list"></div>
-<div class="filter-group"><div class="chips" id="chips" role="group" aria-label="Filter"></div></div>
 <div class="shop-tools">
 <div class="field"><label for="q">Search</label><input class="input" id="q" type="search" placeholder="Ribeye, Black, seafood…"></div>
 <div class="field"><label for="sort">Sort</label>
@@ -57,8 +58,10 @@
 </div>
 <p class="result-count" id="count" aria-live="polite"></p>
 <div class="cards cards--3" id="grid"></div>
+<p class="fine" style="margin-top: 24px">Prices are samples. Until the January shoot, each cut is shown as its label rather than a photo.</p>
 </div>
 </section>
+
 </main>
 
 <script src="assets/js/catalog.js"></script>
@@ -67,7 +70,7 @@
 (function () {
   var S = window.SH;
   var state = {
-    view: S.param('view') === 'occasion' || S.param('occasion') ? 'occasion' : 'protein',
+    view: S.param('view') === 'protein' || S.param('category') ? 'protein' : 'occasion',
     category: S.param('category') || '', occasion: S.param('occasion') || '', brand: S.param('brand') || '',
     q: (S.param('q') || '').toLowerCase(), sort: 'featured'
   };
@@ -75,7 +78,7 @@
 
   function syncUrl() {
     var url = new URL(location.href);
-    ['view', 'category', 'occasion', 'brand'].forEach(function (k) { if (state[k] && !(k === 'view' && state[k] === 'protein')) url.searchParams.set(k, state[k]); else url.searchParams.delete(k); });
+    ['view', 'category', 'occasion', 'brand'].forEach(function (k) { if (state[k] && !(k === 'view' && state[k] === 'occasion')) url.searchParams.set(k, state[k]); else url.searchParams.delete(k); });
     history.replaceState(null, '', url);
   }
   function chip(group, val, label, n) {
@@ -92,14 +95,17 @@
     } else {
       chips.innerHTML = chip('occasion', '', 'Every occasion') + S.occasions.map(function (o) { return chip('occasion', o.id, o.name); }).join('');
       var o = S.occasions.find(function (x) { return x.id === state.occasion; });
-      occ.innerHTML = o ? '<div class="occasion-intro"><p class="tag-label">' + o.cadence + '</p><h2 class="h2">' + o.name + '.</h2><p class="muted">' + S.esc(o.line) + ' <a href="table.html#rituals">About the table rituals</a>.</p></div>' : '';
+      occ.innerHTML = o ? '<div class="occasion-intro"><p class="kicker">' + o.when + '</p><h2 class="h2">' + o.name + '.</h2><p class="muted">' + S.esc(o.line) + ' <a href="table.html#rituals">The rituals</a></p></div>'
+        : state.q || state.brand ? '' : '<ul class="seasons" style="margin-top: 28px">' + S.occasions.map(function (x) {
+          return '<li class="season is-in">' + S.img(x.photo, x.alt) + '<div class="season-body"><p class="season-when">' + x.when + '</p><h2 class="h3"><a href="shop.html?occasion=' + x.id + '" data-occ="' + x.id + '">' + x.name + '</a></h2><p>' + S.esc(x.line) + '</p></div></li>';
+        }).join('') + '</ul><p class="credit">Stand-in photos: ' + S.occasions.map(function () { return S.esc(S.PHOTOS[x.photo][0]); }).join(', ') + ' / Unsplash.</p>';
     }
     var brand = S.brand(state.brand), note = document.getElementById('brand-note');
     note.hidden = !brand;
-    if (brand) note.innerHTML = '<div class="head-row" style="margin:0"><h2 class="h2">' + S.esc(brand.name) + '.</h2><a class="quiet" href="shop.html">Show every brand</a></div>' +
-      (brand.usExclusive ? '<p class="excl">' + S.esc(S.exclusiveNote(brand.name)) + '</p>' : '') +
-      '<p class="muted measure">' + S.txt(brand.story || brand.line) + '</p>' +
-      (brand.site ? '<p><a href="' + brand.site + '" target="_blank" rel="noopener">Visit ' + S.esc(brand.name) + '</a></p>' : '');
+    if (brand) note.innerHTML = '<p class="kicker">The brands we carry</p><h2 class="h2">' + S.esc(brand.name) + '.</h2>' +
+      (brand.usExclusive ? '<p class="excl" style="margin-top: 14px">' + S.esc(S.exclusiveNote(brand.name)) + '</p>' : '') +
+      '<p class="muted measure" style="margin-top: 14px">' + S.txt(brand.story || brand.line) + '</p>' +
+      '<p><a href="shop.html">Show every brand</a>' + (brand.site ? ' · <a href="' + brand.site + '" target="_blank" rel="noopener">Visit ' + S.esc(brand.name) + '</a>' : '') + '</p>';
 
     var list = S.products.filter(function (p) {
       if (state.brand && p.brand !== state.brand) return false;
@@ -123,6 +129,8 @@
   document.addEventListener('click', function (e) {
     var v = e.target.closest('[data-view]');
     if (v) { state.view = v.dataset.view; state.category = ''; state.occasion = ''; syncUrl(); draw(); return; }
+    var oc = e.target.closest('[data-occ]');
+    if (oc) { e.preventDefault(); state.occasion = oc.dataset.occ; syncUrl(); draw(); document.getElementById('chips').querySelector('[aria-pressed="true"]').focus(); return; }
     var c = e.target.closest('[data-group]');
     if (c) { state[c.dataset.group] = c.dataset.val; syncUrl(); draw(); }
   });

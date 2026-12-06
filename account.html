@@ -3,73 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Member account · Stock'dHaus</title>
-<meta name="description" content="Your tier, savings against the fee, renewal date, and cancel online.">
+<title>Your account · Stock'dHaus</title>
+<meta name="description" content="Your membership, renewal date, orders and the cancel button, all on one page.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stock'dHaus">
-<meta property="og:title" content="Member account · Stock'dHaus">
-<meta property="og:description" content="Your tier, savings against the fee, renewal date, and cancel online.">
-<meta property="og:image" content="https://stockd-haus.vercel.app/images/real-carving.webp">
+<meta property="og:title" content="Your account · Stock'dHaus">
+<meta property="og:description" content="Your membership, renewal date, orders and the cancel button, all on one page.">
+<meta property="og:image" content="https://stockd-haus.vercel.app/images/people/long-table-friends.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#100E0D">
+<meta name="theme-color" content="#F4F0E8">
 <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,600;1,500&amp;family=Schibsted+Grotesk:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&amp;display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="account">
 
 <main>
-<section class="section page-head" aria-labelledby="page-title">
-<div class="wrap split">
+
+<section class="opener" aria-labelledby="page-title">
+<div class="wrap cols cols--7-5 cols--end">
 <div>
-<h1 id="page-title" class="h1">Your account.</h1>
-<p class="lede">Your tier, your savings against the fee, your renewal date, and the cancel button, all on one page.</p>
+<p class="kicker">Your account</p>
+<h1 id="page-title" class="h1">Welcome back <em>to the table.</em></h1>
 </div>
-<p class="push fine">Preview with sample member data. Sign-in and live data connect when the shop moves to Shopify and Appstle.</p>
+<p class="fine">Preview with sample member data. Sign-in and live data connect when the shop moves to Shopify and Appstle.</p>
 </div>
 </section>
 
-<section class="section on-light" aria-labelledby="m-title">
+<section class="band band--bone" aria-labelledby="m-title">
 <div class="wrap acct-grid">
 <div class="panel">
-<p class="tag-label">Membership</p>
-<h2 id="m-title" class="h2" style="margin: 8px 0 20px">Table · 15% off</h2>
+<p class="kicker">Membership</p>
+<h2 id="m-title" class="h2" style="margin-bottom: 20px">Table</h2>
 <dl class="spec">
 <div><dt>Member since</dt><dd><em class="ph">[sample date]</em></dd></div>
-<div><dt>Renews</dt><dd><em class="ph">[sample date]</em> at $199</dd></div>
-<div><dt>Saved this year</dt><dd><em class="ph">[sample amount]</em> of your $199 fee</dd></div>
-<div><dt>Savings guarantee</dt><dd>If you've saved less than $199 by renewal, we credit the difference.</dd></div>
+<div><dt>Renews</dt><dd><em class="ph">[sample date]</em> at $199 a year</dd></div>
+<div><dt>Your member price</dt><dd>15% off every order, applied at checkout</dd></div>
+<div><dt>Next Thursday note</dt><dd><em class="ph">[sample date]</em></dd></div>
 </dl>
-<div class="btns"><a class="btn" href="membership.html">Change tier</a><button class="btn btn--secondary" type="button" id="cancel-start">Cancel membership</button></div>
+<div class="btns"><a class="btn" href="membership.html">Change tier</a><button class="btn btn--ghost" type="button" id="cancel-start">Cancel membership</button></div>
 <div id="cancel-confirm" hidden style="margin-top: 24px; border-top: 1px solid var(--rule); padding-top: 20px">
 <p><b>Cancel your Table membership?</b> It won't renew. Your member price runs to the end of the year you paid for. Within 30 days of joining, you get a full refund of the fee instead.</p>
-<div class="btns" style="margin-top: 16px"><button class="btn" type="button" id="cancel-yes">Yes, cancel</button><button class="btn btn--secondary" type="button" id="cancel-no">Keep my membership</button></div>
+<div class="btns" style="margin-top: 16px"><button class="btn" type="button" id="cancel-yes">Yes, cancel</button><button class="btn btn--ghost" type="button" id="cancel-no">Keep my membership</button></div>
 </div>
 </div>
 <div class="panel">
-<p class="tag-label">Orders</p>
-<h2 class="h2" style="margin: 8px 0 20px">Recent orders</h2>
+<p class="kicker">Orders</p>
+<h2 class="h2" style="margin-bottom: 20px">Recent orders</h2>
 <p class="muted"><em class="ph">[placeholder: order history from Shopify]</em></p>
-<h3 class="h3" style="margin: 32px 0 8px">Delivery ZIP</h3>
+<h3 class="h3" style="margin: 32px 0 12px">Delivery ZIP</h3>
 <div id="acct-zip"></div>
 </div>
 </div>
 </section>
+
 </main>
 
 <script src="assets/js/catalog.js"></script>
 <script src="assets/js/site.js"></script>
 <script>
 (function () {
+  var S = window.SH;
+  S.zipCheck(document.getElementById('acct-zip'), { ghost: true });
   var box = document.getElementById('cancel-confirm');
   document.getElementById('cancel-start').addEventListener('click', function () { box.hidden = false; document.getElementById('cancel-yes').focus(); });
   document.getElementById('cancel-no').addEventListener('click', function () { box.hidden = true; document.getElementById('cancel-start').focus(); });
-  document.getElementById('cancel-yes').addEventListener('click', function () { box.hidden = true; SH.toast('Preview only: cancellation connects at launch. In the live shop this cancels immediately and emails a confirmation.'); });
-  SH.zipCheck(document.getElementById('acct-zip'), { days: false });
+  document.getElementById('cancel-yes').addEventListener('click', function () { box.hidden = true; S.toast('Cancelled. You keep your member price to the end of your paid year. (Preview: nothing was changed.)'); document.getElementById('cancel-start').focus(); });
 })();
 </script>
 </body>

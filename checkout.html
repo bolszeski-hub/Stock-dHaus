@@ -9,33 +9,35 @@
 <meta property="og:site_name" content="Stock'dHaus">
 <meta property="og:title" content="Checkout · Stock'dHaus">
 <meta property="og:description" content="Review your order.">
-<meta property="og:image" content="https://stockd-haus.vercel.app/images/real-carving.webp">
+<meta property="og:image" content="https://stockd-haus.vercel.app/images/people/long-table-friends.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#100E0D">
+<meta name="theme-color" content="#F4F0E8">
 <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,600;1,500&amp;family=Schibsted+Grotesk:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&amp;display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="checkout">
 
 <main>
-<section class="section page-head" aria-labelledby="page-title">
-<div class="wrap split">
+
+<section class="opener" aria-labelledby="page-title">
+<div class="wrap cols">
 <div>
-<h1 id="page-title" class="h1">Review your order.</h1>
+<p class="kicker">Checkout</p>
+<h1 id="page-title" class="h1">Almost <em>at the table.</em></h1>
 <p class="lede">This is a preview of the shop. Payment, shipping and order confirmation connect when Stock'dHaus moves to Shopify.</p>
-<div class="btns"><a class="btn btn--secondary" href="shop.html">Keep shopping</a></div>
+<div class="btns"><a class="btn btn--ghost" href="shop.html">Keep shopping</a></div>
 </div>
-<div class="panel push">
-<h2 class="h3" style="margin-bottom: 12px">Order summary</h2>
-<ul class="ruled" id="sum-lines"></ul>
+<div class="panel">
+<h2 class="h3" style="margin-bottom: 12px">Your order</h2>
+<ul class="list" id="sum-lines"></ul>
 <dl class="spec" style="margin-top: 16px; border-top: 0">
-<div><dt>List subtotal</dt><dd id="c-sub" class="num"></dd></div>
-<div><dt>Table member subtotal</dt><dd id="c-mem" class="num"></dd></div>
+<div><dt>Subtotal</dt><dd id="c-sub" class="num"></dd></div>
+<div><dt>Member savings</dt><dd>Applied here for members at launch</dd></div>
 <div><dt>Shipping</dt><dd id="c-ship"></dd></div>
 </dl>
 <p class="fine" id="c-gift" style="margin-top: 12px"></p>
@@ -43,23 +45,23 @@
 </div>
 </div>
 </section>
+
 </main>
 
 <script src="assets/js/catalog.js"></script>
 <script src="assets/js/site.js"></script>
 <script>
 (function () {
-  var S = SH;
+  var S = window.SH, set = S.settings;
   function draw() {
-    var t = S.cartTotals(), ship = t.list === 0 || t.list >= S.settings.freeShippingCents ? 0 : S.settings.flatShippingCents;
+    var t = S.cartTotals();
     document.getElementById('sum-lines').innerHTML = S.cart.length ? S.cart.map(function (l) {
-      return '<li>' + l.qty + ' × ' + S.txt(S.brandName(l.brand) + ' ' + l.name) + (l.variant ? ' · ' + S.esc(l.variant) : '') + '<span class="num" style="float:right">' + S.price(l.price * l.qty) + '</span></li>';
-    }).join('') : '<li class="muted">Your order is empty.</li>';
-    document.getElementById('c-sub').textContent = S.price(t.list);
-    document.getElementById('c-mem').textContent = S.price(t.member);
-    document.getElementById('c-ship').innerHTML = ship ? S.price(ship) + ' <em class="ph">[sample]</em>' : 'Free <em class="ph">[sample]</em>';
-    var g = S.store('sh-gift');
-    document.getElementById('c-gift').textContent = g && g.on ? 'Gift note: ' + (g.note || '(none yet)') : '';
+      return '<li style="display:flex;justify-content:space-between;gap:12px"><span>' + l.qty + ' × ' + S.txt(S.brandName(l.brand) + ' ' + l.name) + (l.variant ? ' · ' + S.esc(l.variant) : '') + '</span><span class="num">' + S.price(l.price * l.qty) + '</span></li>';
+    }).join('') : '<li class="muted">Nothing on the table yet. <a href="shop.html">Find something to cook</a>.</li>';
+    document.getElementById('c-sub').textContent = S.price(t.sub);
+    document.getElementById('c-ship').innerHTML = t.sub >= set.freeShippingCents ? 'Free <em class="ph">[sample]</em>' : S.price(set.flatShippingCents) + ' <em class="ph">[sample]</em>';
+    var gift = S.store('sh-gift') || {};
+    document.getElementById('c-gift').textContent = gift.on ? 'Gift note: "' + (gift.note || '') + '"' : '';
   }
   document.addEventListener('cart:change', draw);
   draw();

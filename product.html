@@ -3,46 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Product · Stock'dHaus</title>
-<meta name="description" content="Bloodline, marble score, origin, list and member price, how to cook it, and the arrival guarantee.">
+<title>Shop · Stock'dHaus</title>
+<meta name="description" content="A cut with its papers: bloodline, marble score and origin. Ships Monday to Wednesday from Atlanta; arrives frozen or partially frozen, or we replace it.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stock'dHaus">
-<meta property="og:title" content="Product · Stock'dHaus">
-<meta property="og:description" content="Bloodline, marble score, origin, list and member price, how to cook it, and the arrival guarantee.">
-<meta property="og:image" content="https://stockd-haus.vercel.app/images/real-carving.webp">
+<meta property="og:title" content="Shop · Stock'dHaus">
+<meta property="og:description" content="A cut with its papers: bloodline, marble score and origin. Ships Monday to Wednesday from Atlanta; arrives frozen or partially frozen, or we replace it.">
+<meta property="og:image" content="https://stockd-haus.vercel.app/images/people/grill-apron.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#100E0D">
+<meta name="theme-color" content="#F4F0E8">
 <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,600;1,500&amp;family=Schibsted+Grotesk:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&amp;display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="shop">
 
 <main>
-<section class="section section--tight" aria-label="Product">
+
+<section class="band band--tight" aria-label="Product">
 <div class="wrap" id="pdp"></div>
 </section>
 
-<section class="section on-light" aria-labelledby="papers-title" id="papers-section">
-<div class="wrap">
-<div class="head-row"><h2 id="papers-title" class="h2">The papers.</h2><p class="muted">What's printed on the label of this cut, and where it sits on the grading chart.</p></div>
-<div class="pdp-blocks" style="margin-top: 0">
-<div id="pdp-papers"></div>
-<div id="pdp-grade"></div>
+<section class="band band--bone" aria-labelledby="table-title" id="for-table">
+<div class="wrap cols cols--center">
+<div data-reveal>
+<p class="kicker">For the table</p>
+<h2 id="table-title" class="h2">It comes with something to talk about.</h2>
+<p class="muted" style="margin-top: 20px">Every box carries a prompt card. On the front is a question for the table. On the back is how to cook what's in the box, in one line.</p>
 </div>
+<div id="pdp-card"></div>
 </div>
 </section>
 
-<section class="section" aria-labelledby="more-title">
+<section class="band" aria-labelledby="papers-title" id="papers-section">
+<div class="wrap cols cols--5-7">
+<div data-reveal>
+<h2 id="papers-title" class="h2">Where it sits on the chart.</h2>
+<p class="muted" style="margin-top: 20px">The tier is the bloodline. The score is the marbling. The higher the score, the richer the steak, so slice a Black thin and share it. <a href="label.html">How to read the label</a></p>
+</div>
+<div id="pdp-grade" data-reveal></div>
+</div>
+</section>
+
+<section class="band band--bone" aria-labelledby="more-title">
 <div class="wrap">
-<div class="head-row"><h2 id="more-title" class="h2">More for the same table.</h2><a class="quiet" href="shop.html">Back to the shop</a></div>
+<div class="head"><h2 id="more-title" class="h2">More for the same table.</h2></div>
 <div class="cards cards--3" id="more"></div>
 </div>
 </section>
+
 </main>
 
 <script src="assets/js/catalog.js"></script>
@@ -52,7 +65,7 @@
   var S = window.SH, set = S.settings;
   var p = S.product(S.param('id')) || S.products[0];
   var variant = p.variants ? p.variants[0] : null, qty = 1;
-  var brand = S.brandName(p.brand), b = S.brand(p.brand) || {};
+  var brand = S.brandName(p.brand);
   var isWagyu = p.brand === 'wc-wagyu';
   document.title = (p.brand === 'stockd-haus' ? '' : brand + ' ') + p.name.replace(/\[|\]/g, '') + ' · Stock\'dHaus';
   function unit() { return variant ? variant.price : p.price; }
@@ -64,68 +77,73 @@
       '<p><b>Match the portion to the score.</b> The higher the score, the richer the steak. Slice Black thin and share it; serve White and Gold as a full steak.</p>' +
       '<p><a href="article.html?id=how-to-cook-wagyu">How to cook wagyu, in full</a></p>'
     : p.kit ? '<p><em class="ph">[placeholder: the cook\'s timeline for this kit, from thaw to table]</em></p>'
-    : p.giftCard ? '<p>They choose the cuts; the papers and cooking notes come with every product.</p>'
+    : p.giftCard ? '<p>They choose the cuts. Every cut comes with its papers and a note on how to cook it.</p>'
     : '<p><em class="ph">[placeholder: how to cook this, from ' + S.esc(brand) + ']</em></p>';
 
   var root = document.getElementById('pdp');
   root.innerHTML = '<div class="pdp">' +
-    '<div><div class="pdp-media">' + (p.image ? '<img src="' + p.image + '" alt="' + S.esc(brand + ' ' + p.name) + '" width="1400" height="1045">' : '<span class="photo-ph" style="position:absolute;inset:0">[Photo: ' + S.esc(p.kit ? 'the kit laid out on a long table' : brand + ' product') + ', January shoot]</span>') + '</div>' +
-    (p.image && isWagyu ? '<p class="caption">Stand-in photo until the January shoot.</p>' : '') + '</div>' +
+    '<div class="pdp-label">' + S.bigLabel(p, variant && !p.giftCard ? variant.label : null) + '</div>' +
     '<div class="pdp-buy">' +
     '<p class="crumbs"><a href="shop.html">Shop</a> / <a href="shop.html?brand=' + p.brand + '">' + S.esc(brand) + '</a></p>' +
-    S.papersLine(p) +
-    '<h1>' + S.txt(p.name) + '</h1>' +
+    '<h1 class="h1" style="font-size: clamp(38px, 4.4vw, 60px)">' + (p.brand === 'stockd-haus' ? '' : '<span class="visually-hidden">' + S.esc(brand) + ' </span>') + S.txt(p.name) + '</h1>' +
     '<p class="pdp-sub">' + S.txt([p.size, p.serves].filter(Boolean).join(' · ')) + '</p>' +
-    (S.isExclusive(p.brand) ? '<p class="small" style="color: var(--gold)">' + S.esc(S.exclusiveNote(brand)) + '</p>' : '') +
+    (S.isExclusive(p.brand) ? '<p class="excl">' + S.esc(S.exclusiveNote(brand)) + '</p>' : '') +
     '<div id="price"></div>' +
     (p.variants ? '<div class="opt"><p class="opt-label" id="opt-label">' + (p.giftCard ? 'Amount' : 'Marble score') + ': <b id="vlabel"></b></p><div class="swatches" role="group" aria-labelledby="opt-label">' +
       p.variants.map(function (v, i) { return '<button type="button" data-v="' + i + '" aria-pressed="' + (i === 0) + '">' + S.esc(v.label) + '</button>'; }).join('') + '</div>' +
-      (isWagyu ? '<p class="fine" style="margin-top: 10px">The higher the score, the richer the steak. <a href="#papers-section">See it on the grading chart</a>.</p>' : '') + '</div>' : '') +
+      (isWagyu ? '<p class="fine" style="margin-top: 10px">The higher the score, the richer the steak. <a href="#papers-section">See it on the chart</a></p>' : '') + '</div>' : '') +
     (p.price == null
-      ? '<div class="buy-row"><a class="btn" href="table.html#kits">About Host Kits</a></div><p class="fine">Contents and price are set before launch.</p>'
+      ? '<div class="buy-row"><a class="btn" href="table.html#kits">About Room for One More</a></div><p class="fine" style="margin-top: 10px">Contents and price are set before launch.</p>'
       : '<div class="buy-row"><div class="qty"><button type="button" id="dec" aria-label="One fewer">−</button><output id="qty" aria-live="polite">1</output><button type="button" id="inc" aria-label="One more">+</button></div>' +
-        '<button class="btn" type="button" id="add">Add to order</button></div>') +
-    (p.giftCard ? '<p class="fine">Delivered by email. Gift cards are sold at face value, not at member price.</p>' : '<div id="pdp-zip" style="margin-top: 24px"></div>' +
-      '<div class="guarantee" style="margin-top: 24px"><p class="aside" style="font-size: 21px">' + S.GUARANTEE + '</p></div>') +
-    '<div class="acc" style="margin-top: 32px">' +
+        '<button class="btn" type="button" id="add">Add to your order</button></div>') +
+    (p.giftCard ? '<p class="fine" style="margin-top: 14px">Delivered by email. Gift cards are sold at face value.</p>' :
+      '<div class="reassure"><p class="serif">' + S.GUARANTEE + '</p><div id="pdp-zip" style="margin-top: 18px"></div></div>') +
+    '<div class="acc" style="margin-top: 36px">' +
     '<details open><summary>About this ' + (p.giftCard ? 'gift' : p.kit ? 'kit' : 'cut') + '</summary><div class="acc-body"><p>' + S.txt(p.description || '[placeholder: product description from ' + brand + ']') + '</p></div></details>' +
     '<details><summary>How to cook it</summary><div class="acc-body">' + cook + '</div></details>' +
-    (p.giftCard ? '' : '<details><summary>Storage and thawing</summary><div class="acc-body"><p>Move everything to the freezer as soon as it arrives, still sealed.</p><p>Thaw in the fridge, still sealed, for 24 to 48 hours; large cuts may need up to 72 hours. Never thaw on the counter.</p><p>Cook within 3 to 4 days of thawing, and do not refreeze. <em class="ph">[placeholder: confirm storage guidance]</em></p></div></details>' +
-      '<details><summary>Shipping and the guarantee</summary><div class="acc-body"><p>Packed frozen and shipped ' + S.shipDayNames + ' from ' + set.warehouse + '. Free shipping on orders of ' + S.money(set.freeShippingCents) + ' or more; a flat ' + S.price(set.flatShippingCents) + ' below that <em class="ph">[sample]</em>.</p><p>' + S.GUARANTEE + ' <a href="shipping.html">Shipping and the guarantee in full</a>.</p></div></details>') +
+    (p.giftCard ? '' : '<details><summary>Storing and thawing</summary><div class="acc-body"><p>Move everything to the freezer as soon as it arrives, still sealed.</p><p>Thaw in the fridge, still sealed, for 24 to 48 hours; large cuts may need up to 72 hours. Never thaw on the counter.</p><p>Cook within 3 to 4 days of thawing, and do not refreeze. <em class="ph">[placeholder: confirm storage guidance]</em></p></div></details>' +
+      '<details><summary>Shipping</summary><div class="acc-body"><p>Packed frozen and shipped ' + S.shipDayNames + ' from ' + set.warehouse + '. Free shipping on orders of ' + S.money(set.freeShippingCents) + ' or more; a flat ' + S.price(set.flatShippingCents) + ' below that <em class="ph">[sample]</em>.</p><p><a href="shipping.html">Shipping and the guarantee in full</a></p></div></details>') +
     '</div></div></div>';
 
   function update() {
     var c = unit();
-    document.getElementById('price').innerHTML = S.pricePair(c, p, true) + (S.eligible(p) ? S.tierPrices(c) : '');
+    document.getElementById('price').innerHTML = c == null ? '<p class="price"><em class="ph">[placeholder: price]</em></p>'
+      : '<p class="price num">' + S.price(c) + '</p>' + (S.eligible(p) ? '<p class="save-line">' + S.SAVE_LINE + ' <a href="membership.html">Membership</a></p>' : '');
     var vl = document.getElementById('vlabel'); if (vl && variant) vl.textContent = variant.label;
     var q = document.getElementById('qty'); if (q) q.textContent = qty;
-    if (bar) bar.querySelector('.sb-price').innerHTML = (c == null ? '' : S.price(c) + ' list · ' + S.price(S.memberCents(c, S.coreTier().pct)) + ' Table') + (variant ? ' · ' + S.esc(variant.label) : '');
-    if (p.tier) document.getElementById('pdp-papers').innerHTML = S.papers(p, variant ? variant.label : null);
+    if (bar) bar.querySelector('.sb-price').textContent = (c == null ? '' : S.price(c)) + (variant ? ' · ' + variant.label : '');
+    if (variant && !p.giftCard) root.querySelector('.pdp-label').innerHTML = S.bigLabel(p, variant.label);
   }
   root.addEventListener('click', function (e) {
     var v = e.target.closest('[data-v]');
     if (v) { variant = p.variants[+v.dataset.v]; root.querySelectorAll('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === v); }); update(); }
     if (e.target.closest('#inc')) { qty++; update(); }
     if (e.target.closest('#dec')) { qty = Math.max(1, qty - 1); update(); }
-    if (e.target.closest('#add')) S.addToCart({ id: p.id, name: p.name, brand: p.brand, size: p.size, image: p.image, price: unit(), variant: variant ? variant.label : '', eligible: S.eligible(p), qty: qty });
+    if (e.target.closest('#add')) S.addToCart({ id: p.id, name: p.name, brand: p.brand, size: p.size, price: unit(), variant: variant ? variant.label : '', qty: qty });
   });
 
-  // papers + grading chart (WC Wagyu); other products show the papers with placeholders
-  var ps = document.getElementById('papers-section');
-  if (p.giftCard) ps.remove();
-  else {
-    document.getElementById('pdp-papers').innerHTML = S.papers(p, variant ? variant.label : null);
-    document.getElementById('pdp-grade').innerHTML = p.tier ? S.gradeChart(p.tier) + '<p style="margin-top: 16px"><a href="label.html">How to read the label</a></p>'
-      : '<p class="muted">' + (p.kit ? 'Each cut in the kit comes with its own papers.' : 'Grading for ' + S.esc(brand) + ': <em class="ph">[placeholder: grade, bloodline and origin from the brand]</em>') + '</p>';
-  }
-  var zip = document.getElementById('pdp-zip'); if (zip) S.zipCheck(zip, { secondary: true });
+  // the prompt card for this product
+  var occ = S.occasions.find(function (o) { return (p.occasions || []).indexOf(o.id) >= 0; });
+  if (p.giftCard) document.getElementById('for-table').remove();
+  else document.getElementById('pdp-card').innerHTML = S.promptCard({
+    q: p.kit ? 'Who here would you call at two in the morning?' : 'What\'s a meal you still think about, and who was there?',
+    back: isWagyu ? 'Salt it an hour ahead. Sear it hard. Rest it longer than you think.' : '[placeholder: the method for this product, in one line]',
+    ritual: occ ? occ.name : 'Sunday Supper', cut: (brand + ' ' + (p.cut || p.name)).replace(/\[|\]/g, '')
+  });
 
-  // mobile buy bar
+  // grading chart for WC Wagyu tiers
+  var ps = document.getElementById('papers-section');
+  if (!p.tier) ps.remove();
+  else document.getElementById('pdp-grade').innerHTML = S.gradeChart(p.tier);
+  var zip = document.getElementById('pdp-zip'); if (zip) S.zipCheck(zip, { ghost: true, title: 'When would it reach you?' });
+
+  // phone buy bar
   var bar = null, addBtn = document.getElementById('add');
   if (addBtn) {
-    bar = document.createElement('div');
+    bar = document.createElement('aside');
     bar.className = 'sticky-buy';
-    bar.innerHTML = '<div><p><b>' + S.txt(p.name) + '</b></p><p class="sb-price muted"></p></div><button class="btn btn--sm" type="button">Add to order</button>';
+    bar.setAttribute('aria-label', 'Add to your order');
+    bar.innerHTML = '<div><p><b>' + S.txt(p.name) + '</b></p><p class="sb-price muted"></p></div><button class="btn btn--sm" type="button">Add to your order</button>';
     document.body.appendChild(bar);
     bar.querySelector('button').addEventListener('click', function () { addBtn.click(); });
     var check = function () { bar.classList.toggle('is-on', addBtn.getBoundingClientRect().bottom < 0); };

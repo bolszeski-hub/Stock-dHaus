@@ -17,13 +17,17 @@ SH.settings = {
 };
 
 // Membership. Working names; fees and discounts from the brand brief.
+// Fees are shown on the Membership page only (and the join form, account and renewal terms).
 SH.tiers = [
-  { id: 'porch', name: 'Porch', feeCents: 7900, pct: 10,
-    perks: ['10% off every order, on top of list price', 'Member price shown on every product', 'The Table Book welcome guide [placeholder: confirm for all tiers]'] },
-  { id: 'table', name: 'Table', feeCents: 19900, pct: 15, core: true,
-    perks: ['15% off every order', 'Member price shown on every product', 'The Table Book welcome guide [placeholder: confirm for all tiers]', '[placeholder: any Table-only benefit]'] },
-  { id: 'hearth', name: 'Hearth', feeCents: 49900, pct: 20,
-    perks: ['20% off every order', 'An allocation of WC Wagyu Black [placeholder: cuts and quantity per year]', 'Two seats a year at a Long Table dinner', 'A named contact at the house', 'The Table Book welcome guide'] }
+  { id: 'porch', name: 'Porch', feeCents: 7900, pct: 10, photo: 'porch-table', alt: 'Friends eating together at a long table on a screened porch',
+    for: 'For the cook who has people over now and then.',
+    perks: ['The Thursday note: one cut, one method, one question for the table', 'Prompt cards and a Pass It On card in every box', 'The Table Book welcome guide [placeholder: confirm for all tiers]'] },
+  { id: 'table', name: 'Table', feeCents: 19900, pct: 15, core: true, photo: 'long-table-indoor', alt: 'A long, crowded dinner table, everyone mid-conversation',
+    for: 'For the house that does Sunday supper most weeks.',
+    perks: ['Everything in Porch', 'Room for One More Host Kits at your member price', '[placeholder: any Table-only benefit]'] },
+  { id: 'hearth', name: 'Hearth', feeCents: 49900, pct: 20, photo: 'pouring-wine', alt: 'Wine being poured along a long table set for a dinner',
+    for: 'For the house everyone ends up at.',
+    perks: ['Everything in Table', 'An allocation of WC Wagyu Black each year [placeholder: cuts and quantity]', 'Two seats a year at a Long Table dinner', 'A named person at the house who knows your table'] }
 ];
 SH.tier = function (id) { return SH.tiers.find(function (t) { return t.id === id; }); };
 SH.coreTier = function () { return SH.tiers.find(function (t) { return t.core; }); };
@@ -61,12 +65,13 @@ SH.categories = [
   { id: 'gifts', name: 'Gift cards' }
 ];
 
-// Shop by occasion: the table rituals
+// Shop by occasion: the table rituals. Sunday Supper is weekly; the other three are seasonal.
+// Room for One More (monthly) is the Host Kit ritual, below.
 SH.occasions = [
-  { id: 'sunday-supper', name: 'Sunday Supper', cadence: 'Weekly', line: 'One good roast or a pair of steaks, cooked slow on the day the week winds down.' },
-  { id: 'first-fire', name: 'First Fire', cadence: 'Monthly', line: 'The first weekend of the month, the grill gets lit and someone new gets invited.' },
-  { id: 'long-table', name: 'Long Table', cadence: 'Seasonal', line: 'Feeding eight, twelve or more, outdoors if the weather lets you.' },
-  { id: 'holiday-table', name: 'Holiday Table', cadence: 'Seasonal', line: 'The centerpiece cut for the dinners people remember.' }
+  { id: 'sunday-supper', name: 'Sunday Supper', cadence: 'Every week', when: 'Every Sunday', photo: 'toast-warm', alt: 'A family raising their glasses over dinner at home', line: 'One good cut, cooked without hurry, on the day the week winds down. The Thursday note tells you which.' },
+  { id: 'first-fire', name: 'First Fire', cadence: 'Spring', when: 'Spring', photo: 'grill-friends', alt: 'Three friends cooking together at an outdoor grill', line: 'The first warm weekend, the grill comes out of the garage and the neighbors come over.' },
+  { id: 'long-table', name: 'Long Table', cadence: 'Summer', when: 'Summer', photo: 'summer-friends', alt: 'Friends sharing plates of food outdoors on a summer afternoon', line: 'Pull every table into one. Eight, twelve, more. Outdoors if the weather lets you.' },
+  { id: 'holiday-table', name: 'Holiday Table', cadence: 'Winter', when: 'Winter', photo: 'holiday-toast', alt: 'Glasses raised over a candlelit holiday table', line: 'The centerpiece cut, the good plates, and the people you came home for.' }
 ];
 
 // price is the list price in cents. variants override price. memberEligible defaults to true.

@@ -49,7 +49,7 @@ SH.articles = [
     kicker: 'Wagyu 101',
     title: 'What marble scores mean',
     excerpt: 'Why the same word, wagyu, can mean very different steaks, and how to read the label.',
-    image: 'images/marbling-macro.webp',
+    image: null,
     minutes: 5,
     body: [
       ['p', 'Wagyu is one of the most confusing beefs to buy. The same word is used for an animal that\'s half wagyu and one that\'s 100% wagyu. Two marks on a WC Wagyu label clear that up: the tier and the marble score.'],
@@ -67,10 +67,4 @@ SH.articles = [
 ];
 
 SH.article = function (id) { return SH.articles.find(function (a) { return a.id === id; }); };
-SH.articleCard = function (a) {
-  return '<a class="post" href="article.html?id=' + a.id + '" data-reveal>' +
-    '<span class="post-img"><img src="' + a.image + '" alt="" loading="lazy"></span>' +
-    '<span class="card-brand">' + SH.esc(a.kicker) + ' · ' + a.minutes + ' min read</span>' +
-    '<span class="post-title">' + SH.esc(a.title) + '</span>' +
-    '<span class="post-ex">' + SH.esc(a.excerpt) + '</span></a>';
-};
+
