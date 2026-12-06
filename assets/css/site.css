@@ -260,12 +260,13 @@ button { cursor: pointer; }
 .collage > :nth-child(3) .fig-img { aspect-ratio: 4 / 3.2; }
 @media (min-width: 900px) { .collage { gap: 20px; } }
 
-/* ---------- a Sunday, as it goes: staggered strip ---------- */
+/* ---------- what a good night looks like: staggered strip ---------- */
 .strip { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--gut) 12px; margin: 0 calc(var(--gut) * -1); scroll-padding: 0 var(--gut); }
 .strip > li { scroll-snap-align: start; }
 .strip .fig-img { aspect-ratio: 4 / 5; }
 .strip .eyebrow { margin: 18px 0 8px; }
 .strip .h3 { margin-bottom: 8px; }
+.strip figure + .h3 { margin-top: 18px; }
 .strip p:not(.eyebrow):not(.credit) { font-size: 15.5px; line-height: 1.6; color: var(--fg-2); }
 @media (min-width: 700px) { .strip { grid-auto-columns: 42%; } }
 @media (min-width: 1100px) {

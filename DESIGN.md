@@ -58,7 +58,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 | `--candle` | `#F3DDB3` | The prompt card's stock; placeholder highlights; focus ring on dark. |
 
 **Where the dark bands go:**
-- Home: the Sunday strip is black; Room for One More is a photo under a cognac tint; the membership panel is dark brown.
+- Home: "What a good night looks like" is black; Room for One More is a photo under a cognac tint; the membership panel is dark brown.
 - Gatherings: "Find your seat" is black; "Host your own" is a dark-brown panel.
 - Shop: the opener's text panel is dark brown.
 - Product: "It comes with something to talk about" is dark brown.
@@ -141,7 +141,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 
 1. **Full-bleed hero.** One photo edge to edge, with the header laid over it. A centered small label, then a capitals headline, one line of lede, a white outline button and a text link.
 2. **Collage.** Three photos staggered: one tall, one square set lower, one landscape. Used for the opening statement on Home and for how an evening goes on Gatherings.
-3. **A Sunday, as it goes.** Five moments, Thursday 7:00 a.m. to Sunday 9:20 p.m., each a portrait photo with a label time, a title and a sentence.
+3. **What a good night looks like.** Five moments from an evening, each a portrait photo with a title and a sentence. No days and no clock times: Lindsey asked that a schedule not be a focus.
    - On desktop, every other one sits lower.
    - On phones, they scroll sideways.
 4. **The frame.** A thin ruled box with the object breaking out of its left edge. Here the object is the prompt card on a bone block, in the place of Blackberry Farm's book photo.
