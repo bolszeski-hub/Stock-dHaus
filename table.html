@@ -29,7 +29,7 @@
 <div class="wrap">
 <p class="eyebrow">The Table</p>
 <h1 id="page-title" class="h1 caps">Feed <em>a</em> full table</h1>
-<p class="lede">Help for the one doing the cooking: Host Kits sized for eight or twelve with a timeline from thaw to table, short cooking notes for every cut, and a few occasions to plan a year around.</p>
+<p class="lede">Help for the one doing the cooking: Host Kits sized for eight or twelve, short cooking notes for every cut, and two cards in every box.</p>
 </div>
 <p class="hero-credit">Stand-in photo: Land O'Lakes, Inc. / Unsplash</p>
 </section>
@@ -39,9 +39,9 @@
 <div class="cols cols--center">
 <div data-reveal>
 <p class="kicker">Host Kits</p>
-<h2 id="kits-title" class="h2">Room for one more.</h2>
-<p class="lede" style="margin-top: 24px">Cooking for eight or twelve, with the quantities and the timing already worked out.</p>
-<p style="margin-top: 18px">Each kit has the cuts, the papers for every cut, a cook's timeline from thaw to table, a prompt card and a Pass It On card. Set one more place than you need, and fill it with someone who wouldn't otherwise be there. <em class="ph">[placeholder: contents per kit]</em></p>
+<h2 id="kits-title" class="h2">Feeds eight, or twelve.</h2>
+<p class="lede" style="margin-top: 24px">The cuts for a full table, with the quantities and the timing already worked out.</p>
+<p style="margin-top: 18px">Each kit has the cuts, the papers for every cut, a cook's timeline from thaw to table, and the two cards that go in every box. Set one more place than you need. There's enough. <em class="ph">[placeholder: contents per kit]</em></p>
 </div>
 <div data-reveal id="kit-svg"></div>
 </div>
@@ -64,7 +64,7 @@
 <div class="wrap">
 <div class="cols cols--7-5 cols--end head" style="max-width: none">
 <h2 id="rituals-title" class="h2">A year of reasons to cook.</h2>
-<p class="muted">Sunday Supper most weeks. Room for One More when the guest list grows. And three seasonal tables. Each one comes with its cuts, a plan for the cook and a question for the table.</p>
+<p class="muted">Sunday Supper most weeks, and three seasonal tables. Each one comes with its cuts, a plan for the cook and a question for the table.</p>
 </div>
 <ul class="seasons" id="seasons"></ul>
 <p class="credit" id="seasons-credit"></p>
@@ -77,9 +77,28 @@
 <div data-reveal>
 <h2 id="cards-title" class="h2">The method on one side, a question on the other.</h2>
 <p class="muted" style="margin-top: 20px">Every box carries a card. One side is how to cook what's in the box, in one line. The other is a question, printed on heavy stock and meant to be read out loud once the plates are down.</p>
-<h3 class="h3" style="margin: 40px 0 12px">Pass It On.</h3>
-<p class="muted">A second card, for thanks. Write a line to whoever brought the sides, or to the one who taught you the recipe, and hand it over. It carries a code for their first order. <em class="ph">[placeholder: Pass It On offer for the giver and the receiver]</em></p>
 </div>
+</div>
+</section>
+
+<section class="band band--pine" id="pass-it-on" aria-labelledby="pass-title">
+<div class="wrap">
+<div class="cols cols--center">
+<div data-reveal>
+<p class="kicker">The Pass It On card</p>
+<h2 id="pass-title" class="h2">Somebody taught you to cook like this.</h2>
+<p class="lede" style="margin-top: 24px">Nobody learns to feed people on their own. There was a grandmother at the stove, a neighbor with a smoker, or a friend who kept having you over until you started doing it yourself.</p>
+<p style="margin-top: 18px">Most of us never tell them. So there's a card in the box for it, with room for a few lines in your own handwriting: what you cooked, who came, what you still remember from their table.</p>
+<p style="margin-top: 14px">We named it for what they did. They passed something on to you, and every time you have people over, you pass it on again.</p>
+</div>
+<div id="pass-card"></div>
+</div>
+<ol class="steps steps--row" style="margin-top: clamp(48px, 6vw, 80px)">
+<li data-reveal><h3 class="h3">Write a few lines.</h3><p>By hand, to one person. It takes less time than the steak needs to rest.</p></li>
+<li data-reveal><h3 class="h3">Send it, or hand it across the table.</h3><p>Either works. <em class="ph">[placeholder: whether the card is postage paid]</em></p></li>
+<li data-reveal><h3 class="h3">They get a place at the table too.</h3><p>The card carries a welcome toward their first order, so the next full table can be theirs. <em class="ph">[placeholder: the offer, for the person who receives it and for the member who sent it]</em></p></li>
+</ol>
+<p class="fine" style="margin-top: 28px"><em class="ph">[placeholder: in every box, or in the first box only]</em></p>
 </div>
 </section>
 
@@ -109,16 +128,17 @@
 <script>
 (function () {
   var S = window.SH;
-  var rituals = S.occasions.slice(0, 1).concat([{ id: 'one-more', name: 'Room for One More', when: 'Once a month', photo: 'kitchen-doorway', alt: 'Friends crowded into a small kitchen during a dinner party', line: 'Set one more place than you need. A Host Kit feeds eight or twelve.', href: '#kits', tag: 'See the kits' }]).concat(S.occasions.slice(1));
+  var rituals = S.occasions;
   document.getElementById('seasons').innerHTML = rituals.map(function (o) { return S.seasonTile(o); }).join('');
   document.getElementById('seasons').style.setProperty('--n', rituals.length);
   document.getElementById('seasons-credit').innerHTML = S.seasonCredit(rituals);
   document.getElementById('kit-svg').innerHTML = S.tableSvg(12);
-  document.getElementById('kit-cards').innerHTML = ['room-for-one-more-8', 'room-for-one-more-12'].map(function (id) { return S.card(S.product(id)); }).join('');
+  document.getElementById('kit-cards').innerHTML = ['host-kit-8', 'host-kit-12'].map(function (id) { return S.card(S.product(id)); }).join('');
+  document.getElementById('pass-card').innerHTML = S.passCard();
   document.getElementById('table-card').innerHTML = S.promptCard({
     q: 'Who taught you to cook the thing you\'re proudest of?',
     back: 'Salt it an hour ahead. Sear it hard. Rest it longer than you think.',
-    ritual: 'Room for One More', cut: 'Host Kit, feeds 8'
+    ritual: 'Long Table', cut: 'Host Kit, feeds 8'
   });
   document.getElementById('notes-list').innerHTML = S.articles.map(function (a) {
     return '<li><a href="article.html?id=' + a.id + '"><span><span class="serif">' + S.esc(a.title) + '</span><br><span class="fine">' + S.esc(a.excerpt) + '</span></span><span class="fine">' + a.minutes + ' min</span></a></li>';

@@ -129,6 +129,15 @@
       '<div class="pcard-turn"><button class="btn btn--ghost btn--sm" type="button" data-turn="' + id + '" aria-pressed="false">Turn the card over</button></div>' +
       '<p class="fine">Draft wording. <em class="ph">[placeholder: final prompt-card set]</em></p></div>';
   };
+  // The Pass It On card: a note of thanks the member writes by hand. The note shown is an example.
+  S.passCard = function () {
+    return '<figure class="ncard-wrap" data-reveal><div class="ncard">' +
+      '<p class="pcard-label">Pass It On</p>' +
+      '<p class="ncard-to">To <span>the one who taught you</span></p>' +
+      '<p class="ncard-note">You taught me to salt it early and to always make too much. I cooked for eight on Sunday and thought of your kitchen the whole time. Thank you.</p>' +
+      '<p class="pcard-foot"><span class="wm">Stock\'d<i>Haus</i></span><span>A welcome for their first order</span></p></div>' +
+      '<figcaption class="fine">An example of what someone might write. <em class="ph">[placeholder: final card design]</em></figcaption></figure>';
+  };
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-turn]');
     if (!b) return;
@@ -140,18 +149,16 @@
     b.textContent = on ? 'Turn it back' : 'Turn the card over';
   });
 
-  // ---------- the extra place (Room for One More mark) ----------
+  // ---------- a table drawn from above, for the Host Kits ----------
   S.tableSvg = function (seats) {
     seats = seats || 8;
     var per = seats / 2, x0 = 80, x1 = 420, step = (x1 - x0) / (per - 1), out = '';
-    function plate(x, y, extra) {
-      return '<g' + (extra ? ' class="one-more"' : '') + '><circle class="plate" cx="' + x + '" cy="' + y + '" r="22"/><circle class="plate-in" cx="' + x + '" cy="' + y + '" r="13"/></g>';
+    function plate(x, y) {
+      return '<g><circle class="plate" cx="' + x + '" cy="' + y + '" r="22"/><circle class="plate-in" cx="' + x + '" cy="' + y + '" r="13"/></g>';
     }
     for (var i = 0; i < per; i++) { out += plate(x0 + i * step, 46) + plate(x0 + i * step, 184); }
-    out += plate(522, 115, true);
-    return '<svg class="table-svg" viewBox="0 0 590 230" role="img" aria-label="A long table set for ' + seats + ', with one more place set at the end">' +
-      '<rect class="tbl" x="40" y="78" width="420" height="74" rx="6"/>' + out +
-      '<text x="552" y="96">+1</text></svg>';
+    return '<svg class="table-svg" viewBox="0 0 500 230" role="img" aria-label="A long table set for ' + seats + '">' +
+      '<rect class="tbl" x="40" y="78" width="420" height="74" rx="6"/>' + out + '</svg>';
   };
 
   // ---------- season tile: photo, words and a small label ----------
@@ -358,7 +365,7 @@
     '<div class="wrap">' +
     '<div class="footer-cols">' +
     '<div class="footer-about"><h2>Stock\'dHaus</h2><p>Cook for your people. Good beef and a reason to set the table, for home cooks across the Southeast. From the people at Stock\'d Up.</p></div>' +
-    '<div><h2>Shop</h2><a href="shop.html">Everything</a><a href="shop.html?view=occasion">By occasion</a><a href="table.html#kits">Room for One More</a><a href="gifting.html">Gifting</a></div>' +
+    '<div><h2>Shop</h2><a href="shop.html">Everything</a><a href="shop.html?view=occasion">By occasion</a><a href="table.html#kits">Host Kits</a><a href="table.html#pass-it-on">The Pass It On card</a><a href="gifting.html">Gifting</a></div>' +
     '<div><h2>The table</h2><a href="table.html">The Table</a><a href="table.html#rituals">The rituals</a><a href="gatherings.html">Gatherings</a><a href="table.html#notes">Cooking notes</a></div>' +
     '<div><h2>Members</h2><a href="membership.html">Membership</a><a href="account.html">Your account</a><a href="faq.html#auto-renewal">Auto-renewal terms</a></div>' +
     '<div><h2>Help</h2><a href="shipping.html">Shipping & Guarantee</a><a href="label.html">Reading the label</a><a href="faq.html">FAQ</a><a href="our-story.html">Our Story</a><a href="mailto:trade@stockdupbrands.com">Restaurants & trade</a></div>' +
@@ -403,7 +410,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('is-open')) { setNav(false); toggle.focus(); } });
 
   // ---------- search ----------
-  var pages = [['membership.html', 'Membership'], ['table.html', 'The Table: rituals, Room for One More, prompt cards'], ['gatherings.html', 'Gatherings: the Long Table'], ['gifting.html', 'Gifting'], ['label.html', 'The Label: reading the papers'], ['shipping.html', 'Shipping & Guarantee'], ['our-story.html', 'Our Story'], ['faq.html', 'FAQ']];
+  var pages = [['membership.html', 'Membership'], ['table.html', 'The Table: Host Kits, cooking notes, the cards in every box'], ['gatherings.html', 'Gatherings: the Long Table'], ['gifting.html', 'Gifting'], ['label.html', 'The Label: reading the papers'], ['shipping.html', 'Shipping & Guarantee'], ['our-story.html', 'Our Story'], ['faq.html', 'FAQ']];
   var search = document.createElement('div');
   search.className = 'search'; search.hidden = true;
   search.innerHTML = '<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search"><div class="wrap">' +

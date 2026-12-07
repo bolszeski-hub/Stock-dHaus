@@ -14,7 +14,7 @@ The lead member is the Host Cook: 35 to 55, household income of $150K or more, a
 | **A visible payback.** The fee works only if the saving can be seen. | The member price sits next to the list price on every card, product page and in the cart. Home has one example. The three fees and the point where each is covered stay on the Membership page. No calculator. |
 | **It arrives frozen.** Thawed or late boxes are the category's top complaint. | The guarantee and the ship days are in the bar at the top, the facts row on Home, the ZIP check on Home, on product pages and in the cart. |
 | **Fewer errands, and confidence before guests arrive.** | How membership works in three steps; cooking notes; Host Kits with quantities and a timeline. |
-| **The dinners they're proud of.** | The prompt card, Room for One More, and shop by occasion. These support the story and don't lead it. |
+| **The dinners they're proud of.** | The prompt card, the Pass It On card, Host Kits, and shop by occasion. These support the story and don't lead it. |
 
 Two rules from the report:
 - **Warmth must not dilute the proof.** Product pages, labels and the grading page stay strict. Warmth lives in the photography, the kits, the inserts and the emails.
@@ -36,7 +36,7 @@ The look still borrows from four hospitality brands Lindsey pointed to: Blackber
 6. How membership works in three steps, with one member-and-list example.
 7. Shipping: the guarantee and a ZIP check.
 8. In every box: the method and a question for the table.
-9. Host Kits: Room for One More.
+9. Host Kits: feeds eight, or twelve.
 10. Shop by occasion.
 
 ## References
@@ -84,7 +84,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 | `--candle` | `#F3DDB3` | The prompt card's stock; placeholder highlights; focus ring on dark. |
 
 **Where the dark bands go:**
-- Home: the label section is black; the prompt card sits on a cognac block; Room for One More is a photo under a cognac tint.
+- Home: the label section is black; the prompt card sits on a cognac block; Host Kits is a photo under a cognac tint.
 - Gatherings: "Find your seat" is black; "Host your own" is a dark-brown panel.
 - Shop: the opener's text panel is dark brown.
 - Product: "It comes with something to talk about" is dark brown.
@@ -170,7 +170,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 3. **The label, explained.** A full-size label on a black band, next to what each line means. This is the proof, and it sits near the top of Home.
 4. **The frame.** A thin ruled box with the object breaking out of its left edge. Here the object is the prompt card on a cognac block, in the place of Blackberry Farm's book photo.
 5. **The prompt card.** Candle stock, tilted, with an ember rule. One side is the method for the cut; the other is a question for the table. A button turns it over.
-6. **Photo band.** A full-bleed photo under a 56% scrim, with centered words. Used for Room for One More and for the Thursday note at the top of every footer.
+6. **Photo band.** A full-bleed photo under a 56% scrim, with centered words. Used for Host Kits and for the Thursday note at the top of every footer.
 7. **Season tiles.** Photo tiles with a label time, a title, a line and a small black label ("Shop the table"). The whole tile is the link.
 8. **Overlap.** A dark-brown panel laid over the edge of a photo, for "Host your own" on Gatherings.
 9. **Events.** Gatherings listed like tickets: photo, date, title, place, who's cooking, seats, one button.
@@ -179,7 +179,8 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
     - the cut name in Cormorant;
     - the papers in one line;
     - the list price, with the member price in a smaller line under it.
-11. **The extra place.** The SVG table with one more place set, on The Table page.
+11. **The table from above.** A line drawing of a table set for twelve, on The Table page.
+12. **The Pass It On card.** A paper note card, tilted the other way from the prompt card, showing an example of a handwritten thank-you. It has its own dark-brown section on The Table page, written belief first: who taught you to cook, then what the card is, then how it works in three steps.
 
 ## Components
 
@@ -201,6 +202,11 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 - **Menu.** Shop, Membership, The Label, The Table, Gatherings, Our Story. The Label is in the main menu because the report calls it the brand's anchor page.
 - **Photo credits.** Plain text ("Stand-in photo: Name / Unsplash"), not links, so they don't add tab stops. The footer links the full list.
 - **Placeholders.** `[placeholder: …]` in italic on a candle highlight, so every gap is visible in review.
+
+## Names
+
+- **Host Kits**, in two sizes: "feeds 8" and "feeds 12". The earlier name, "Room for One More", is retired. It sounded like one extra guest while the product feeds a full table, and it was used for both a product and a monthly habit. "Set one more place than you need" survives as one line of copy.
+- **The Pass It On card.** A note of thanks to whoever taught the member to cook. It also carries a welcome toward the recipient's first order, and the site says so plainly.
 
 ## Voice
 

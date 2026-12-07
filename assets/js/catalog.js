@@ -24,7 +24,7 @@ SH.tiers = [
     perks: ['The Thursday note: one cut, one method, one question for the table', 'Prompt cards and a Pass It On card in every box', 'The Table Book welcome guide [placeholder: confirm for all tiers]'] },
   { id: 'table', name: 'Table', feeCents: 19900, pct: 15, core: true, photo: 'long-table-indoor', alt: 'A long, crowded dinner table, everyone mid-conversation',
     for: 'For the house that does Sunday supper most weeks.',
-    perks: ['Everything in Porch', 'Room for One More Host Kits at your member price', '[placeholder: any Table-only benefit]'] },
+    perks: ['Everything in Porch', 'Host Kits at your member price', '[placeholder: any Table-only benefit]'] },
   { id: 'hearth', name: 'Hearth', feeCents: 49900, pct: 20, photo: 'pouring-wine', alt: 'Wine being poured along a long table set for a dinner',
     for: 'For the house everyone ends up at.',
     perks: ['Everything in Table', 'An allocation of WC Wagyu Black each year [placeholder: cuts and quantity]', 'Two seats a year at a Long Table dinner', 'A named person at the house who knows your table'] }
@@ -66,7 +66,6 @@ SH.categories = [
 ];
 
 // Shop by occasion: the table rituals. Sunday Supper is weekly; the other three are seasonal.
-// Room for One More (monthly) is the Host Kit ritual, below.
 SH.occasions = [
   { id: 'sunday-supper', name: 'Sunday Supper', cadence: 'Every week', when: 'Every Sunday', photo: 'toast-warm', alt: 'A family raising their glasses over dinner at home', line: 'One good cut, cooked without hurry, on the day the week winds down. The Thursday note tells you which.' },
   { id: 'first-fire', name: 'First Fire', cadence: 'Spring', when: 'Spring', photo: 'grill-friends', alt: 'Three friends cooking together at an outdoor grill', line: 'The first warm weekend, the grill comes out of the garage and the neighbors come over.' },
@@ -104,10 +103,10 @@ SH.products = [
     image: 'images/cuts-board.webp', featured: 6, occasions: ['first-fire'],
     description: 'One ribeye from each tier, side by side, so you can taste what bloodline and marble score really mean.' },
 
-  // Room for One More: Host Kits sized for a full table. Contents and prices are not set yet.
-  { id: 'room-for-one-more-8', brand: 'stockd-haus', category: 'kits', name: 'Room for One More: feeds 8', size: '[placeholder: contents]', serves: 'Feeds 8', price: null, kit: true,
-    occasions: ['long-table', 'holiday-table'], description: 'Everything for a table of eight: the cuts, the papers for each, a cook\'s timeline, and a prompt card for the table. [placeholder: contents and price]' },
-  { id: 'room-for-one-more-12', brand: 'stockd-haus', category: 'kits', name: 'Room for One More: feeds 12', size: '[placeholder: contents]', serves: 'Feeds 12', price: null, kit: true,
+  // Host Kits: sized for a full table. Contents and prices are not set yet.
+  { id: 'host-kit-8', brand: 'stockd-haus', category: 'kits', name: 'Host Kit: feeds 8', size: '[placeholder: contents]', serves: 'Feeds 8', price: null, kit: true,
+    occasions: ['long-table', 'holiday-table'], description: 'Everything for a table of eight: the cuts, the papers for each, a cook\'s timeline, and the cards that go in every box. [placeholder: contents and price]' },
+  { id: 'host-kit-12', brand: 'stockd-haus', category: 'kits', name: 'Host Kit: feeds 12', size: '[placeholder: contents]', serves: 'Feeds 12', price: null, kit: true,
     occasions: ['long-table', 'holiday-table'], description: 'The same kit, sized for twelve, for when the guest list grows. [placeholder: contents and price]' },
 
   // Other confirmed brands: product names are placeholders until the real list arrives

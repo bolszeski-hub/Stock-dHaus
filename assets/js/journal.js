@@ -42,7 +42,7 @@ SH.articles = [
       ['h2', 'After thawing'],
       ['p', 'Cook within 3 to 4 days, and do not refreeze. [placeholder: confirm storage guidance]']
     ],
-    shop: ['room-for-one-more-8', 'wc-tier-sampler', 'wc-white-ground']
+    shop: ['host-kit-8', 'wc-tier-sampler', 'wc-white-ground']
   },
   {
     id: 'what-marble-scores-mean',

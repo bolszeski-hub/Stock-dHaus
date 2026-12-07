@@ -327,17 +327,23 @@ button { cursor: pointer; }
 .pcard-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 12.5px; color: var(--muted); margin: 0; }
 .pcard-foot .wm { font-family: var(--serif); font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
 .pcard-turn { display: flex; justify-content: center; margin-top: 36px; }
+/* the Pass It On card: a handwritten note of thanks */
+.ncard-wrap { margin: 0; width: 100%; }
+.ncard { position: relative; width: min(100%, 440px); margin: 0 auto; padding: clamp(24px, 4vw, 36px); background: var(--paper); color: var(--ink); border-radius: 3px; box-shadow: var(--shadow); transform: rotate(2deg); display: flex; flex-direction: column; gap: 18px; }
+.ncard::before { content: ''; position: absolute; left: clamp(24px, 4vw, 36px); right: clamp(24px, 4vw, 36px); top: 14px; height: 2px; background: var(--ember); }
+.ncard-to { margin: 0; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+.ncard-to span { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ink); margin-left: 8px; }
+.ncard-note { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(20px, 2.2vw, 25px); line-height: 1.38; color: var(--ink); }
+.ncard-wrap figcaption { text-align: center; margin-top: 26px; }
 .pcard-wrap { width: 100%; }
 .pcard-wrap .fine { text-align: center; margin-top: 12px; }
 @media (prefers-reduced-motion: reduce) { .pcard-inner { transition: none; } }
 
 /* ---------- the extra place (SVG) ---------- */
-.table-svg { width: 100%; max-width: 560px; height: auto; color: var(--paper); }
+.table-svg { width: 100%; max-width: 500px; height: auto; color: var(--paper); }
 .table-svg .tbl { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .6; }
 .table-svg .plate { fill: none; stroke: currentColor; stroke-width: 1.5; }
 .table-svg .plate-in { fill: none; stroke: currentColor; stroke-width: 1; opacity: .5; }
-.table-svg .one-more .plate, .table-svg .one-more .plate-in { stroke: var(--candle); stroke-dasharray: 4 5; opacity: 1; }
-.table-svg text { fill: var(--candle); font-family: var(--serif); font-style: italic; font-size: 26px; }
 
 /* ---------- season tiles: photo with words and a label ---------- */
 .seasons { display: grid; grid-auto-flow: column; grid-auto-columns: 80%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--gut) 12px; margin: 0 calc(var(--gut) * -1); scroll-padding: 0 var(--gut); list-style: none; }

@@ -93,7 +93,7 @@
       p.variants.map(function (v, i) { return '<button type="button" data-v="' + i + '" aria-pressed="' + (i === 0) + '">' + S.esc(v.label) + '</button>'; }).join('') + '</div>' +
       (isWagyu ? '<p class="fine" style="margin-top: 10px">The higher the score, the richer the steak. <a href="#papers-section">See it on the chart</a></p>' : '') + '</div>' : '') +
     (p.price == null
-      ? '<div class="buy-row"><a class="btn" href="table.html#kits">About Room for One More</a></div><p class="fine" style="margin-top: 10px">Contents and price are set before launch.</p>'
+      ? '<div class="buy-row"><a class="btn" href="table.html#kits">About Host Kits</a></div><p class="fine" style="margin-top: 10px">Contents and price are set before launch.</p>'
       : '<div class="buy-row"><div class="qty"><button type="button" id="dec" aria-label="One fewer">−</button><output id="qty" aria-live="polite">1</output><button type="button" id="inc" aria-label="One more">+</button></div>' +
         '<button class="btn" type="button" id="add">Add to your order</button></div>') +
     (p.giftCard ? '<p class="fine" style="margin-top: 14px">Delivered by email. Gift cards are sold at face value.</p>' :
