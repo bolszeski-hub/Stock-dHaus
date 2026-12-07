@@ -55,14 +55,15 @@ SH.brands = [
   { id: 'samuels-seafood-co', name: 'Samuels Seafood Co.', line: '[placeholder: one line about Samuels Seafood Co.]', origin: '[placeholder: origin]' }
 ];
 
-// Shop by protein
+// Shop by category. `line` and `label` are shown on the Home category tiles;
+// everything outside wagyu is a placeholder until the product list is final.
 SH.categories = [
-  { id: 'wagyu', name: 'Wagyu' },
-  { id: 'beef', name: 'Beef & burgers' },
-  { id: 'pork-poultry', name: 'Pork & poultry' },
-  { id: 'seafood', name: 'Seafood' },
-  { id: 'kits', name: 'Host Kits & samplers' },
-  { id: 'gifts', name: 'Gift cards' }
+  { id: 'wagyu', name: 'Wagyu', tone: 'ink', line: 'Australian wagyu steaks and roasts, graded by bloodline and marble score.', label: 'Bloodline, marble score and origin' },
+  { id: 'beef', name: 'Beef & burgers', tone: 'ember', line: 'Ground wagyu to start. [placeholder: the rest of the beef and burger list]', label: '[placeholder: what the label states]' },
+  { id: 'pork-poultry', name: 'Pork & poultry', tone: 'pine', line: '[placeholder: pork and poultry products, to be confirmed]', label: '[placeholder: what the label states]' },
+  { id: 'seafood', name: 'Seafood', tone: 'bone', line: '[placeholder: seafood products, to be confirmed]', label: '[placeholder: what the label states]' },
+  { id: 'kits', name: 'Host Kits & samplers', tone: 'paper', line: 'The cuts for a full table of eight or twelve, with the quantities worked out.', label: 'What\'s in the box, and how many it feeds' },
+  { id: 'gifts', name: 'Gift cards', home: false }
 ];
 
 // Shop by occasion: the table rituals. Sunday Supper is weekly; the other three are seasonal.

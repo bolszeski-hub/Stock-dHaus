@@ -161,6 +161,22 @@
       '<rect class="tbl" x="40" y="78" width="420" height="74" rx="6"/>' + out + '</svg>';
   };
 
+  // ---------- category tile: one part of the shop, shown as a label ----------
+  S.catTile = function (c) {
+    var brands = [];
+    S.products.forEach(function (p) {
+      if (p.category !== c.id) return;
+      var n = S.brandName(p.brand);
+      if (brands.indexOf(n) < 0) brands.push(n);
+    });
+    return '<li class="cat cat--' + c.tone + '" data-reveal>' +
+      '<h3 class="cat-name"><a href="shop.html?category=' + c.id + '">' + S.esc(c.name) + '</a></h3>' +
+      '<p class="cat-line">' + S.txt(c.line) + '</p>' +
+      '<dl class="cat-facts"><div><dt>From</dt><dd>' + S.esc(brands.join(', ')) + '</dd></div>' +
+      '<div><dt>On the label</dt><dd>' + S.txt(c.label) + '</dd></div></dl>' +
+      '<span class="cat-go" aria-hidden="true">Shop</span></li>';
+  };
+
   // ---------- season tile: photo, words and a small label ----------
   S.seasonTile = function (o, opts) {
     opts = opts || {};

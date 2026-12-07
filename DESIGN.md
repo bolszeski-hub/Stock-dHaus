@@ -28,16 +28,17 @@ The look still borrows from four hospitality brands Lindsey pointed to: Blackber
 
 ## Home, in order
 
-1. Hero: the long table, with "Cook for your people" and the offer in one sentence.
-2. Facts row: proof on every cut, member prices, ship days, the arrival guarantee.
-3. Who we are: Stock'd Up supplies restaurant kitchens, and Stock'dHaus brings the same cuts home to the cook.
-4. The label, on black: a real label next to what each line means.
-5. Four cuts from the shop, each with the list price and the member price.
-6. How membership works in three steps, with one member-and-list example.
-7. Shipping: the guarantee and a ZIP check.
-8. In every box: the method and a question for the table.
-9. Host Kits: feeds eight, or twelve.
-10. Shop by occasion.
+1. Hero: the long table, with "Cook for your people" and the offer in one sentence. The sentence names every food category, not only wagyu.
+2. Facts row: proof on the label, member prices, ship days, the arrival guarantee.
+3. What we stock: one tile for each part of the shop (Wagyu, Beef & burgers, Pork & poultry, Seafood, Host Kits & samplers). Each tile says who it's from and what its label states. Everything outside wagyu is a placeholder until the product list is final; the tiles read from `SH.categories` in `assets/js/catalog.js`.
+4. Who we are: Stock'd Up supplies restaurant kitchens, and Stock'dHaus brings the same cuts home to the cook.
+5. The label, on black: the wagyu label next to what each line means, with a placeholder for what the other labels state.
+6. One product from each food category, each with the list price and the member price.
+7. How membership works in three steps, with one member-and-list example.
+8. Shipping: the guarantee and a ZIP check.
+9. In every box: the method and a question for the table.
+10. Host Kits: feeds eight, or twelve.
+11. Shop by occasion.
 
 ## References
 

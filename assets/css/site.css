@@ -374,6 +374,38 @@ button { cursor: pointer; }
 .event-meta { font-size: 15px; color: var(--fg-2); margin: 0 0 4px; }
 .event .btn { margin-top: 22px; align-self: flex-start; }
 
+/* ---------- category tiles: each part of the shop, shown as a label ---------- */
+.cats { display: grid; gap: 14px; grid-template-columns: 1fr; list-style: none; margin: 0; padding: 0; }
+@media (min-width: 640px) { .cats { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .cats { grid-template-columns: repeat(5, 1fr); gap: 16px; } }
+.cat { position: relative; display: flex; flex-direction: column; padding: 28px 24px 24px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule);
+  --fg: var(--ink); --cat-2: var(--muted); --cat-rule: var(--rule); }
+@media (min-width: 1100px) { .cat { min-height: 400px; } }
+.cat::before { content: ''; position: absolute; left: 24px; right: 24px; top: 12px; height: 2px; background: var(--ember); }
+.cat--ink { background: var(--ink); border-color: var(--ink); color: var(--paper); --cat-2: var(--muted-dk); --cat-rule: rgba(244, 240, 232, .22); }
+.cat--ink::before { background: var(--ember-lt); }
+.cat--ember { background: var(--ember); border-color: var(--ember); color: var(--paper); --cat-2: var(--paper); --cat-rule: rgba(244, 240, 232, .34); }
+.cat--ember::before { background: var(--candle); }
+.cat--pine { background: var(--pine); border-color: var(--pine); color: var(--paper); --cat-2: var(--muted-dk); --cat-rule: rgba(244, 240, 232, .22); }
+.cat--pine::before { background: var(--ember-lt); }
+.cat--bone { background: var(--bone); }
+.cat-name { font-family: var(--serif); font-size: clamp(30px, 2.5vw, 36px); line-height: 1.04; font-weight: 400; margin: 14px 0 0; color: inherit; }
+.cat-name a { color: inherit; text-decoration: none; }
+.cat-name a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.cat-name a:focus-visible { outline: none; }
+.cat:has(.cat-name a:focus-visible) { outline: 2px solid var(--ember); outline-offset: 3px; }
+.cat-line { font-size: 15.5px; line-height: 1.5; margin: 14px 0 0; color: inherit; }
+.cat-facts { margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 1100px) { .cat-facts { margin-top: auto; padding-top: 26px; } }
+.cat-facts div { border-top: 1px solid var(--cat-rule); padding-top: 10px; }
+.cat-facts dt { font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cat-2); }
+.cat-facts dd { margin: 4px 0 0; font-size: 14.5px; line-height: 1.45; }
+.cat-go { display: inline-block; align-self: flex-start; margin-top: 22px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid currentColor; padding-bottom: 3px; }
+.cat:hover .cat-go { border-bottom-width: 2px; }
+.cat--ink .ph, .cat--pine .ph { background: rgba(243, 221, 179, .16); color: var(--candle); }
+.cat--ember .ph { background: none; color: var(--paper); text-decoration: underline dotted; text-underline-offset: .2em; }
+.cats-note { margin-top: 22px; text-align: center; }
+
 /* ---------- label card (product card) ---------- */
 .cards { display: grid; gap: 22px; grid-template-columns: 1fr; }
 @media (min-width: 600px) { .cards { grid-template-columns: repeat(2, 1fr); } }
