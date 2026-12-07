@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Label · Stock'dHaus</title>
+<meta name="description" content="How to read the papers on every cut: tier, bloodline, marble score and origin, and the WC Wagyu grading chart.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stock'dHaus">
+<meta property="og:title" content="The Label · Stock'dHaus">
+<meta property="og:description" content="How to read the papers on every cut: tier, bloodline, marble score and origin, and the WC Wagyu grading chart.">
+<meta property="og:image" content="https://stockd-haus.vercel.app/images/people/long-table-friends.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F0E8">
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="label">
+
+<main>
+
+<section class="opener" aria-labelledby="page-title">
+<div class="wrap cols cols--7-5 cols--end">
+<div>
+<p class="kicker">The Label</p>
+<h1 id="page-title" class="h1">Know what you're serving <em>before anyone sits down.</em></h1>
+</div>
+<p class="lede">The same word, wagyu, covers an animal that's half wagyu and one that's 100%. The papers on every label settle it before you buy, not after you cook.</p>
+</div>
+</section>
+
+<section class="band band--bone" aria-labelledby="anatomy-title">
+<div class="wrap cols cols--5-7">
+<div id="label-sample" class="pdp-label"></div>
+<div>
+<h2 id="anatomy-title" class="h2">Reading it, line by line.</h2>
+<dl class="spec" style="margin-top: 28px">
+<div><dt>Cut</dt><dd>The cut, with its common name where there is one: striploin is the New York strip.</dd></div>
+<div><dt>Brand and tier</dt><dd>Who graded it. For WC Wagyu, the tier (Black, Gold or White) is the bloodline.</dd></div>
+<div><dt>Bloodline</dt><dd>How much wagyu is in the animal. Black is fullblood, 100%. Gold is purebred, 93% or more. White is an F1 cross, about half.</dd></div>
+<div><dt>Marble score</dt><dd>How much fine fat runs through the meat, on Australia's AUS-MEAT scale from 0 to 9+. Graded animal by animal.</dd></div>
+<div><dt>Origin</dt><dd>Where the animal was raised. WC Wagyu is Australian.</dd></div>
+<div><dt>Days on grain</dt><dd>How long it was fed on grain before processing. Black, 500+ days; Gold, 450 to 500+.</dd></div>
+<div><dt>Weight and serves</dt><dd>What's in the pack and how many it feeds, so you can plan a full table. Feeds six if you're generous, four if you're honest.</dd></div>
+<div><dt>Pack date and lot</dt><dd>Printed on the physical label, so any question about a cut can be traced. <em class="ph">[placeholder: confirm what's printed]</em></dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="chart-title">
+<div class="wrap cols cols--5-7">
+<div data-reveal>
+<h2 id="chart-title" class="h2">The tier is the bloodline. The score is the marbling.</h2>
+<p class="muted" style="margin-top: 20px">The more wagyu in the bloodline, the more marbling the animal can build, and the finer that marbling becomes. What sets Black apart at the same score is the bloodline: finer marbling and a deeper, more buttery flavor.</p>
+<p class="muted">The higher the score, the richer the steak. Slice a Black thin and share it. Serve White and Gold as a full steak.</p>
+<p><a href="https://windycitywagyu.vercel.app/our-grading.html" target="_blank" rel="noopener">How WC Wagyu grades</a></p>
+</div>
+<div id="label-grade" data-reveal></div>
+</div>
+</section>
+
+<section class="band band--pine" aria-labelledby="other-title">
+<div class="wrap cols cols--4-8">
+<h2 id="other-title" class="h2">Every brand, the same papers.</h2>
+<div>
+<p class="muted">Joker Wagyu, Gambler Wagyu, Purely Meat Co. and Samuels Seafood Co. will carry their papers in the same format. Stock'd Up and Stock'dHaus are the exclusive distributors of Joker Wagyu and Gambler Wagyu in the United States.</p>
+<p class="muted"><em class="ph">[placeholder: grade system, bloodline and origin fields for each brand, and what the seafood papers show]</em></p>
+<div class="btns"><a class="btn" href="shop.html">Shop with the papers in hand</a></div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  var S = window.SH;
+  var p = S.product('wc-black-striploin');
+  document.getElementById('label-sample').innerHTML = S.bigLabel(p, 'MS9');
+  document.getElementById('label-grade').innerHTML = S.gradeChart();
+  S.reveal();
+})();
+</script>
+</body>
+</html>

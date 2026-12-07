@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gifting · Stock'dHaus</title>
+<meta name="description" content="For the one who feeds everybody: Host Kits, samplers and gift cards, shipped frozen with your note.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stock'dHaus">
+<meta property="og:title" content="Gifting · Stock'dHaus">
+<meta property="og:description" content="For the one who feeds everybody: Host Kits, samplers and gift cards, shipped frozen with your note.">
+<meta property="og:image" content="https://stockd-haus.vercel.app/images/people/holiday-toast.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F0E8">
+<link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="gifting">
+
+<main>
+
+<section class="hero hero--page" aria-labelledby="page-title">
+<img src="images/people/holiday-toast.webp" alt="" width="1400" height="2099" fetchpriority="high" style="object-position: center 40%">
+<div class="wrap">
+<p class="eyebrow">Gifting</p>
+<h1 id="page-title" class="h1 caps">For the one <em>who</em> feeds everybody</h1>
+<p class="lede">Send a table's worth to someone who's always hosting. It's packed frozen with your note and shipped to their door. Or send a gift card and let them choose.</p>
+<div class="btns"><a class="btn btn--light" href="product.html?id=gift-card">Send a gift card</a><a class="textlink" href="#boxes">Kits and samplers</a></div>
+</div>
+<p class="hero-credit">Stand-in photo: krakenimages / Unsplash</p>
+</section>
+
+<section class="band band--bone" id="boxes" aria-labelledby="boxes-title">
+<div class="wrap">
+<div class="head"><h2 id="boxes-title" class="h2">Ready to give.</h2><p class="muted">Each one comes with the papers for every cut, a prompt card and a Pass It On card.</p></div>
+<div class="cards cards--3" id="gift-cards"></div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="how-title">
+<div class="wrap">
+<div class="head"><h2 id="how-title" class="h2">How it works.</h2></div>
+<ol class="steps steps--row">
+<li data-reveal><h3 class="h3">Choose the gift.</h3><p>A Host Kit, a single cut, or a gift card from $50 to $500.</p></li>
+<li data-reveal><h3 class="h3">Write your note.</h3><p>Tick "This is a gift" in your order and write a few lines. We print them and put them in the box.</p></li>
+<li data-reveal><h3 class="h3">We ship it to them.</h3><p>Monday to Wednesday from Atlanta, frozen and vacuum-sealed. Check their ZIP first: we're starting in the Southeast.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="band band--pine" aria-labelledby="gm-title">
+<div class="wrap cols">
+<div data-reveal>
+<h2 id="gm-title" class="h2">A membership as a gift.</h2>
+<p class="muted" style="margin-top: 16px"><em class="ph">[placeholder: gift memberships at launch, yes or no, and how renewal works for a gifted year]</em></p>
+</div>
+<div data-reveal>
+<h2 id="corp-title" class="h3" style="margin-bottom: 12px">For clients and teams</h2>
+<p class="muted">Sending to ten people or a thousand? We handle bulk orders, custom notes and delivery to every address. <em class="ph">[placeholder: corporate gifting details]</em></p>
+<p class="muted">Email <em class="ph">[placeholder: corporate gifting email]</em></p>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  var S = window.SH;
+  document.getElementById('gift-cards').innerHTML = ['host-kit-8', 'wc-tier-sampler', 'gift-card'].map(function (id) { return S.card(S.product(id)); }).join('');
+  S.reveal();
+})();
+</script>
+</body>
+</html>

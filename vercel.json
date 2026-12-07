@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/about.html", "destination": "/our-story.html", "permanent": false },
+    { "source": "/gifts.html", "destination": "/gifting.html", "permanent": false },
+    { "source": "/help.html", "destination": "/faq.html", "permanent": false },
+    { "source": "/policies.html", "destination": "/faq.html#legal", "permanent": false },
+    { "source": "/build-your-box.html", "destination": "/table.html#kits", "permanent": false },
+    { "source": "/journal.html", "destination": "/table.html#notes", "permanent": false }
+  ]
+}

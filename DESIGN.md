@@ -1,0 +1,221 @@
+# Stock'dHaus design system: the cook's long table
+
+**Proof in the product. Connection at the table.** The site leads with the cook and the cut. The table is what their cooking earns, so it comes last on the page, not first.
+
+This follows the December 2026 research report (v3), which scored a cook-led site at 4.6 and a gathering-led one at 3.8. An earlier version of this site was gathering-led, and it read as Lindsey's starting hypothesis and not as what the research found.
+
+## What the research says buyers care about
+
+The lead member is the Host Cook: 35 to 55, household income of $150K or more, a Southeast suburban homeowner who does the cooking and already pays for graded meat. In the report's words, they'll pay a fee for "better meat with proof, member pricing, and fewer weekend errands," and they stay for "the dinners they're proud of."
+
+| What they care about | Where the site answers it |
+|---|---|
+| **Proof.** Grade and provenance are what separate buyers. | The label section on Home, The Label in the main menu, one grading chart used on Home, The Label and product pages. |
+| **A visible payback.** The fee works only if the saving can be seen. | The member price sits next to the list price on every card, product page and in the cart. Home has one example. The three fees and the point where each is covered stay on the Membership page. No calculator. |
+| **It arrives frozen.** Thawed or late boxes are the category's top complaint. | The guarantee and the ship days are in the bar at the top, the facts row on Home, the ZIP check on Home, on product pages and in the cart. |
+| **Fewer errands, and confidence before guests arrive.** | How membership works in three steps; cooking notes; Host Kits with quantities and a timeline. |
+| **The dinners they're proud of.** | The prompt card, the Pass It On card, Host Kits, and shop by occasion. These support the story and don't lead it. |
+
+Two rules from the report:
+- **Warmth must not dilute the proof.** Product pages, labels and the grading page stay strict. Warmth lives in the photography, the kits, the inserts and the emails.
+- **Savings are shown, not shouted.** Lindsey asked that savings be visible without being the focus, and without a calculator.
+
+The look still borrows from four hospitality brands Lindsey pointed to: Blackberry Farm, White Oak Pastures, Outstanding in the Field and Serenbe. What we took from them is under **References**.
+
+## The idea in one line
+
+**Cook for your people.** Every page answers the cook's questions in this order: *what exactly am I serving, what does it cost me, will it arrive cold,* and then *what will make the evening easier?*
+
+## Home, in order
+
+1. Hero: the long table, with "Cook for your people" and the offer in one sentence. The sentence names every food category, not only wagyu.
+2. Facts row: proof on the label, member prices, ship days, the arrival guarantee.
+3. What we stock: one tile for each part of the shop (Wagyu, Beef & burgers, Pork & poultry, Seafood, Host Kits & samplers). Each tile says who it's from and what its label states. Everything outside wagyu is a placeholder until the product list is final; the tiles read from `SH.categories` in `assets/js/catalog.js`.
+4. Who we are: Stock'd Up supplies restaurant kitchens, and Stock'dHaus brings the same cuts home to the cook.
+5. The label, on black: the wagyu label next to what each line means, with a placeholder for what the other labels state.
+6. One product from each food category, each with the list price and the member price.
+7. How membership works in three steps, with one member-and-list example.
+8. Shipping: the guarantee and a ZIP check.
+9. In every box: the method and a question for the table.
+10. Host Kits: feeds eight, or twelve.
+11. Shop by occasion.
+
+## References
+
+| From | What we took | What we left |
+|---|---|---|
+| Blackberry Farm | Thin capital headlines with small italic joining words. Tiny spaced capital labels. Square outlined buttons. Photo collages with a thin frame. A dark footer with a big spaced wordmark. The shop as "bring the evening home." | The resort and luxury register. |
+| Outstanding in the Field | A full-bleed long table as the hero. Staggered photo collages. Events listed by date, place and seats. | Their wording ("the table arrives…") and their script logo. |
+| Serenbe | Centered wordmark with the menu underneath. A panel laid over the edge of a photo. Event pages that read like a ticket: date, time, seats, one button. | The wellness positioning. We make no health or wellness claims. |
+| White Oak Pastures | Photo tiles with a small black label. A plain FAQ voice for shipping. Provenance said once, simply. | Farm and pasture imagery. Our beef isn't raised on a farm we can show, and WC Wagyu is Australian. **For us, the place is the table, not a farm.** |
+
+## What this is not
+
+- **Not a price sheet.**
+  - The member price is one small line under the list price. No calculators, no savings arithmetic, no "% OFF".
+  - The three annual fees appear on the Membership page only.
+- **Not a hospitality brand.** The report's warning: if Stock'dHaus looks like one, it competes on mood against brands with bigger budgets.
+- **Not an AI template.**
+  - Labels, collages and frames vary from section to section, so no layout repeats.
+  - No three identical icon cards.
+- **Nothing on this list:**
+  - Western, cowboy, ranch or pasture imagery; rustic kitsch; gold-leaf flash;
+  - health or wellness claims;
+  - "% OFF" heroes, hype or emoji;
+  - anything implying US-raised beef.
+- **No generated images of cuts.** Until the January shoot, cuts appear as their *label* (see Label card below), not as a photo.
+
+## Color
+
+The deck's family colors, with no red and no green. Pages are cream; sections alternate with bone and with solid dark bands in black, dark brown and cognac. Gold is the one bright accent, and it only appears on dark.
+
+| Token | Hex | Role |
+|---|---|---|
+| `--linen` (`--paper` is the same value) | `#F4F0E8` | Default page. Text on dark bands. |
+| `--bone` | `#EDE8DC` | Alternate light band (`.band--bone`); light panels, label bands, the cart footer, placeholder photo blocks. |
+| `--ink` | `#100E0D` | Headings. Primary buttons. Black tier labels. Solid black bands (`.band--ink`) and the announce bar. |
+| `--text` | `#3A342E` | Body copy on light. |
+| `--pine` | `#2A2420` | Dark brown. Footer, the join band, the membership and "Host your own" panels, the Shop opener, the product "for the table" band. |
+| `--ember` | `#8A5A35` | Cognac. Small capital labels and link underlines on light; the Gold tier band; the prompt-card block; the guarantee callout; season tags; the "Our pick" flag; selected states; focus ring on light. |
+| `--ember-lt` | `#E0A654` | Gold. Italic words in headlines on dark bands and photos ("Gather *well*"), labels on dark, "Haus" in the wordmark on dark. Never on linen or bone. |
+| `--muted` | `#5E554A` | Secondary text on light. |
+| `--muted-dk` | `#C9C1B6` | Secondary text on dark. |
+| `--rule` | `#D9CFBF` | Decorative hairlines only. |
+| `--field` | `#857867` | Borders on fields, chips and other controls, at 3:1 or better. |
+| `--candle` | `#F3DDB3` | The prompt card's stock; placeholder highlights; focus ring on dark. |
+
+**Where the dark bands go:**
+- Home: the label section is black; the prompt card sits on a cognac block; Host Kits is a photo under a cognac tint.
+- Gatherings: "Find your seat" is black; "Host your own" is a dark-brown panel.
+- Shop: the opener's text panel is dark brown.
+- Product: "It comes with something to talk about" is dark brown.
+- The Table: the Host Kits band is cognac.
+- Shipping: the guarantee is a cognac callout.
+- Every page ends with the "Gather *well*" photo band and the dark-brown footer.
+
+**Contrast** (WCAG ratios, computed):
+- ink on linen: 16.9:1
+- text on linen: 10.8:1; on bone: 10.0:1
+- muted on linen: 6.4:1; on bone: 6.0:1
+- ember on linen: 5.1:1; on bone: 4.8:1
+- linen on ink: 16.9:1; on pine: 13.5:1; on ember: 5.1:1
+- muted-dk on ink: 10.8:1; on pine: 8.6:1
+- ember-lt on ink: 8.9:1; on pine: 7.1:1
+- ink on candle: 14.5:1
+- field on linen: 3.8:1; on bone: 3.5:1
+
+**Banned pairings:**
+- ember-lt on linen or bone (1.9:1);
+- ember-lt on ember (2.7:1), so text on cognac is linen;
+- ember or candle text on each other (4.4:1);
+- rule for any control border (1.5:1), so use field.
+
+## Type
+
+- **Cormorant** for display and headings: a fine, high-contrast serif in the Blackberry Farm register. Use weights 300–600, with italics.
+  - **Capitals style** (`.caps`): light capitals with small lowercase italic joining words, e.g. "COOK *for* YOUR PEOPLE". It's for heroes and the main section titles.
+  - **Mixed case** (Serenbe and Outstanding in the Field style) for page openers, card titles and statements.
+- **DM Sans** for body, UI, numbers and the small spaced capital labels.
+- This replaces Fraunces from the deck. The deck can follow, or the logo designer can choose a final pair.
+
+| Style | Size | Notes |
+|---|---|---|
+| Hero H1 (`.caps`) | clamp(42px, 7vw, 104px) / 0.96 | Cormorant 300, capitals, +0.015em. Italic joining words at 400. |
+| H1 | clamp(42px, 5.8vw, 82px) / 1.0 | Cormorant 400, mixed case. |
+| H2 | clamp(34px, 4vw, 58px) / 1.04 | Mixed case, or capitals with `.caps`. |
+| H3 | 25–30px / 1.15 | Cormorant 500. |
+| Lede | clamp(22px, 2.1vw, 27px) / 1.4 | Cormorant 400. |
+| Statement | clamp(30px, 3.4vw, 48px) / 1.18 | Cormorant 400, with an italic close. |
+| Label (`.eyebrow`) | 12px / 700 / +0.18em | DM Sans capitals in ember on light, gold on dark bands and photos. One per section, above the title. |
+| Body | 16.5px (phone) to 17px / 1.7 | DM Sans 400 in `--text`. |
+| Buttons and text links | 12.5px / 700 / +0.16em | DM Sans capitals. |
+| Fine | 14px | Terms, credits, placeholders. |
+
+## Space, shape, motion
+
+- **Width and spacing:** 1280px max content width. Side padding is clamp(20px, 5vw, 64px). Bands have clamp(80px, 11vw, 160px) of vertical padding, generous like the references.
+- **Shape:** square throughout.
+  - Photos, cards, fields and buttons have a 0 radius.
+  - The prompt card is the one exception, at 3px, because it's a physical card.
+- **Buttons:** 50px tall, uppercase labels.
+  - Primary is solid ink.
+  - Secondary is a 1px outline.
+  - On photos, the outline is white.
+  - Text links are spaced capitals with a 1px ember underline.
+- **Shadow:** one soft shadow, for the prompt card and overlays.
+- **Motion:** slow rises (800ms, ease-out) as sections enter. Nothing moves when `prefers-reduced-motion` is set.
+
+## Photography
+
+- **People and tables, not product.**
+  - Long tables outdoors and in, hands passing plates, the person at the grill, the kitchen that fills up anyway, string lights after dark.
+  - No farm or pasture landscapes, because they would suggest the beef is raised here.
+- **Stand-ins:** until the January shoot, the site uses **free-license stock photos from Unsplash** (Unsplash License). Every one carries a small "Stand-in photo" credit naming the photographer. The full list is in `images/people/CREDITS.md`.
+- **Treatment:**
+  - warm and natural;
+  - full-bleed with a soft center scrim when words sit on a photo;
+  - a crop that keeps faces and hands.
+- **January shoot list (hero-level):**
+  - a long table outdoors at golden hour;
+  - the host at the grill;
+  - a crowded kitchen;
+  - a toast;
+  - the Table Book on a counter;
+  - a box on a doorstep, with no branding other than ours.
+- **Cuts:** cuts are never shown with a stock or generated photo. They appear as their label until real product photography exists.
+
+## Signature components
+
+1. **Full-bleed hero.** One photo edge to edge, with the header laid over it. A centered small label, then a capitals headline, one line of lede, a white outline button and a text link.
+2. **Collage.** Three photos staggered: one tall, one square set lower, one landscape. Used for "who we are" on Home (the cook at the grill, the kitchen, the table) and for how an evening goes on Gatherings.
+3. **The label, explained.** A full-size label on a black band, next to what each line means. This is the proof, and it sits near the top of Home.
+4. **The frame.** A thin ruled box with the object breaking out of its left edge. Here the object is the prompt card on a cognac block, in the place of Blackberry Farm's book photo.
+5. **The prompt card.** Candle stock, tilted, with an ember rule. One side is the method for the cut; the other is a question for the table. A button turns it over.
+6. **Photo band.** A full-bleed photo under a 56% scrim, with centered words. Used for Host Kits and for the Thursday note at the top of every footer.
+7. **Season tiles.** Photo tiles with a label time, a title, a line and a small black label ("Shop the table"). The whole tile is the link.
+8. **Overlap.** A dark-brown panel laid over the edge of a photo, for "Host your own" on Gatherings.
+9. **Events.** Gatherings listed like tickets: photo, date, title, place, who's cooking, seats, one button.
+10. **Label card** (the product card). A cut shown as its label:
+    - a tier band (Black is ink with an ember-lt rule, Gold is cognac, White is bone);
+    - the cut name in Cormorant;
+    - the papers in one line;
+    - the list price, with the member price in a smaller line under it.
+11. **The table from above.** A line drawing of a table set for twelve, on The Table page.
+12. **The Pass It On card.** A paper note card, tilted the other way from the prompt card, showing an example of a handwritten thank-you. It has its own dark-brown section on The Table page, written belief first: who taught you to cook, then what the card is, then how it works in three steps.
+
+## Components
+
+- **Header.**
+  - Linen. On pages that open with a full-bleed photo, it's transparent over the photo until you scroll.
+  - On desktop, search sits left, the wordmark is centered in spaced Cormorant capitals, and account and cart sit right. The menu runs centered underneath in small capitals.
+  - On phones: Menu and search, then the wordmark, then the cart. The full-screen menu is linen.
+- **Announce bar.** Black, in small capitals with a gold link: "Ships Monday to Wednesday from Atlanta. Arrives frozen or partially frozen, or we replace it." Shorter on phones.
+- **Footer.**
+  - It opens with the Thursday note as a photo band ("GATHER *well*").
+  - Then come the pine columns, a large spaced wordmark, and the legal line.
+- **Forms.**
+  - 50px square fields on white with a field-color border and a 2px cognac focus ring.
+  - The join form keeps the auto-renew terms directly above a separate consent box.
+- **Shipping page.** One narrow column in a plain FAQ voice, after White Oak Pastures, with the guarantee in a cognac callout.
+- **Accordions.** Native `details`, with a Cormorant summary and a plus that turns.
+- **Cart drawer.** The subtotal at list price, one line saying what members would pay for the same order, ship day, ZIP check, gift note, and the guarantee.
+- **Facts row.** Four short facts under the Home hero, in small capitals with one line each.
+- **Menu.** Shop, Membership, The Label, The Table, Gatherings, Our Story. The Label is in the main menu because the report calls it the brand's anchor page.
+- **Photo credits.** Plain text ("Stand-in photo: Name / Unsplash"), not links, so they don't add tab stops. The footer links the full list.
+- **Placeholders.** `[placeholder: …]` in italic on a candle highlight, so every gap is visible in review.
+
+## Names
+
+- **Host Kits**, in two sizes: "feeds 8" and "feeds 12". The earlier name, "Room for One More", is retired. It sounded like one extra guest while the product feeds a full table, and it was used for both a product and a monthly habit. "Set one more place than you need" survives as one line of copy.
+- **The Pass It On card.** A note of thanks to whoever taught the member to cook. It also carries a welcome toward the recipient's first order, and the site says so plainly.
+
+## Voice
+
+The voice is warm and plain: a good host, not a salesperson. Short sentences, specific details, and second person.
+
+From the deck:
+- "Feeds six if you're generous, four if you're honest."
+- "Cook it like this. Rest it longer than you think."
+- "Gather well."
+- "Cook for your people."
+- "The barn is where it's eaten, not where it's raised."
