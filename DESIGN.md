@@ -87,7 +87,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 | `--text` | `#3A342E` | Body copy on light. |
 | `--pine` | `#2A2420` | Dark brown. Footer, the join band, the membership and "Host your own" panels, the Shop opener, the product "for the table" band. |
 | `--ember` | `#8A5A35` | Cognac. Small capital labels and link underlines on light; the Gold tier band; the prompt-card block; the guarantee callout; season tags; the "Our pick" flag; selected states; focus ring on light. |
-| `--ember-lt` | `#E0A654` | Gold. Italic words in headlines on dark bands and photos ("Gather *well*"), labels on dark, "Haus" in the wordmark on dark. Never on linen or bone. |
+| `--ember-lt` | `#E0A654` | Gold. Italic words in headlines on dark bands and photos ("Keep *the* house stocked"), labels on dark, "Haus" in the wordmark on dark. Never on linen or bone. |
 | `--muted` | `#5E554A` | Secondary text on light. |
 | `--muted-dk` | `#C9C1B6` | Secondary text on dark. |
 | `--rule` | `#D9CFBF` | Decorative hairlines only. |
@@ -100,7 +100,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 - Product: "It comes with something to talk about" is dark brown.
 - The Table: the Host Kits band is cognac.
 - Shipping: the guarantee is a cognac callout.
-- Every page ends with the "Gather *well*" photo band and the dark-brown footer.
+- Every page ends with the "Keep *the* house stocked" photo band and the dark-brown footer.
 
 **Contrast** (WCAG ratios, computed):
 - ink on linen: 16.9:1
@@ -176,7 +176,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 ## Signature components
 
 1. **Full-bleed hero.** One photo edge to edge, with the header laid over it. A centered small label, then a capitals headline, one line of lede, a white outline button and a text link.
-2. **Collage.** Three photos staggered: one tall, one square set lower, one landscape. Used for "who we are" on Home (the cook at the grill, the kitchen, the table) and for how an evening goes on Gatherings.
+2. **Collage.** Three photos staggered: one tall, one square set lower, one landscape. Used for "who we are" on Home (the cook at the grill, the kitchen, the table).
 3. **The label, explained.** A full-size label on a black band, next to what each line means. This is the proof, and it sits near the top of Home.
 4. **The frame.** A thin ruled box with the object breaking out of its left edge. Here the object is the prompt card on a cognac block, in the place of Blackberry Farm's book photo.
 5. **The prompt card.** Candle stock, tilted, with an ember rule. One side is the method for the cut; the other is a question for the table. A button turns it over.
@@ -199,7 +199,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
   - On phones: Menu and search, then the wordmark, then the cart. The full-screen menu is linen.
 - **Announce bar.** Black, in small capitals with a gold link: "Ships Monday to Wednesday from Atlanta. Arrives frozen or partially frozen, or we replace it." Shorter on phones.
 - **Footer.**
-  - It opens with the Thursday note as a photo band ("GATHER *well*").
+  - It opens with the Thursday note as a photo band ("KEEP *the* HOUSE STOCKED").
   - Then come the pine columns, a large spaced wordmark, and the legal line.
 - **Forms.**
   - 50px square fields on white with a field-color border and a 2px cognac focus ring.
@@ -224,6 +224,6 @@ The voice is warm and plain: a good host, not a salesperson. Short sentences, sp
 From the deck:
 - "Feeds six if you're generous, four if you're honest."
 - "Cook it like this. Rest it longer than you think."
-- "Gather well."
+- "Keep the house stocked." This is the sign-off line; it replaced "Gather well" in December 2026.
 - "Cook for your people."
 - "The barn is where it's eaten, not where it's raised."

@@ -372,7 +372,7 @@
   footer.className = 'site-footer';
   footer.innerHTML = '<section class="photo-band footer-note" aria-labelledby="note-title">' + S.img('candlelit', '') +
     '<div class="wrap"><p class="eyebrow">The Thursday note</p>' +
-    '<h2 id="note-title" class="h2 caps">Gather <em>well</em></h2>' +
+    '<h2 id="note-title" class="h2 caps">Keep <em>the</em> house stocked</h2>' +
     '<p class="lede">One cut, one way to cook it and one question for the table, in your inbox before the weekend.</p>' +
     '<form class="inline-form" data-signup><label class="visually-hidden" for="news-email">Email address</label>' +
     '<input class="input" id="news-email" type="email" autocomplete="email" placeholder="Your email" required><button class="btn btn--light" type="submit">Send me the note</button></form>' +
