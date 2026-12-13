@@ -210,7 +210,10 @@ button { cursor: pointer; }
 .hero .wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding-top: calc(var(--hh) + 56px); padding-bottom: 88px; }
 .hero .display, .hero .h1 { max-width: 12em; text-shadow: 0 1px 30px rgba(16, 14, 13, .3); }
 .hero .h1 { font-size: clamp(42px, 7vw, 104px); line-height: .96; }
-.hero .lede { color: var(--paper); max-width: 30em; margin-top: 26px; }
+.hero .h1--lines { font-size: clamp(32px, 7vw, 104px); max-width: none; }
+.h1--lines > span { display: block; }
+@media (max-width: 640px) { .hero .h1--lines { font-size: 9vw; } }
+.hero .lede { color: var(--paper); max-width: 30em; margin-top: 26px; text-wrap: balance; }
 .hero .btns { justify-content: center; }
 .hero .btn:not(.btn--light) { --fg: var(--paper); --bg: var(--ink); }
 .hero .textlink { color: var(--paper); border-color: var(--ember-lt); }

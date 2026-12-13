@@ -1,6 +1,6 @@
 # Stock'dHaus design system: the cook's long table
 
-**Proof in the product. Connection at the table.** The site leads with the cook and the cut. The table is what their cooking earns, so it comes last on the page, not first.
+**Proof in the product. Connection at the table.** The site leads with the quality of the product and who else buys it. The table is what that cooking earns, so it sets the mood throughout and gets its own sections lower on the page.
 
 This follows the December 2026 research report (v3), which scored a cook-led site at 4.6 and a gathering-led one at 3.8. An earlier version of this site was gathering-led, and it read as Lindsey's starting hypothesis and not as what the research found.
 
@@ -24,21 +24,31 @@ The look still borrows from four hospitality brands Lindsey pointed to: Blackber
 
 ## The idea in one line
 
-**Cook for your people.** Every page answers the cook's questions in this order: *what exactly am I serving, what does it cost me, will it arrive cold,* and then *what will make the evening easier?*
+**Bought by chefs. Served at your table.** The primary driver is the product: Stock'd Up supplies professional kitchens, and Stock'dHaus sells the same brands by the cut to anyone who cooks at home. The table is still how the site feels, in the photos and the cards, but the argument is quality and access.
+
+Every page answers the cook's questions in this order: *why is this better than what I can already buy, what exactly am I serving, what does it cost me, will it arrive cold,* and then *what will make the evening easier?*
+
+How we say it:
+
+  - Say who buys it and what the grade is. Don't say "restaurant quality"; it means whatever the restaurant means.
+  - Don't compare to the grocery store by name. Describe the supply instead: chefs order from a supplier, by grade.
+  - Only claim what's on the label. Two brands (Joker Wagyu, Gambler Wagyu) are exclusive to us in the U.S.; the others are sold elsewhere, so we never say "you can't get this anywhere else" about the whole shop.
+  - "The same brands", not "the same cuts": packs and portions for the home may differ from the trade.
 
 ## Home, in order
 
-1. Hero: the long table, with "Cook for your people" and the offer in one sentence. The sentence names every food category, not only wagyu.
-2. Facts row: proof on the label, member prices, ship days, the arrival guarantee.
+1. Hero: the long table, with "Bought by chefs. Served at your table." and one sentence on the supply that names every food category.
+2. Facts row: the same supply, graded and labeled, the two U.S. exclusives, the arrival guarantee.
 3. What we stock: one tile for each part of the shop (Wagyu, Beef & burgers, Pork & poultry, Seafood, Host Kits & samplers). Each tile says who it's from and what its label states. Everything outside wagyu is a placeholder until the product list is final; the tiles read from `SH.categories` in `assets/js/catalog.js`.
-4. Who we are: Stock'd Up supplies restaurant kitchens, and Stock'dHaus brings the same cuts home to the cook.
-5. The label, on black: the wagyu label next to what each line means, with a placeholder for what the other labels state.
-6. One product from each food category, each with the list price and the member price.
-7. How membership works in three steps, with one member-and-list example.
-8. Shipping: the guarantee and a ZIP check.
-9. In every box: the method and a question for the table.
-10. Host Kits: feeds eight, or twelve.
-11. Shop by occasion.
+4. Where it comes from: "Chefs don't shop the way the rest of us do. Now you can buy the way they do." Photos of people cooking and passing dishes keep the table in view.
+5. What you're paying for, on black: the wagyu label next to bloodline, marble score, time on grain and origin.
+6. The grading chart: three tiers on one scale, the same chart as on The Label and product pages.
+7. One product from each food category, each with the list price and the member price.
+8. How membership works in three steps, with one member-and-list example.
+9. Shipping: the guarantee and a ZIP check.
+10. In every box: the method and a question for the table.
+11. Host Kits: feeds eight, or twelve.
+12. Shop by occasion.
 
 ## References
 

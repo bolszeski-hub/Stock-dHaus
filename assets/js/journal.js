@@ -20,7 +20,7 @@ SH.articles = [
       ['p', 'Use a heavy pan, like cast iron, over high heat. Wagyu releases its own fat as it cooks, so you need little or no oil. Let it rest for a few minutes before slicing.'],
       ['h2', '4. Match the portion to the score'],
       ['p', 'The higher the marble score, the richer the steak. Slice a Black tier steak thin and share it; enjoy White and Gold as a full steak.'],
-      ['tip', 'New to wagyu? Start with a White or Gold ribeye. It cooks like a great steakhouse steak, with more richness in every bite.']
+      ['tip', 'New to wagyu? Start with a White or Gold ribeye. It cooks like a steak you already know how to cook, with more richness in every bite.']
     ],
     shop: ['wc-gold-ribeye', 'wc-white-ribeye', 'wc-black-striploin']
   },
