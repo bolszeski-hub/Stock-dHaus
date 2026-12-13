@@ -37,7 +37,7 @@ How we say it:
 
 ## Home, in order
 
-1. Hero: the long table, with "Bought by chefs. Served at your table." and one sentence on the supply that names every food category.
+1. Hero: the long table, with "Bought by chefs. Served at your table." and the tagline under it: "Stock'd Up supplies professional kitchens. Stock'dHaus sells the same brands by the cut, to anyone who cooks at home." The categories are named in the next section.
 2. Facts row: the same supply, graded and labeled, the two U.S. exclusives, the arrival guarantee.
 3. What we stock: one tile for each part of the shop (Wagyu, Beef & burgers, Pork & poultry, Seafood, Host Kits & samplers). Each tile says who it's from and what its label states. Everything outside wagyu is a placeholder until the product list is final; the tiles read from `SH.categories` in `assets/js/catalog.js`.
 4. Where it comes from: "Chefs don't shop the way the rest of us do. Now you can buy the way they do." Photos of people cooking and passing dishes keep the table in view.
