@@ -27,7 +27,7 @@ SH.tiers = [
     perks: ['Everything in Porch', 'Host Kits at your member price', '[placeholder: any Table-only benefit]'] },
   { id: 'hearth', name: 'Hearth', feeCents: 49900, pct: 20, photo: 'pouring-wine', alt: 'Wine being poured along a long table set for a dinner',
     for: 'For the house everyone ends up at.',
-    perks: ['Everything in Table', 'An allocation of WC Wagyu Black each year [placeholder: cuts and quantity]', 'Two seats a year at a Long Table dinner', 'A named person at the house who knows your table'] }
+    perks: ['Everything in Table', 'An allocation of WC Wagyu Black each year [placeholder: cuts and quantity]', 'A named person at the house who knows your table'] }
 ];
 SH.tier = function (id) { return SH.tiers.find(function (t) { return t.id === id; }); };
 SH.coreTier = function () { return SH.tiers.find(function (t) { return t.core; }); };

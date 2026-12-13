@@ -55,8 +55,8 @@ How we say it:
 | From | What we took | What we left |
 |---|---|---|
 | Blackberry Farm | Thin capital headlines with small italic joining words. Tiny spaced capital labels. Square outlined buttons. Photo collages with a thin frame. A dark footer with a big spaced wordmark. The shop as "bring the evening home." | The resort and luxury register. |
-| Outstanding in the Field | A full-bleed long table as the hero. Staggered photo collages. Events listed by date, place and seats. | Their wording ("the table arrives…") and their script logo. |
-| Serenbe | Centered wordmark with the menu underneath. A panel laid over the edge of a photo. Event pages that read like a ticket: date, time, seats, one button. | The wellness positioning. We make no health or wellness claims. |
+| Outstanding in the Field | A full-bleed long table as the hero. Staggered photo collages. | Their wording ("the table arrives…") and their script logo. |
+| Serenbe | Centered wordmark with the menu underneath. A panel laid over the edge of a photo. | The wellness positioning. We make no health or wellness claims. |
 | White Oak Pastures | Photo tiles with a small black label. A plain FAQ voice for shipping. Provenance said once, simply. | Farm and pasture imagery. Our beef isn't raised on a farm we can show, and WC Wagyu is Australian. **For us, the place is the table, not a farm.** |
 
 ## What this is not
@@ -96,7 +96,6 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 
 **Where the dark bands go:**
 - Home: the label section is black; the prompt card sits on a cognac block; Host Kits is a photo under a cognac tint.
-- Gatherings: "Find your seat" is black; "Host your own" is a dark-brown panel.
 - Shop: the opener's text panel is dark brown.
 - Product: "It comes with something to talk about" is dark brown.
 - The Table: the Host Kits band is cognac.
@@ -183,15 +182,14 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 5. **The prompt card.** Candle stock, tilted, with an ember rule. One side is the method for the cut; the other is a question for the table. A button turns it over.
 6. **Photo band.** A full-bleed photo under a 56% scrim, with centered words. Used for Host Kits and for the Thursday note at the top of every footer.
 7. **Season tiles.** Photo tiles with a label time, a title, a line and a small black label ("Shop the table"). The whole tile is the link.
-8. **Overlap.** A dark-brown panel laid over the edge of a photo, for "Host your own" on Gatherings.
-9. **Events.** Gatherings listed like tickets: photo, date, title, place, who's cooking, seats, one button.
-10. **Label card** (the product card). A cut shown as its label:
+8. **Overlap.** A dark-brown panel laid over the edge of a photo. Not on a page at the moment; the styles are kept.
+9. **Label card** (the product card). A cut shown as its label:
     - a tier band (Black is ink with an ember-lt rule, Gold is cognac, White is bone);
     - the cut name in Cormorant;
     - the papers in one line;
     - the list price, with the member price in a smaller line under it.
-11. **The table from above.** A line drawing of a table set for twelve, on The Table page.
-12. **The Pass It On card.** A paper note card, tilted the other way from the prompt card, showing an example of a handwritten thank-you. It has its own dark-brown section on The Table page, written belief first: who taught you to cook, then what the card is, then how it works in three steps.
+10. **The table from above.** A line drawing of a table set for twelve, on The Table page.
+11. **The Pass It On card.** A paper note card, tilted the other way from the prompt card, showing an example of a handwritten thank-you. It has its own dark-brown section on The Table page, written belief first: who taught you to cook, then what the card is, then how it works in three steps.
 
 ## Components
 
@@ -210,7 +208,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 - **Accordions.** Native `details`, with a Cormorant summary and a plus that turns.
 - **Cart drawer.** The subtotal at list price, one line saying what members would pay for the same order, ship day, ZIP check, gift note, and the guarantee.
 - **Facts row.** Four short facts under the Home hero, in small capitals with one line each.
-- **Menu.** Shop, Membership, The Label, The Table, Gatherings, Our Story. The Label is in the main menu because the report calls it the brand's anchor page.
+- **Menu.** Shop, Membership, The Label, The Table, Our Story. There are no events on the site: Lindsey removed the Gatherings page and the Long Table dinners in December 2026, and `/gatherings.html` redirects to The Table. "Long Table" is still a shopping occasion. The Label is in the main menu because the report calls it the brand's anchor page.
 - **Photo credits.** Plain text ("Stand-in photo: Name / Unsplash"), not links, so they don't add tab stops. The footer links the full list.
 - **Placeholders.** `[placeholder: …]` in italic on a candle highlight, so every gap is visible in review.
 

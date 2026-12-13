@@ -325,7 +325,6 @@
     ['membership.html', 'Membership', 'membership'],
     ['label.html', 'The Label', 'label'],
     ['table.html', 'The Table', 'table'],
-    ['gatherings.html', 'Gatherings', 'gatherings'],
     ['our-story.html', 'Our Story', 'story']
   ];
   var extra = [['gifting.html', 'Gifting', 'gifting'], ['shipping.html', 'Shipping & Guarantee', 'shipping'], ['faq.html', 'FAQ', 'faq'], ['account.html', 'Member account', 'account']];
@@ -382,7 +381,7 @@
     '<div class="footer-cols">' +
     '<div class="footer-about"><h2>Stock\'dHaus</h2><p>Cook for your people. Good beef and a reason to set the table, for home cooks across the Southeast. From the people at Stock\'d Up.</p></div>' +
     '<div><h2>Shop</h2><a href="shop.html">Everything</a><a href="shop.html?view=occasion">By occasion</a><a href="table.html#kits">Host Kits</a><a href="table.html#pass-it-on">The Pass It On card</a><a href="gifting.html">Gifting</a></div>' +
-    '<div><h2>The table</h2><a href="table.html">The Table</a><a href="table.html#rituals">The rituals</a><a href="gatherings.html">Gatherings</a><a href="table.html#notes">Cooking notes</a></div>' +
+    '<div><h2>The table</h2><a href="table.html">The Table</a><a href="table.html#rituals">The rituals</a><a href="table.html#notes">Cooking notes</a></div>' +
     '<div><h2>Members</h2><a href="membership.html">Membership</a><a href="account.html">Your account</a><a href="faq.html#auto-renewal">Auto-renewal terms</a></div>' +
     '<div><h2>Help</h2><a href="shipping.html">Shipping & Guarantee</a><a href="label.html">Reading the label</a><a href="faq.html">FAQ</a><a href="our-story.html">Our Story</a><a href="mailto:trade@stockdupbrands.com">Restaurants & trade</a></div>' +
     '</div>' +
@@ -426,7 +425,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('is-open')) { setNav(false); toggle.focus(); } });
 
   // ---------- search ----------
-  var pages = [['membership.html', 'Membership'], ['table.html', 'The Table: Host Kits, cooking notes, the cards in every box'], ['gatherings.html', 'Gatherings: the Long Table'], ['gifting.html', 'Gifting'], ['label.html', 'The Label: reading the papers'], ['shipping.html', 'Shipping & Guarantee'], ['our-story.html', 'Our Story'], ['faq.html', 'FAQ']];
+  var pages = [['membership.html', 'Membership'], ['table.html', 'The Table: Host Kits, cooking notes, the cards in every box'], ['gifting.html', 'Gifting'], ['label.html', 'The Label: reading the papers'], ['shipping.html', 'Shipping & Guarantee'], ['our-story.html', 'Our Story'], ['faq.html', 'FAQ']];
   var search = document.createElement('div');
   search.className = 'search'; search.hidden = true;
   search.innerHTML = '<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search"><div class="wrap">' +
