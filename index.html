@@ -92,7 +92,7 @@
 <div><dt>Time on grain</dt><dd>Black and Gold are fed on grain for 450 days or more.</dd></div>
 <div><dt>Origin</dt><dd>Product of Australia, bred from Japanese bloodlines.</dd></div>
 </dl>
-<p class="fine" style="margin-top: 22px">Beef, pork, poultry and seafood carry their own facts. <em class="ph">[placeholder: what each label states, once the products are final]</em></p>
+<p class="fine" style="margin-top: 22px">Beef and seafood carry their own facts. <em class="ph">[placeholder: what each label states, once the products are final]</em></p>
 <div class="btns"><a class="btn btn--light" href="label.html">How to read the label</a></div>
 </div>
 </div>
@@ -200,8 +200,8 @@
   document.getElementById('home-label').innerHTML = S.bigLabel(eg);
   document.getElementById('home-grade').innerHTML = S.gradeChart();
   document.getElementById('cats').innerHTML = S.categories.filter(function (c) { return c.home !== false; }).map(S.catTile).join('');
-  // one card from each food category, so the row isn't all wagyu
-  var feat = ['wagyu', 'beef', 'pork-poultry', 'seafood'].map(function (id) {
+  // one card from each part of the shop, so the row isn't all wagyu
+  var feat = ['wagyu', 'beef', 'seafood', 'kits'].map(function (id) {
     var list = S.products.filter(function (p) { return p.category === id; });
     return list.filter(function (p) { return p.featured; }).sort(function (a, b) { return a.featured - b.featured; })[0] || list[0];
   }).filter(Boolean);

@@ -60,8 +60,7 @@ SH.brands = [
 SH.categories = [
   { id: 'wagyu', name: 'Wagyu', tone: 'ink', line: 'Australian wagyu steaks and roasts, graded by bloodline and marble score.', label: 'Bloodline, marble score and origin' },
   { id: 'beef', name: 'Beef & burgers', tone: 'ember', line: 'Ground wagyu to start. [placeholder: the rest of the beef and burger list]', label: '[placeholder: what the label states]' },
-  { id: 'pork-poultry', name: 'Pork & poultry', tone: 'pine', line: '[placeholder: pork and poultry products, to be confirmed]', label: '[placeholder: what the label states]' },
-  { id: 'seafood', name: 'Seafood', tone: 'bone', line: '[placeholder: seafood products, to be confirmed]', label: '[placeholder: what the label states]' },
+  { id: 'seafood', name: 'Seafood', tone: 'pine', line: '[placeholder: seafood products, to be confirmed]', label: '[placeholder: what the label states]' },
   { id: 'kits', name: 'Host Kits & samplers', tone: 'paper', line: 'The cuts for a full table of eight or twelve, with the quantities worked out.', label: 'What\'s in the box, and how many it feeds' },
   { id: 'gifts', name: 'Gift cards', home: false }
 ];
@@ -115,7 +114,6 @@ SH.products = [
   { id: 'joker-burgers', brand: 'joker-wagyu', category: 'beef', name: '[placeholder: Joker Wagyu product]', size: '[placeholder: size]', price: 2400, placeholder: true, occasions: ['first-fire'] },
   { id: 'gambler-strip', brand: 'gambler-wagyu', category: 'wagyu', name: '[placeholder: Gambler Wagyu product]', size: '[placeholder: size]', price: 8400, placeholder: true, occasions: ['sunday-supper'] },
   { id: 'gambler-box', brand: 'gambler-wagyu', category: 'kits', name: '[placeholder: Gambler Wagyu box]', size: '[placeholder: size]', price: 19900, placeholder: true, occasions: ['long-table'] },
-  { id: 'purely-1', brand: 'purely-meat-co', category: 'pork-poultry', name: '[placeholder: Purely Meat Co. product]', size: '[placeholder: size]', price: 2900, placeholder: true, occasions: ['sunday-supper'] },
   { id: 'purely-2', brand: 'purely-meat-co', category: 'beef', name: '[placeholder: Purely Meat Co. product]', size: '[placeholder: size]', price: 3400, placeholder: true, occasions: ['sunday-supper'] },
   { id: 'samuels-1', brand: 'samuels-seafood-co', category: 'seafood', name: '[placeholder: Samuels Seafood Co. product]', size: '[placeholder: size]', price: 5900, placeholder: true, occasions: ['holiday-table'] },
   { id: 'samuels-2', brand: 'samuels-seafood-co', category: 'seafood', name: '[placeholder: Samuels Seafood Co. product]', size: '[placeholder: size]', price: 4500, placeholder: true, occasions: ['long-table'] },

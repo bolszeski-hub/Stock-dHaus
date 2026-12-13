@@ -76,6 +76,8 @@
     q: (S.param('q') || '').toLowerCase(), sort: 'featured'
   };
   if (state.q) document.getElementById('q').value = S.param('q');
+  // an old link to a category that no longer exists shows everything
+  if (state.category && !S.categories.some(function (c) { return c.id === state.category; })) state.category = '';
 
   function syncUrl() {
     var url = new URL(location.href);
