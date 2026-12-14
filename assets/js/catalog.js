@@ -21,7 +21,7 @@ SH.settings = {
 SH.tiers = [
   { id: 'porch', name: 'Porch', feeCents: 7900, pct: 10, photo: 'porch-table', alt: 'Friends eating together at a long table on a screened porch',
     for: 'For the cook who has people over now and then.',
-    perks: ['The Thursday note: one cut, one method, one question for the table', 'A prompt card in every box, and a Pass It On card in your first', 'The Table Book welcome guide when you join'] },
+    perks: ['First word on limited cuts', 'A prompt card in every box, and a Pass It On card in your first', 'The Table Book welcome guide when you join'] },
   { id: 'table', name: 'Table', feeCents: 19900, pct: 15, core: true, photo: 'long-table-indoor', alt: 'A long, crowded dinner table, everyone mid-conversation',
     for: 'For the house that does Sunday supper most weeks.',
     perks: ['Everything in Porch', 'Host Kits at your member price', '[placeholder: the Table-only benefit, still being decided]'] },
@@ -67,7 +67,7 @@ SH.categories = [
 
 // Shop by occasion: the table rituals. Sunday Supper is weekly; the other three are seasonal.
 SH.occasions = [
-  { id: 'sunday-supper', name: 'Sunday Supper', cadence: 'Every week', when: 'Every Sunday', photo: 'toast-warm', alt: 'A family raising their glasses over dinner at home', line: 'One good cut, cooked without hurry, on the day the week winds down. The Thursday note tells you which.' },
+  { id: 'sunday-supper', name: 'Sunday Supper', cadence: 'Every week', when: 'Every Sunday', photo: 'toast-warm', alt: 'A family raising their glasses over dinner at home', line: 'One good cut, cooked without hurry, on the day the week winds down.' },
   { id: 'first-fire', name: 'First Fire', cadence: 'Spring', when: 'Spring', photo: 'grill-friends', alt: 'Three friends cooking together at an outdoor grill', line: 'The first warm weekend, the grill comes out of the garage and the neighbors come over.' },
   { id: 'long-table', name: 'Long Table', cadence: 'Summer', when: 'Summer', photo: 'summer-friends', alt: 'Friends sharing plates of food outdoors on a summer afternoon', line: 'Pull every table into one. Eight, twelve, more. Outdoors if the weather lets you.' },
   { id: 'holiday-table', name: 'Holiday Table', cadence: 'Winter', when: 'Winter', photo: 'holiday-toast', alt: 'Glasses raised over a candlelit holiday table', line: 'The centerpiece cut, the good plates, and the people you came home for.' }

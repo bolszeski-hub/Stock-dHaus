@@ -53,6 +53,7 @@ These are settled. Don't reintroduce what they removed.
 - A thawed box: a photo within 2 days of delivery, then a replacement or a refund, the customer's choice.
 - A prompt card in every box. The Pass It On card in the first box only.
 - No freezer-life or days-after-thawing figures.
+- No weekly email is promised. "The Thursday note" is gone; the footer sign-up only says we'll write when the shop opens.
 - Tier names, fees and discounts are NOT final. The Membership page marks them as still being decided.
 
 ## Home, in order
@@ -200,7 +201,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 3. **The label, explained.** A full-size label on a black band, next to what each line means. This is the proof, and it sits near the top of Home.
 4. **The frame.** A thin ruled box with the object breaking out of its left edge. Here the object is the prompt card on a cognac block, in the place of Blackberry Farm's book photo.
 5. **The prompt card.** Candle stock, tilted, with an ember rule. One side is the method for the cut; the other is a question for the table. A button turns it over.
-6. **Photo band.** A full-bleed photo under a 56% scrim, with centered words. Used for Host Kits and for the Thursday note at the top of every footer.
+6. **Photo band.** A full-bleed photo under a 56% scrim, with centered words. Used for Host Kits and for the email sign-up at the top of every footer.
 7. **Season tiles.** Photo tiles with a label time, a title, a line and a small black label ("Shop the table"). The whole tile is the link.
 8. **Overlap.** A dark-brown panel laid over the edge of a photo. Not on a page at the moment; the styles are kept.
 9. **Label card** (the product card). A cut shown as its label:
@@ -219,7 +220,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
   - On phones: Menu and search, then the wordmark, then the cart. The full-screen menu is linen.
 - **Announce bar.** Black, in small capitals with a gold link: "Ships Monday to Wednesday from Atlanta. Arrives frozen or partially frozen, or we replace it." Shorter on phones.
 - **Footer.**
-  - It opens with the Thursday note as a photo band ("KEEP *the* HOUSE STOCKED").
+  - It opens with the email sign-up as a photo band ("KEEP *the* HOUSE STOCKED").
   - Then come the pine columns, a large spaced wordmark, and the legal line.
 - **Forms.**
   - 50px square fields on white with a field-color border and a 2px cognac focus ring.

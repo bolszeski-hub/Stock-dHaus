@@ -369,11 +369,11 @@
   var footer = document.createElement('footer');
   footer.className = 'site-footer';
   footer.innerHTML = '<section class="photo-band footer-note" aria-labelledby="note-title">' + S.img('candlelit', '') +
-    '<div class="wrap"><p class="eyebrow">The Thursday note</p>' +
+    '<div class="wrap"><p class="eyebrow">On the list</p>' +
     '<h2 id="note-title" class="h2 caps">Keep <em>the</em> house stocked</h2>' +
-    '<p class="lede">One cut, one way to cook it and one question for the table, in your inbox before the weekend.</p>' +
+    '<p class="lede">Leave your email and we\'ll tell you when the shop opens.</p>' +
     '<form class="inline-form" data-signup><label class="visually-hidden" for="news-email">Email address</label>' +
-    '<input class="input" id="news-email" type="email" autocomplete="email" placeholder="Your email" required><button class="btn btn--light" type="submit">Send me the note</button></form>' +
+    '<input class="input" id="news-email" type="email" autocomplete="email" placeholder="Your email" required><button class="btn btn--light" type="submit">Keep me posted</button></form>' +
     '</div><p class="hero-credit">' + S.credit('candlelit') + '</p></section>' +
     '<div class="wrap">' +
     '<div class="footer-cols">' +
@@ -562,7 +562,7 @@
   document.addEventListener('submit', function (e) {
     if (!e.target.matches('[data-signup]')) return;
     e.preventDefault();
-    S.toast('Thank you. The Thursday note starts when the shop opens.');
+    S.toast('Thank you. We\'ll be in touch when the shop opens.');
     e.target.reset();
   });
 
