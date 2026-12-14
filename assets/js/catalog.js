@@ -9,25 +9,25 @@ SH.settings = {
   flatShippingCents: 2995,           // flat rate under the threshold [sample]
   warehouse: 'Atlanta',
   shipDays: [1, 2, 3],               // Monday to Wednesday, so nothing sits in transit over a weekend
-  cutoff: '[placeholder: order cutoff time, ET]',
-  transit: '[placeholder: transit days by ZIP]',
-  // Launch service area, Southeast first. [placeholder: confirm launch states]
-  serviceStates: ['GA', 'AL', 'FL', 'SC', 'NC', 'TN'],
-  launch: 'February 2027'
+  cutoff: '12 p.m. Eastern [placeholder: confirm with the warehouse]',
+  transit: 'Two-day shipping',
+  // Launch service area, Southeast first. Confirmed by Lindsey; the order of expansion is not set.
+  // No launch date is published: the shop opens when product is ready to sell.
+  serviceStates: ['GA', 'AL', 'FL', 'SC', 'NC', 'TN']
 };
 
-// Membership. Working names; fees and discounts from the brand brief.
+// Membership. Working names, fees and discounts: NOT final, still being decided.
 // Fees are shown on the Membership page only (and the join form, account and renewal terms).
 SH.tiers = [
   { id: 'porch', name: 'Porch', feeCents: 7900, pct: 10, photo: 'porch-table', alt: 'Friends eating together at a long table on a screened porch',
     for: 'For the cook who has people over now and then.',
-    perks: ['The Thursday note: one cut, one method, one question for the table', 'Prompt cards and a Pass It On card in every box', 'The Table Book welcome guide [placeholder: confirm for all tiers]'] },
+    perks: ['The Thursday note: one cut, one method, one question for the table', 'A prompt card in every box, and a Pass It On card in your first', 'The Table Book welcome guide when you join'] },
   { id: 'table', name: 'Table', feeCents: 19900, pct: 15, core: true, photo: 'long-table-indoor', alt: 'A long, crowded dinner table, everyone mid-conversation',
     for: 'For the house that does Sunday supper most weeks.',
-    perks: ['Everything in Porch', 'Host Kits at your member price', '[placeholder: any Table-only benefit]'] },
+    perks: ['Everything in Porch', 'Host Kits at your member price', '[placeholder: the Table-only benefit, still being decided]'] },
   { id: 'hearth', name: 'Hearth', feeCents: 49900, pct: 20, photo: 'pouring-wine', alt: 'Wine being poured along a long table set for a dinner',
     for: 'For the house everyone ends up at.',
-    perks: ['Everything in Table', 'An allocation of WC Wagyu Black each year [placeholder: cuts and quantity]', 'A named person at the house who knows your table'] }
+    perks: ['Everything in Table', 'An allocation of WC Wagyu Black each year, from the ribeye, striploin, tenderloin and tomahawk [placeholder: how many]', 'A named person at the house who knows your table'] }
 ];
 SH.tier = function (id) { return SH.tiers.find(function (t) { return t.id === id; }); };
 SH.coreTier = function () { return SH.tiers.find(function (t) { return t.core; }); };
@@ -40,7 +40,7 @@ SH.grading = {
   tiers: [
     { tier: 'Black', bloodline: 'Fullblood, 100% wagyu', from: 8, to: 10, range: 'MS8 to MS9+', grain: '500+ days' },
     { tier: 'Gold', bloodline: 'Purebred, 93%+ wagyu', from: 6, to: 10, range: 'MS6 to MS9+', grain: '450 to 500+ days' },
-    { tier: 'White', bloodline: 'F1 cross, about 50% wagyu', from: 4, to: 7, range: 'MS4 to MS7', grain: '[placeholder: days on grain]' }
+    { tier: 'White', bloodline: 'F1 cross, about 50% wagyu', from: 4, to: 7, range: 'MS4 to MS7' }
   ],
   note: 'Each animal is graded on its own, so an exceptional Gold can reach MS9+. USDA and Australian grades are different systems, with no official conversion between them.'
 };
@@ -49,17 +49,17 @@ SH.gradeFor = function (tier) { return SH.grading.tiers.find(function (g) { retu
 SH.brands = [
   { id: 'wc-wagyu', name: 'WC Wagyu', line: 'Australian wagyu, graded by bloodline and marble score.', image: 'images/hero-ribeye.webp', site: 'https://windycitywagyu.vercel.app', origin: 'Australia',
     story: 'Australian wagyu bred from Japanese bloodlines, fed on grain for 450 days or more, and graded on Australia\'s official marbling scale. Every cut carries its tier (Black, Gold or White) and its marble score on the label.' },
-  { id: 'joker-wagyu', name: 'Joker Wagyu', usExclusive: true, line: '[placeholder: one line about Joker Wagyu]', origin: '[placeholder: origin]' },
-  { id: 'gambler-wagyu', name: 'Gambler Wagyu', usExclusive: true, line: '[placeholder: one line about Gambler Wagyu]', origin: '[placeholder: origin]' },
-  { id: 'purely-meat-co', name: 'Purely Meat Co.', line: '[placeholder: one line about Purely Meat Co.]', origin: '[placeholder: origin]' },
-  { id: 'samuels-seafood-co', name: 'Samuels Seafood Co.', line: '[placeholder: one line about Samuels Seafood Co.]', origin: '[placeholder: origin]' }
+  { id: 'joker-wagyu', name: 'Joker Wagyu', usExclusive: true, line: '[placeholder: one line about Joker Wagyu]' },
+  { id: 'gambler-wagyu', name: 'Gambler Wagyu', usExclusive: true, line: '[placeholder: one line about Gambler Wagyu]' },
+  { id: 'purely-meat-co', name: 'Purely Meat Co.', line: 'Prime beef. [placeholder: the rest of the line about Purely Meat Co.]' },
+  { id: 'samuels-seafood-co', name: 'Samuels Seafood Co.', line: '[placeholder: one line about Samuels Seafood Co.]' }
 ];
 
 // Shop by category. `line` and `label` are shown on the Home category tiles;
 // everything outside wagyu is a placeholder until the product list is final.
 SH.categories = [
-  { id: 'wagyu', name: 'Wagyu', tone: 'ink', line: 'Australian wagyu steaks and roasts, graded by bloodline and marble score.', label: 'Bloodline, marble score and origin' },
-  { id: 'beef', name: 'Beef & burgers', tone: 'ember', line: 'Ground wagyu to start. [placeholder: the rest of the beef and burger list]', label: '[placeholder: what the label states]' },
+  { id: 'wagyu', name: 'Wagyu', tone: 'ink', line: 'Australian wagyu steaks and roasts, graded by bloodline and marble score.', label: 'Bloodline and marble score' },
+  { id: 'beef', name: 'Beef & burgers', tone: 'ember', line: 'Prime beef and ground wagyu to start. [placeholder: the full beef and burger list]', label: '[placeholder: what the label states]' },
   { id: 'seafood', name: 'Seafood', tone: 'pine', line: '[placeholder: seafood products, to be confirmed]', label: '[placeholder: what the label states]' },
   { id: 'kits', name: 'Host Kits & samplers', tone: 'paper', line: 'The cuts for a full table of eight or twelve, with the quantities worked out.', label: 'What\'s in the box, and how many it feeds' },
   { id: 'gifts', name: 'Gift cards', home: false }
@@ -75,6 +75,7 @@ SH.occasions = [
 
 // price is the list price in cents. variants override price. memberEligible defaults to true.
 // serves and weight marked [placeholder] where unconfirmed.
+// Every WC Wagyu cut is sold at every marble score its tier covers (White MS4 to MS7, Gold MS6 to MS9+, Black MS8 to MS9+).
 SH.products = [
   { id: 'wc-gold-ribeye', brand: 'wc-wagyu', category: 'wagyu', tier: 'Gold', cut: 'Ribeye', name: 'Gold Ribeye', size: '16 oz [placeholder: confirm]', serves: '[placeholder: serves]', price: 8900,
     image: 'images/cut-ribeye.webp', featured: 1, occasions: ['sunday-supper', 'first-fire'],
@@ -86,11 +87,11 @@ SH.products = [
     description: 'Fullblood, 100% wagyu, fed on grain for 500+ days. Also called the New York strip. Slice it thin, sear it briefly, and share it.' },
   { id: 'wc-gold-tenderloin', brand: 'wc-wagyu', category: 'wagyu', tier: 'Gold', cut: 'Tenderloin', name: 'Gold Tenderloin', size: '8 oz [placeholder: confirm]', serves: '[placeholder: serves]', price: 9500,
     image: 'images/cut-tenderloin.webp', featured: 4, occasions: ['holiday-table', 'sunday-supper'],
-    variants: [{ label: 'MS6', price: 9500 }, { label: 'MS7', price: 10500 }, { label: 'MS8', price: 11900 }],
+    variants: [{ label: 'MS6', price: 9500 }, { label: 'MS7', price: 10500 }, { label: 'MS8', price: 11900 }, { label: 'MS9', price: 13500 }, { label: 'MS9+', price: 15500 }],
     description: 'Purebred, 93%+ wagyu. The most tender cut, made richer by wagyu marbling.' },
   { id: 'wc-black-tomahawk', brand: 'wc-wagyu', category: 'wagyu', tier: 'Black', cut: 'Tomahawk (bone-in ribeye)', name: 'Black Tomahawk', size: '40 oz [placeholder: confirm]', serves: '[placeholder: serves]', price: 32900,
     image: 'images/cut-tomahawk.webp', featured: 3, occasions: ['long-table', 'holiday-table'],
-    variants: [{ label: 'MS8', price: 32900 }, { label: 'MS9+', price: 38900 }],
+    variants: [{ label: 'MS8', price: 32900 }, { label: 'MS9', price: 35900 }, { label: 'MS9+', price: 38900 }],
     description: 'Fullblood, 100% wagyu. A bone-in ribeye made for the center of the table.' },
   { id: 'wc-white-ribeye', brand: 'wc-wagyu', category: 'wagyu', tier: 'White', cut: 'Ribeye', name: 'White Ribeye', size: '16 oz [placeholder: confirm]', serves: '[placeholder: serves]', price: 5900,
     image: 'images/cut-ribeye.webp', featured: 5, occasions: ['sunday-supper', 'first-fire'],
@@ -105,7 +106,7 @@ SH.products = [
 
   // Host Kits: sized for a full table. Contents and prices are not set yet.
   { id: 'host-kit-8', brand: 'stockd-haus', category: 'kits', name: 'Host Kit: feeds 8', size: '[placeholder: contents]', serves: 'Feeds 8', price: null, kit: true,
-    occasions: ['long-table', 'holiday-table'], description: 'Everything for a table of eight: the cuts, the papers for each, a cook\'s timeline, and the cards that go in every box. [placeholder: contents and price]' },
+    occasions: ['long-table', 'holiday-table'], description: 'Everything for a table of eight: the cuts, the papers for each, a cook\'s timeline, and a prompt card for the table. [placeholder: contents and price]' },
   { id: 'host-kit-12', brand: 'stockd-haus', category: 'kits', name: 'Host Kit: feeds 12', size: '[placeholder: contents]', serves: 'Feeds 12', price: null, kit: true,
     occasions: ['long-table', 'holiday-table'], description: 'The same kit, sized for twelve, for when the guest list grows. [placeholder: contents and price]' },
 
@@ -113,7 +114,6 @@ SH.products = [
   { id: 'joker-ribeye', brand: 'joker-wagyu', category: 'wagyu', name: '[placeholder: Joker Wagyu product]', size: '[placeholder: size]', price: 7900, placeholder: true, occasions: ['first-fire'] },
   { id: 'joker-burgers', brand: 'joker-wagyu', category: 'beef', name: '[placeholder: Joker Wagyu product]', size: '[placeholder: size]', price: 2400, placeholder: true, occasions: ['first-fire'] },
   { id: 'gambler-strip', brand: 'gambler-wagyu', category: 'wagyu', name: '[placeholder: Gambler Wagyu product]', size: '[placeholder: size]', price: 8400, placeholder: true, occasions: ['sunday-supper'] },
-  { id: 'gambler-box', brand: 'gambler-wagyu', category: 'kits', name: '[placeholder: Gambler Wagyu box]', size: '[placeholder: size]', price: 19900, placeholder: true, occasions: ['long-table'] },
   { id: 'purely-2', brand: 'purely-meat-co', category: 'beef', name: '[placeholder: Purely Meat Co. product]', size: '[placeholder: size]', price: 3400, placeholder: true, occasions: ['sunday-supper'] },
   { id: 'samuels-1', brand: 'samuels-seafood-co', category: 'seafood', name: '[placeholder: Samuels Seafood Co. product]', size: '[placeholder: size]', price: 5900, placeholder: true, occasions: ['holiday-table'] },
   { id: 'samuels-2', brand: 'samuels-seafood-co', category: 'seafood', name: '[placeholder: Samuels Seafood Co. product]', size: '[placeholder: size]', price: 4500, placeholder: true, occasions: ['long-table'] },

@@ -35,6 +35,26 @@ How we say it:
   - Only claim what's on the label. Two brands (Joker Wagyu, Gambler Wagyu) are exclusive to us in the U.S.; the others are sold elsewhere, so we never say "you can't get this anywhere else" about the whole shop.
   - "The same brands", not "the same cuts": packs and portions for the home may differ from the trade.
 
+## Decided with Lindsey, December 2026
+
+These are settled. Don't reintroduce what they removed.
+
+- Every brand in the shop also goes to professional kitchens through Stock'd Up, so "the same brands" holds.
+- The site doesn't say how long Stock'd Up has supplied kitchens or how many, and it names no restaurants. It says Stock'd Up supplies professional kitchens nationwide.
+- No launch date anywhere. The shop opens when product is ready to sell.
+- No events, and no pork or poultry.
+- Origin is shown for WC Wagyu only. Days on grain are shown for Black and Gold only. Pack date and lot aren't shown.
+- Every WC Wagyu cut is sold at every marble score its tier covers (White MS4 to MS7, Gold MS6 to MS9+, Black MS8 to MS9+).
+- Purely Meat Co. supplies prime beef, not wagyu. Gambler Wagyu is a brand, not a boxed product.
+- Every member gets the Table Book on joining. Members get the email first and a head start on limited cuts.
+- The savings promise is a credit at renewal and doesn't apply on canceling. Changing tier is handled as a credit. Gift memberships are sold and renew automatically.
+- Renewal reminders: three months ahead, then every month until the charge.
+- Launch states: Georgia, Alabama, Florida, South Carolina, North Carolina, Tennessee. Two-day shipping, packed with dry ice.
+- A thawed box: a photo within 2 days of delivery, then a replacement or a refund, the customer's choice.
+- A prompt card in every box. The Pass It On card in the first box only.
+- No freezer-life or days-after-thawing figures.
+- Tier names, fees and discounts are NOT final. The Membership page marks them as still being decided.
+
 ## Home, in order
 
 1. Hero: the long table, with "Bought by chefs. Served at your table." and the tagline under it: "Stock'd Up supplies professional kitchens. Stock'dHaus sells the same brands by the cut, to anyone who cooks at home." The categories are named in the next section.
@@ -215,7 +235,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
 ## Names
 
 - **Host Kits**, in two sizes: "feeds 8" and "feeds 12". The earlier name, "Room for One More", is retired. It sounded like one extra guest while the product feeds a full table, and it was used for both a product and a monthly habit. "Set one more place than you need" survives as one line of copy.
-- **The Pass It On card.** A note of thanks to whoever taught the member to cook. It also carries a welcome toward the recipient's first order, and the site says so plainly.
+- **The Pass It On card.** A note of thanks to whoever taught the member to cook. It comes in the member's first box only, and carries a discount code toward the recipient's first order; the site says so plainly. A prompt card goes in every box.
 
 ## Voice
 

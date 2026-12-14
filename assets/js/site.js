@@ -217,9 +217,9 @@
     if (!/^\d{5}$/.test(zip)) return '<span class="no">Enter a five-digit ZIP code.</span>';
     var st = S.zipState(zip);
     if (!st) return '<span class="no"><b>We don\'t ship to ' + S.esc(zip) + ' yet.</b></span> We\'re starting in the Southeast (' +
-      set.serviceStates.map(function (s) { return STATES[s]; }).join(', ') + ') <em class="ph">[placeholder: confirm launch states]</em>. <a href="faq.html#shipping">Where we ship next</a>.';
-    return '<span class="ok"><b>We ship to ' + S.esc(zip) + ', ' + STATES[st] + '.</b></span> ' + S.esc(S.shipText()) +
-      ' Transit: ' + S.txt(set.transit) + '. ' + S.esc(S.GUARANTEE);
+      set.serviceStates.map(function (s) { return STATES[s]; }).join(', ') + '). More states will follow. <a href="faq.html#shipping">Where we ship</a>.';
+    return '<span class="ok"><b>We ship to ' + S.esc(zip) + ', ' + STATES[st] + '.</b></span> ' + S.txt(S.shipText()) +
+      ' ' + S.txt(set.transit) + '. ' + S.esc(S.GUARANTEE);
   };
   S.zipCheck = function (el, opts) {
     opts = opts || {};
@@ -245,7 +245,7 @@
   S.renewTerms = function (t) {
     return 'Your ' + t.name + ' membership renews automatically each year at ' + S.money(t.feeCents) + ', charged to the card on file, until you cancel. ' +
       'There is no minimum order. Cancel online in your account at any time, with no phone call; benefits run to the end of the year you paid for. ' +
-      'We email a reminder [placeholder: number of days] days before each renewal with the amount and a cancel link. ' +
+      'We email a reminder three months before each renewal, and again each month until it renews, with the amount and a cancel link. ' +
       'Cancel within 30 days of joining for a full refund of the fee [placeholder: confirm how discounts already used are treated].';
   };
 
@@ -297,19 +297,17 @@
   S.bigLabel = function (p, variant) {
     var b = S.brand(p.brand) || {};
     var g = p.tier ? S.gradeFor(p.tier) : null;
-    var rows = p.kit ? [['Feeds', p.serves], ['In the box', '[placeholder: contents]'], ['Cook\'s timeline', 'Included'], ['For the table', 'Prompt card and Pass It On card']]
+    var rows = p.kit ? [['Feeds', p.serves], ['In the box', '[placeholder: contents]'], ['Cook\'s timeline', 'Included'], ['For the table', 'Prompt card']]
       : p.giftCard ? [['Delivered', 'By email'], ['Spend it on', 'Anything in the shop']]
-      : [['Bloodline', g ? g.bloodline : '[placeholder: bloodline]'],
-        ['Marble score', g ? (variant || g.range) : '[placeholder: grade]'],
-        ['Origin', b.origin || '[placeholder: origin]'],
-        ['Days on grain', g ? g.grain : '[placeholder: days on grain]'],
-        ['Weight', p.size || '[placeholder: weight]'],
-        ['Serves', p.serves || '[placeholder: serves]']];
+      : (g ? [['Bloodline', g.bloodline], ['Marble score', variant || g.range], ['Origin', b.origin]]
+            .concat(g.grain ? [['Days on grain', g.grain]] : [])
+          : [['On the label', '[placeholder: what this label states]']])
+        .concat([['Weight', p.size || '[placeholder: weight]'], ['Serves', p.serves || '[placeholder: serves]']]);
     return '<div class="big-label big-label--' + tone(p) + '">' +
       '<p class="big-label-top"><span>' + S.txt(S.brandName(p.brand)) + '</span><span>' + (p.tier ? S.esc(p.tier) + ' tier' : p.kit ? 'Host Kit' : '') + '</span></p>' +
       '<p class="big-label-name" aria-hidden="true">' + S.txt(p.cut || p.name) + '</p>' +
       '<div><dl>' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + S.txt(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
-      (p.tier || p.placeholder ? '<p class="big-label-note">Packed on <em class="ph">[placeholder: pack date]</em> · Lot <em class="ph">[placeholder: lot]</em> · Photo of this cut comes with the January shoot.</p>' : '') +
+      (p.tier || p.placeholder ? '<p class="big-label-note">Photo of this cut comes with the January shoot.</p>' : '') +
       '</div></div>';
   };
   document.addEventListener('click', function (e) {

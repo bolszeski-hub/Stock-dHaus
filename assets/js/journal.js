@@ -34,13 +34,11 @@ SH.articles = [
     body: [
       ['p', 'Everything from Stock\'dHaus arrives frozen and vacuum-sealed. A little care when it lands keeps it at its best until you cook it.'],
       ['h2', 'When your box arrives'],
-      ['p', 'Move everything to the freezer right away, still sealed. Vacuum-sealed cuts keep their best quality for up to [placeholder: 12] months at 0°F. [placeholder: confirm]'],
+      ['p', 'Move everything to the freezer right away, still sealed.'],
       ['h2', 'Thawing in the fridge'],
       ['p', 'Thaw in the fridge, still sealed, for 24 to 48 hours. Large cuts like a tomahawk can take up to 72 hours. Never thaw on the counter.'],
       ['h2', 'A quicker thaw'],
-      ['p', 'In a hurry? Submerge the sealed package in cold water and change the water every 30 minutes. Steaks thaw in 1 to 2 hours.'],
-      ['h2', 'After thawing'],
-      ['p', 'Cook within 3 to 4 days, and do not refreeze. [placeholder: confirm storage guidance]']
+      ['p', 'In a hurry? Submerge the sealed package in cold water and change the water every 30 minutes. Steaks thaw in 1 to 2 hours.']
     ],
     shop: ['host-kit-8', 'wc-tier-sampler', 'wc-white-ground']
   },

@@ -101,7 +101,7 @@
     '<div class="acc" style="margin-top: 36px">' +
     '<details open><summary>About this ' + (p.giftCard ? 'gift' : p.kit ? 'kit' : 'cut') + '</summary><div class="acc-body"><p>' + S.txt(p.description || '[placeholder: product description from ' + brand + ']') + '</p></div></details>' +
     '<details><summary>How to cook it</summary><div class="acc-body">' + cook + '</div></details>' +
-    (p.giftCard ? '' : '<details><summary>Storing and thawing</summary><div class="acc-body"><p>Move everything to the freezer as soon as it arrives, still sealed.</p><p>Thaw in the fridge, still sealed, for 24 to 48 hours; large cuts may need up to 72 hours. Never thaw on the counter.</p><p>Cook within 3 to 4 days of thawing, and do not refreeze. <em class="ph">[placeholder: confirm storage guidance]</em></p></div></details>' +
+    (p.giftCard ? '' : '<details><summary>Storing and thawing</summary><div class="acc-body"><p>Move everything to the freezer as soon as it arrives, still sealed.</p><p>Thaw in the fridge, still sealed, for 24 to 48 hours; large cuts may need up to 72 hours. Never thaw on the counter.</p></div></details>' +
       '<details><summary>Shipping</summary><div class="acc-body"><p>Packed frozen and shipped ' + S.shipDayNames + ' from ' + set.warehouse + '. Free shipping on orders of ' + S.money(set.freeShippingCents) + ' or more; a flat ' + S.price(set.flatShippingCents) + ' below that <em class="ph">[sample]</em>.</p><p><a href="shipping.html">Shipping and the guarantee in full</a></p></div></details>') +
     '</div></div></div>';
 
