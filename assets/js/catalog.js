@@ -73,6 +73,8 @@ SH.occasions = [
   { id: 'holiday-table', name: 'Holiday Table', cadence: 'Winter', when: 'Winter', photo: 'holiday-toast', alt: 'Glasses raised over a candlelit holiday table', line: 'The centerpiece cut, the good plates, and the people you came home for.' }
 ];
 
+// type picks the cooking method on the product page: 'ground', 'steak' or 'seafood'. Wagyu steaks and seafood are
+// worked out from the category, so only set it where the category isn't enough.
 // price is the list price in cents. variants override price. memberEligible defaults to true.
 // serves and weight marked [placeholder] where unconfirmed.
 // Every WC Wagyu cut is sold at every marble score its tier covers (White MS4 to MS7, Gold MS6 to MS9+, Black MS8 to MS9+).
@@ -97,7 +99,7 @@ SH.products = [
     image: 'images/cut-ribeye.webp', featured: 5, occasions: ['sunday-supper', 'first-fire'],
     variants: [{ label: 'MS4', price: 5900 }, { label: 'MS5', price: 6500 }, { label: 'MS6', price: 6900 }, { label: 'MS7', price: 7500 }],
     description: 'F1 cross, about 50% wagyu. Wagyu marbling with a classic beefy flavor: your first taste of wagyu, and your new everyday steak.' },
-  { id: 'wc-white-ground', brand: 'wc-wagyu', category: 'beef', tier: 'White', cut: 'Ground', name: 'White Ground Wagyu', size: '1 lb [placeholder: confirm]', serves: '[placeholder: serves]', price: 1800,
+  { id: 'wc-white-ground', brand: 'wc-wagyu', category: 'beef', type: 'ground', tier: 'White', cut: 'Ground', name: 'White Ground Wagyu', size: '1 lb [placeholder: confirm]', serves: '[placeholder: serves]', price: 1800,
     image: 'images/cut-ground.webp', occasions: ['first-fire', 'long-table'],
     description: 'Everyday wagyu, with richness in every bite. Made for burgers, meatballs and weeknight cooking.' },
   { id: 'wc-tier-sampler', brand: 'wc-wagyu', category: 'kits', cut: 'Ribeye, one from each tier', name: 'Black, Gold & White Sampler', size: '3 ribeyes [placeholder: confirm]', serves: '[placeholder: serves]', price: 24900,
@@ -112,9 +114,9 @@ SH.products = [
 
   // Other confirmed brands: product names are placeholders until the real list arrives
   { id: 'joker-ribeye', brand: 'joker-wagyu', category: 'wagyu', name: '[placeholder: Joker Wagyu product]', size: '[placeholder: size]', price: 7900, placeholder: true, occasions: ['first-fire'] },
-  { id: 'joker-burgers', brand: 'joker-wagyu', category: 'beef', name: '[placeholder: Joker Wagyu product]', size: '[placeholder: size]', price: 2400, placeholder: true, occasions: ['first-fire'] },
+  { id: 'joker-burgers', brand: 'joker-wagyu', category: 'beef', type: 'ground', name: '[placeholder: Joker Wagyu product]', size: '[placeholder: size]', price: 2400, placeholder: true, occasions: ['first-fire'] },
   { id: 'gambler-strip', brand: 'gambler-wagyu', category: 'wagyu', name: '[placeholder: Gambler Wagyu product]', size: '[placeholder: size]', price: 8400, placeholder: true, occasions: ['sunday-supper'] },
-  { id: 'purely-2', brand: 'purely-meat-co', category: 'beef', name: '[placeholder: Purely Meat Co. product]', size: '[placeholder: size]', price: 3400, placeholder: true, occasions: ['sunday-supper'] },
+  { id: 'purely-2', brand: 'purely-meat-co', category: 'beef', type: 'steak', name: '[placeholder: Purely Meat Co. product]', size: '[placeholder: size]', price: 3400, placeholder: true, occasions: ['sunday-supper'] },
   { id: 'samuels-1', brand: 'samuels-seafood-co', category: 'seafood', name: '[placeholder: Samuels Seafood Co. product]', size: '[placeholder: size]', price: 5900, placeholder: true, occasions: ['holiday-table'] },
   { id: 'samuels-2', brand: 'samuels-seafood-co', category: 'seafood', name: '[placeholder: Samuels Seafood Co. product]', size: '[placeholder: size]', price: 4500, placeholder: true, occasions: ['long-table'] },
 

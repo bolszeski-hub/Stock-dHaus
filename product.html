@@ -70,15 +70,35 @@
   document.title = (p.brand === 'stockd-haus' ? '' : brand + ' ') + p.name.replace(/\[|\]/g, '') + ' · Stock\'dHaus';
   function unit() { return variant ? variant.price : p.price; }
 
-  var cook = isWagyu
-    ? '<p><b>Take the chill off.</b> Out of the fridge 30 to 45 minutes before cooking, so it cooks evenly.</p>' +
+  // Cooking method by kind of product. WC Wagyu's own guidance for wagyu steaks; standard methods for the rest.
+  var kind = p.type || (isWagyu || p.category === 'wagyu' ? 'wagyu' : p.category === 'seafood' ? 'seafood' : p.category === 'beef' ? 'steak' : '');
+  var COOK = {
+    wagyu: '<p><b>Take the chill off.</b> Out of the fridge 30 to 45 minutes before cooking, so it cooks evenly.</p>' +
       '<p><b>Keep it simple.</b> Salt is all you need. Skip heavy marinades and rubs.</p>' +
       '<p><b>Sear it hot.</b> A heavy pan, like cast iron, over high heat. Wagyu releases its own fat, so you need little or no oil. Rest a few minutes before slicing.</p>' +
-      '<p><b>Match the portion to the score.</b> The higher the score, the richer the steak. Slice Black thin and share it; serve White and Gold as a full steak.</p>' +
-      '<p><a href="article.html?id=how-to-cook-wagyu">How to cook wagyu, in full</a></p>'
-    : p.kit ? '<p><em class="ph">[placeholder: the cook\'s timeline for this kit, from thaw to table]</em></p>'
+      (isWagyu ? '<p><b>Match the portion to the score.</b> The higher the score, the richer the steak. Slice Black thin and share it; serve White and Gold as a full steak.</p>' : '') +
+      '<p><a href="article.html?id=how-to-cook-wagyu">How to cook wagyu, in full</a></p>',
+    steak: '<p><b>Dry it and salt it.</b> Take it out of the fridge 30 minutes ahead, pat it dry and salt both sides.</p>' +
+      '<p><b>Sear, then finish.</b> High heat on a grill or in a heavy pan to brown both sides, then lower heat until it\'s done the way you like it.</p>' +
+      '<p><b>Let it rest.</b> Five minutes before slicing.</p>' +
+      '<p class="fine">The USDA\'s safe minimum for steaks and roasts is 145°F, with a three-minute rest.</p>',
+    ground: '<p><b>Keep it cold until it cooks.</b> Shape burgers gently, and salt the outside just before they go on.</p>' +
+      '<p><b>Medium-high heat, one turn.</b> A grill or a heavy pan. Leave it alone until it releases, then turn it once.</p>' +
+      '<p><b>Cook it through.</b> Ground beef is done at 160°F in the center, the USDA\'s safe minimum.</p>',
+    seafood: '<p><b>Thaw it in the fridge.</b> Overnight, still sealed, never on the counter. Rinse under cold water and pat it dry.</p>' +
+      '<p><b>Fish fillets.</b> Season, then pan-sear or bake until the flesh is opaque and flakes easily with a fork.</p>' +
+      '<p><b>Shrimp, scallops and lobster.</b> A hot pan, grill or broiler for a few minutes, until the flesh turns pearly white and opaque.</p>' +
+      '<p class="fine">The USDA\'s safe minimum for fish is 145°F.</p>'
+  };
+  var BACK = {
+    wagyu: 'Salt it an hour ahead. Sear it hard. Rest it longer than you think.',
+    steak: 'Pat it dry. Sear it hard. Rest it five minutes.',
+    ground: 'Medium-high heat. Turn it once. Cook it through.',
+    seafood: 'Pat it dry. Hot pan. Off the heat when it turns opaque.'
+  };
+  var cook = p.kit ? '<p><em class="ph">[placeholder: the cook\'s timeline for this kit, from thaw to table]</em></p>'
     : p.giftCard ? '<p>They choose the cuts. Every cut comes with its papers and a note on how to cook it.</p>'
-    : '<p><em class="ph">[placeholder: how to cook this, from ' + S.esc(brand) + ']</em></p>';
+    : (COOK[kind] || COOK.steak) + (p.placeholder ? '<p class="fine">A standard method for this kind of product. It gets matched to the product once the list is final.</p>' : '');
 
   var root = document.getElementById('pdp');
   root.innerHTML = '<div class="pdp">' +
@@ -127,7 +147,7 @@
   if (p.giftCard) document.getElementById('for-table').remove();
   else document.getElementById('pdp-card').innerHTML = S.promptCard({
     q: p.kit ? 'Who here would you call at two in the morning?' : 'What\'s a meal you still think about, and who was there?',
-    back: isWagyu ? 'Salt it an hour ahead. Sear it hard. Rest it longer than you think.' : '[placeholder: the method for this product, in one line]',
+    back: p.kit ? '[placeholder: the method for this kit, in one line]' : (BACK[kind] || BACK.steak),
     ritual: occ ? occ.name : 'Sunday Supper', cut: (brand + ' ' + (p.cut || p.name)).replace(/\[|\]/g, '')
   });
 
