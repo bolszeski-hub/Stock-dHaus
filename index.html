@@ -137,21 +137,6 @@
 </div>
 </section>
 
-<section class="band band--bone" aria-labelledby="card-title">
-<div class="wrap">
-<div class="frame">
-<div class="frame-media"><div id="home-card"></div></div>
-<div class="frame-text" data-reveal>
-<p class="eyebrow">In every box</p>
-<h2 id="card-title" class="h2 caps">The method, <em>and a</em> question</h2>
-<p class="lede">Every box carries a card. One side is how to cook the cut, in one line. The other is a question to read out once the plates are down.</p>
-<p class="muted">Your first box has a second card, too. The Pass It On card is a note of thanks, in your handwriting, to whoever taught you to cook like this.</p>
-<div class="btns"><a class="textlink" href="table.html#pass-it-on">Why we send it</a><a class="textlink" href="table.html#notes">Cooking notes</a></div>
-</div>
-</div>
-</div>
-</section>
-
 <section class="photo-band photo-band--ember" id="host-kits" aria-labelledby="kits-title">
 <img src="images/people/porch-table.webp" alt="" width="1400" height="1867" loading="lazy" style="object-position: center 60%">
 <div class="wrap">
@@ -194,11 +179,6 @@
     '<p class="price-eg-line">Members pay <b class="num">' + S.price(r.lo) + ' to ' + S.price(r.hi) + '</b>. Everyone else pays <b class="num">' + S.price(list) + '</b>.</p>' +
     '<p class="fine">Sample prices. What a member pays depends on their membership.</p>';
   S.zipCheck(document.getElementById('home-zip'), { title: 'Do we reach you yet?' });
-  document.getElementById('home-card').innerHTML = S.promptCard({
-    q: 'What\'s a meal you still think about, and who was there?',
-    back: 'Salt it an hour ahead. Sear it hard. Rest it longer than you think.',
-    ritual: 'Sunday Supper', cut: 'WC Wagyu Gold Ribeye'
-  });
   document.getElementById('seasons').innerHTML = S.occasions.map(function (o) { return S.seasonTile(o); }).join('');
   document.getElementById('seasons-credit').innerHTML = S.seasonCredit(S.occasions);
   S.reveal();
