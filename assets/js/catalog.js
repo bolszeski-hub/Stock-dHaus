@@ -58,7 +58,7 @@ SH.categories = [
   { id: 'wagyu', name: 'Wagyu', tone: 'ink', line: 'Australian wagyu steaks and roasts, graded by bloodline and marble score.', label: 'Bloodline and marble score' },
   { id: 'beef', name: 'Beef & burgers', tone: 'ember', line: 'Prime beef and ground wagyu to start. [placeholder: the full beef and burger list]', label: '[placeholder: what the label states]' },
   { id: 'seafood', name: 'Seafood', tone: 'pine', line: '[placeholder: seafood products, to be confirmed]', label: '[placeholder: what the label states]' },
-  { id: 'kits', name: 'Host Kits & samplers', tone: 'paper', line: 'The cuts for a full table of eight or twelve, with the quantities worked out.', label: 'What\'s in the box, and how many it feeds' },
+  { id: 'kits', name: 'Host Kits & samplers', tone: 'paper', line: 'The cuts for a full table of six, eight or twelve, with the quantities worked out.', label: 'What\'s in the box, and how many it feeds' },
   { id: 'gifts', name: 'Gift cards', home: false }
 ];
 
@@ -104,6 +104,8 @@ SH.products = [
     description: 'One ribeye from each tier, side by side, so you can taste what bloodline and marble score really mean.' },
 
   // Host Kits: sized for a full table. Contents and prices are not set yet.
+  { id: 'host-kit-6', brand: 'stockd-haus', category: 'kits', name: 'Host Kit: feeds 6', size: '[placeholder: contents]', serves: 'Feeds 6', price: null, kit: true,
+    occasions: ['sunday-supper', 'long-table', 'holiday-table'], description: 'Everything for a table of six: the cuts, the papers for each, a cook\'s timeline, and a prompt card for the table. [placeholder: contents and price]' },
   { id: 'host-kit-8', brand: 'stockd-haus', category: 'kits', name: 'Host Kit: feeds 8', size: '[placeholder: contents]', serves: 'Feeds 8', price: null, kit: true,
     occasions: ['long-table', 'holiday-table'], description: 'Everything for a table of eight: the cuts, the papers for each, a cook\'s timeline, and a prompt card for the table. [placeholder: contents and price]' },
   { id: 'host-kit-12', brand: 'stockd-haus', category: 'kits', name: 'Host Kit: feeds 12', size: '[placeholder: contents]', serves: 'Feeds 12', price: null, kit: true,

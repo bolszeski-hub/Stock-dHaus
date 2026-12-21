@@ -51,7 +51,7 @@
 <div class="center-head">
 <p class="eyebrow">In the shop</p>
 <h2 id="cats-title" class="h2 caps">What <em>we</em> stock</h2>
-<p class="muted">Wagyu is where we started. The rest of the list is still being chosen, so anything marked as a placeholder isn't confirmed yet.</p>
+<p class="muted">Wagyu is where we started, including Joker Wagyu and Gambler Wagyu, which Stock'd Up and Stock'dHaus distribute exclusively in the U.S. Alongside it: prime beef, burgers, seafood and Host Kits for the whole table.</p>
 </div>
 <ul class="cats" id="cats"></ul>
 <p class="cats-note"><a class="textlink" href="shop.html">Shop everything</a></p>
@@ -62,9 +62,10 @@
 <div class="wrap cols cols--center">
 <div data-reveal>
 <p class="eyebrow">Where it comes from</p>
-<p class="statement">Chefs don't shop the way the rest of us do. <em>Now you can buy the way they do.</em></p>
-<p class="muted" style="margin-top: 30px; max-width: 32em">A chef orders from a supplier, by grade, and knows the bloodline and the origin of what arrives. Stock'd Up is that supplier for professional kitchens. Stock'dHaus opens the same brands to home cooks, by the cut, with the same facts printed on the label.</p>
-<p class="muted" style="max-width: 32em">So when people come over, you know exactly what you're putting on the table.</p>
+<p class="statement">Chefs buy the finest cuts they can get. <em>Now you can serve them too.</em></p>
+<p class="muted" style="margin-top: 30px; max-width: 32em">Stock'd Up supplies professional kitchens with premium beef and wagyu. Stock'dHaus sells the same brands by the cut, to anyone who cooks at home.</p>
+<p class="muted" style="max-width: 32em">At the top of the range is our Black tier: fullblood wagyu, fed on grain for 500 days or more and marbled to MS8 or higher. The label on every cut shows how it was graded.</p>
+<p class="muted" style="max-width: 32em">So when people come over, what's on the table is the same quality the kitchens are buying.</p>
 <p><a class="textlink" href="our-story.html">Our story</a></p>
 </div>
 <div class="collage">
@@ -94,17 +95,6 @@
 <p class="fine" style="margin-top: 22px">Beef and seafood carry their own facts. <em class="ph">[placeholder: what each label states, once the products are final]</em></p>
 <div class="btns"><a class="btn btn--light" href="label.html">How to read the label</a></div>
 </div>
-</div>
-</section>
-
-<section class="band" aria-labelledby="scale-title">
-<div class="wrap wrap--narrow">
-<div class="center-head">
-<p class="eyebrow">The scale</p>
-<h2 id="scale-title" class="h2 caps">Three tiers, <em>one</em> scale</h2>
-<p class="muted">The tier tells you the bloodline. The score tells you the marbling. This chart is the same on every page of the site.</p>
-</div>
-<div id="home-grade" data-reveal></div>
 </div>
 </section>
 
@@ -141,9 +131,8 @@
 <img src="images/people/porch-table.webp" alt="" width="1400" height="1867" loading="lazy" style="object-position: center 60%">
 <div class="wrap">
 <p class="eyebrow">Host Kits</p>
-<h2 id="kits-title" class="h2 caps">Feeds eight, <em>or</em> twelve</h2>
+<h2 id="kits-title" class="h2 caps">Feeds six, eight, <em>or</em> twelve</h2>
 <p class="lede">A Host Kit has the cuts for a full table, the quantities worked out, and a cook's timeline from thaw to table.</p>
-<p>Set one more place than you need. There's enough.</p>
 <div class="btns"><a class="btn btn--light" href="table.html#kits">See the Host Kits</a></div>
 </div>
 <p class="hero-credit">Stand-in photo: Taylor Heery / Unsplash</p>
@@ -170,7 +159,6 @@
   var S = window.SH;
   var eg = S.product('wc-gold-ribeye');
   document.getElementById('home-label').innerHTML = S.bigLabel(eg);
-  document.getElementById('home-grade').innerHTML = S.gradeChart();
   document.getElementById('cats').innerHTML = S.categories.filter(function (c) { return c.home !== false; }).map(S.catTile).join('');
   // one member-and-list example, taken from the catalog so it always matches the shop
   var list = S.fromPrice(eg), r = S.memberRange(list);

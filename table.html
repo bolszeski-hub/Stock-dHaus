@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Table · Stock'dHaus</title>
-<meta name="description" content="The table is the point: rituals for the year, Room for One More Host Kits, prompt cards and cooking notes.">
+<meta name="description" content="The table is the point: rituals for the year, Host Kits, prompt cards and cooking notes.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stock'dHaus">
 <meta property="og:title" content="The Table · Stock'dHaus">
-<meta property="og:description" content="The table is the point: rituals for the year, Room for One More Host Kits, prompt cards and cooking notes.">
+<meta property="og:description" content="The table is the point: rituals for the year, Host Kits, prompt cards and cooking notes.">
 <meta property="og:image" content="https://stockd-haus.vercel.app/images/people/grandfather-kitchen.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4F0E8">
@@ -29,7 +29,7 @@
 <div class="wrap">
 <p class="eyebrow">The Table</p>
 <h1 id="page-title" class="h1 caps">Feed <em>a</em> full table</h1>
-<p class="lede">Help for the one doing the cooking: Host Kits sized for eight or twelve, short cooking notes for every cut, and a card for the table in every box.</p>
+<p class="lede">Help for the one doing the cooking: Host Kits sized for six, eight or twelve, short cooking notes for every cut, and a card for the table in every box.</p>
 </div>
 <p class="hero-credit">Stand-in photo: Land O'Lakes, Inc. / Unsplash</p>
 </section>
@@ -39,9 +39,9 @@
 <div class="cols cols--center">
 <div data-reveal>
 <p class="kicker">Host Kits</p>
-<h2 id="kits-title" class="h2">Feeds eight, or twelve.</h2>
+<h2 id="kits-title" class="h2">Feeds six, eight, or twelve.</h2>
 <p class="lede" style="margin-top: 24px">The cuts for a full table, with the quantities and the timing already worked out.</p>
-<p style="margin-top: 18px">Each kit has the cuts, the papers for every cut, a cook's timeline from thaw to table, and a prompt card for the table. Set one more place than you need. There's enough. <em class="ph">[placeholder: contents per kit]</em></p>
+<p style="margin-top: 18px">Each kit has the cuts, the papers for every cut, a cook's timeline from thaw to table, and a prompt card for the table. <em class="ph">[placeholder: contents per kit]</em></p>
 </div>
 <div data-reveal id="kit-svg"></div>
 </div>
@@ -110,7 +110,7 @@
 <ul class="list" style="margin-top: 28px">
 <li>Reading the label, and the grading chart</li>
 <li>Thawing and timing for a full table</li>
-<li>Cooking for eight and for twelve</li>
+<li>Cooking for six, eight and twelve</li>
 <li>The rituals, with a year of prompts</li>
 <li>Member stories from tables like yours <em class="ph">[placeholder: real stories, with permission, after launch]</em></li>
 </ul>
@@ -133,7 +133,7 @@
   document.getElementById('seasons').style.setProperty('--n', rituals.length);
   document.getElementById('seasons-credit').innerHTML = S.seasonCredit(rituals);
   document.getElementById('kit-svg').innerHTML = S.tableSvg(12);
-  document.getElementById('kit-cards').innerHTML = ['host-kit-8', 'host-kit-12'].map(function (id) { return S.card(S.product(id)); }).join('');
+  document.getElementById('kit-cards').innerHTML = ['host-kit-6', 'host-kit-8', 'host-kit-12'].map(function (id) { return S.card(S.product(id)); }).join('');
   document.getElementById('pass-card').innerHTML = S.passCard();
   document.getElementById('table-card').innerHTML = S.promptCard({
     q: 'Who taught you to cook the thing you\'re proudest of?',
