@@ -53,6 +53,8 @@ These are settled. Don't reintroduce what they removed.
 - A thawed box: a photo within 2 days of delivery, then a replacement or a refund, the customer's choice.
 - A prompt card in every box. The Pass It On card in the first box only.
 - No freezer-life or days-after-thawing figures.
+- The site never says where we ship from (no Atlanta, no warehouse). It says we currently ship to the Southeast, with more regions coming soon.
+- Home has no row of product cards. Bands alternate cream and bone down the page.
 - No weekly email is promised. "The Thursday note" is gone; the footer sign-up only says we'll write when the shop opens.
 - Tier names, fees and discounts are NOT final. The Membership page marks them as still being decided.
 
@@ -64,12 +66,13 @@ These are settled. Don't reintroduce what they removed.
 4. Where it comes from: "Chefs don't shop the way the rest of us do. Now you can buy the way they do." Photos of people cooking and passing dishes keep the table in view.
 5. What you're paying for, on black: the wagyu label next to bloodline, marble score, time on grain and origin.
 6. The grading chart: three tiers on one scale, the same chart as on The Label and product pages.
-7. One product from each part of the shop (wagyu, beef, seafood, kits), each with the list price and the member price.
-8. How membership works in three steps, with one member-and-list example.
-9. Shipping: the guarantee and a ZIP check.
-10. In every box: the method and a question for the table.
-11. Host Kits: feeds eight, or twelve.
-12. Shop by occasion.
+7. How membership works in three steps, with one member-and-list example.
+8. Shipping: the guarantee and a ZIP check.
+9. In every box: the method and a question for the table.
+10. Host Kits: feeds eight, or twelve.
+11. Shop by occasion.
+
+There is no row of product cards on Home. The product cards, with both prices, live on Shop.
 
 ## References
 
@@ -227,7 +230,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
   - Linen. On pages that open with a full-bleed photo, it's transparent over the photo until you scroll.
   - On desktop, search sits left, the wordmark is centered in spaced Cormorant capitals, and account and cart sit right. The menu runs centered underneath in small capitals.
   - On phones: Menu and search, then the wordmark, then the cart. The full-screen menu is linen.
-- **Announce bar.** Black, in small capitals with a gold link: "Ships Monday to Wednesday from Atlanta. Arrives frozen or partially frozen, or we replace it." Shorter on phones.
+- **Announce bar.** Black, in small capitals with a gold link: "Now shipping to the Southeast, with more regions coming soon. Arrives frozen or partially frozen, or we replace it." Shorter on phones.
 - **Footer.**
   - It opens with the email sign-up as a photo band ("KEEP *the* HOUSE STOCKED").
   - Then come the pine columns, a large spaced wordmark, and the legal line.

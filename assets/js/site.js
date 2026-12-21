@@ -204,7 +204,7 @@
   S.shipText = function () {
     var n = S.nextShip();
     var when = n.today ? 'today, if you order by ' + set.cutoff : DAY[n.date.getDay()] + ', ' + MON[n.date.getMonth()] + ' ' + n.date.getDate();
-    return 'Next ship day from ' + set.warehouse + ': ' + when + '.';
+    return 'Next ship day: ' + when + '.';
   };
   var STATES = { GA: 'Georgia', AL: 'Alabama', FL: 'Florida', SC: 'South Carolina', NC: 'North Carolina', TN: 'Tennessee' };
   var ZIP3 = [[300, 319, 'GA'], [398, 399, 'GA'], [350, 369, 'AL'], [320, 349, 'FL'], [290, 299, 'SC'], [270, 289, 'NC'], [370, 385, 'TN']];
@@ -238,7 +238,7 @@
     function run() { var z = input.value.trim(); out.innerHTML = S.zipMessage(z); if (/^\d{5}$/.test(z)) store('sh-zip', z); }
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
     if (saved) out.innerHTML = S.zipMessage(saved);
-    else out.textContent = 'We ship ' + S.shipDayNames + ' from ' + set.warehouse + ', so nothing sits in a warehouse over the weekend.';
+    else out.textContent = 'We ship ' + S.shipDayNames + ', so nothing sits in transit over the weekend.';
   };
 
   // ---------- membership (Membership page only shows fees) ----------
@@ -334,8 +334,8 @@
   var announce = document.createElement('aside');
   announce.className = 'announce';
   announce.setAttribute('aria-label', 'Shipping and guarantee');
-  announce.innerHTML = '<span class="ann-long">Ships ' + S.shipDayNames + ' from ' + set.warehouse + '. ' + S.GUARANTEE + '</span>' +
-    '<span class="ann-short">Ships Mon–Wed from ' + set.warehouse + '. Arrives frozen, or we replace it.</span> <a href="shipping.html">How it works</a>';
+  announce.innerHTML = '<span class="ann-long">Now shipping to the Southeast, with more regions coming soon. ' + S.GUARANTEE + '</span>' +
+    '<span class="ann-short">Shipping to the Southeast. Arrives frozen, or we replace it.</span> <a href="shipping.html">How it works</a>';
   var header = document.createElement('header');
   header.className = 'site-header';
   header.innerHTML = '<div class="wrap header-row">' +
@@ -384,7 +384,7 @@
     '<div><h2>Help</h2><a href="shipping.html">Shipping & Guarantee</a><a href="label.html">Reading the label</a><a href="faq.html">FAQ</a><a href="our-story.html">Our Story</a><a href="mailto:trade@stockdupbrands.com">Restaurants & trade</a></div>' +
     '</div>' +
     '<p class="footer-mark" aria-hidden="true">' + WORDMARK + '</p>' +
-    '<div class="footer-meta"><span>© 2026 Stock\'d Up Brands. Atlanta, Georgia.</span><span><a href="faq.html#legal">Terms, privacy and policies</a> · <a href="images/people/CREDITS.md">Photo credits</a></span></div>' +
+    '<div class="footer-meta"><span>© 2026 Stock\'d Up Brands.</span><span><a href="faq.html#legal">Terms, privacy and policies</a> · <a href="images/people/CREDITS.md">Photo credits</a></span></div>' +
     '<p class="preview-flag">Preview for review. Sample prices. Stand-in photos. Checkout and membership sign-up are not connected.</p>' +
     '</div>';
   document.body.appendChild(footer);

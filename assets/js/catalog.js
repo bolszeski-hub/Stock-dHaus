@@ -7,7 +7,6 @@ window.SH = window.SH || {};
 SH.settings = {
   freeShippingCents: 19900,          // free shipping at $199 [sample]
   flatShippingCents: 2995,           // flat rate under the threshold [sample]
-  warehouse: 'Atlanta',
   shipDays: [1, 2, 3],               // Monday to Wednesday, so nothing sits in transit over a weekend
   cutoff: '12 p.m. Eastern [placeholder: confirm with the warehouse]',
   transit: 'Two-day shipping',

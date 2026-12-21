@@ -108,19 +108,7 @@
 </div>
 </section>
 
-<section class="band band--bone" aria-labelledby="shop-title">
-<div class="wrap">
-<div class="center-head">
-<p class="eyebrow">In the shop</p>
-<h2 id="shop-title" class="h2 caps">Two prices, <em>both on</em> the page</h2>
-<p class="muted">The first is what anyone pays. The second is what members pay. One from each part of the shop; prices and placeholder products are samples.</p>
-</div>
-<div class="cards cards--4" id="featured"></div>
-<div class="btns" style="justify-content: center"><a class="btn" href="shop.html">Shop everything</a></div>
-</div>
-</section>
-
-<section class="band" aria-labelledby="how-title">
+<section class="band band--bone" aria-labelledby="how-title">
 <div class="wrap">
 <div class="center-head">
 <p class="eyebrow">Membership</p>
@@ -129,27 +117,27 @@
 <ol class="steps steps--row">
 <li data-reveal><h3 class="h3">Join once a year.</h3><p>Pick Porch, Table or Hearth. It's one annual fee, and you can cancel online whenever you like.</p></li>
 <li data-reveal><h3 class="h3">Order what you're cooking.</h3><p>It's a shop, not a subscription box. Nothing ships unless you order it, and your member price applies to every order.</p></li>
-<li data-reveal><h3 class="h3">It arrives frozen.</h3><p>We ship Monday to Wednesday from Atlanta. It arrives frozen or partially frozen, or we replace it.</p></li>
+<li data-reveal><h3 class="h3">It arrives frozen.</h3><p>It arrives frozen or partially frozen, or we replace it.</p></li>
 </ol>
 <div class="price-eg" id="price-eg" data-reveal></div>
 <div class="btns" style="justify-content: center"><a class="btn" href="membership.html">See membership</a><a class="textlink" href="shop.html">Shop without joining</a></div>
 </div>
 </section>
 
-<section class="band band--bone" aria-labelledby="ship-title">
+<section class="band" aria-labelledby="ship-title">
 <div class="wrap cols cols--center">
 <div data-reveal>
 <p class="eyebrow">Shipping and the guarantee</p>
 <h2 id="ship-title" class="h2 caps">It arrives cold, <em>or we</em> replace it</h2>
-<p class="lede" style="margin-top: 22px">Everything ships frozen from our Atlanta warehouse, Monday to Wednesday, so nothing sits in transit over a weekend.</p>
-<p class="muted" style="margin-top: 16px">We're starting in the Southeast. Check your ZIP to see your next ship day before you order.</p>
+<p class="lede" style="margin-top: 22px">Everything ships frozen, Monday to Wednesday, so nothing sits in transit over a weekend.</p>
+<p class="muted" style="margin-top: 16px">We currently ship to the Southeast, with more regions coming soon. Check your ZIP to see your next ship day before you order.</p>
 <p><a class="textlink" href="shipping.html">Shipping and the guarantee in full</a></p>
 </div>
 <div class="zip-panel" data-reveal><div id="home-zip"></div></div>
 </div>
 </section>
 
-<section class="band" aria-labelledby="card-title">
+<section class="band band--bone" aria-labelledby="card-title">
 <div class="wrap">
 <div class="frame">
 <div class="frame-media"><div id="home-card"></div></div>
@@ -199,12 +187,6 @@
   document.getElementById('home-label').innerHTML = S.bigLabel(eg);
   document.getElementById('home-grade').innerHTML = S.gradeChart();
   document.getElementById('cats').innerHTML = S.categories.filter(function (c) { return c.home !== false; }).map(S.catTile).join('');
-  // one card from each part of the shop, so the row isn't all wagyu
-  var feat = ['wagyu', 'beef', 'seafood', 'kits'].map(function (id) {
-    var list = S.products.filter(function (p) { return p.category === id; });
-    return list.filter(function (p) { return p.featured; }).sort(function (a, b) { return a.featured - b.featured; })[0] || list[0];
-  }).filter(Boolean);
-  document.getElementById('featured').innerHTML = feat.map(S.card).join('');
   // one member-and-list example, taken from the catalog so it always matches the shop
   var list = S.fromPrice(eg), r = S.memberRange(list);
   document.getElementById('price-eg').innerHTML =
