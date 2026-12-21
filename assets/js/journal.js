@@ -1,4 +1,4 @@
-// Stock'd Haus Journal: guides for home cooks.
+// Stock'dHaus cooking notes (linked from The Table).
 // Grading and cooking guidance is taken from windycitywagyu.vercel.app; lines marked [confirm] need checking.
 window.SH = window.SH || {};
 
@@ -20,7 +20,7 @@ SH.articles = [
       ['p', 'Use a heavy pan, like cast iron, over high heat. Wagyu releases its own fat as it cooks, so you need little or no oil. Let it rest for a few minutes before slicing.'],
       ['h2', '4. Match the portion to the score'],
       ['p', 'The higher the marble score, the richer the steak. Slice a Black tier steak thin and share it; enjoy White and Gold as a full steak.'],
-      ['tip', 'New to wagyu? Start with a White or Gold ribeye. It cooks like a great steakhouse steak, with more richness in every bite.']
+      ['tip', 'New to wagyu? Start with a White or Gold ribeye. It cooks like a steak you already know how to cook, with more richness in every bite.']
     ],
     shop: ['wc-gold-ribeye', 'wc-white-ribeye', 'wc-black-striploin']
   },
@@ -32,27 +32,25 @@ SH.articles = [
     image: 'images/real-carving.webp',
     minutes: 3,
     body: [
-      ['p', 'Everything from Stock\'d Haus arrives frozen and vacuum-sealed. A little care when it lands keeps it at its best until you cook it.'],
+      ['p', 'Everything from Stock\'dHaus arrives frozen and vacuum-sealed. A little care when it lands keeps it at its best until you cook it.'],
       ['h2', 'When your box arrives'],
-      ['p', 'Move everything to the freezer right away, still sealed. Vacuum-sealed cuts keep their best quality for up to [12] months at 0°F. [confirm]'],
+      ['p', 'Move everything to the freezer right away, still sealed.'],
       ['h2', 'Thawing in the fridge'],
       ['p', 'Thaw in the fridge, still sealed, for 24 to 48 hours. Large cuts like a tomahawk can take up to 72 hours. Never thaw on the counter.'],
       ['h2', 'A quicker thaw'],
-      ['p', 'In a hurry? Submerge the sealed package in cold water and change the water every 30 minutes. Steaks thaw in 1 to 2 hours.'],
-      ['h2', 'After thawing'],
-      ['p', 'Cook within 3 to 4 days, and do not refreeze. [confirm]']
+      ['p', 'In a hurry? Submerge the sealed package in cold water and change the water every 30 minutes. Steaks thaw in 1 to 2 hours.']
     ],
-    shop: ['haus-starter-box', 'wc-tier-sampler']
+    shop: ['host-kit-8', 'wc-tier-sampler', 'wc-white-ground']
   },
   {
     id: 'what-marble-scores-mean',
     kicker: 'Wagyu 101',
     title: 'What marble scores mean',
     excerpt: 'Why the same word, wagyu, can mean very different steaks, and how to read the label.',
-    image: 'images/marbling-macro.webp',
+    image: null,
     minutes: 5,
     body: [
-      ['p', 'Wagyu is the most celebrated beef in the world, and one of the most confusing to buy. The same word is used for an animal that\'s half wagyu and one that\'s 100% wagyu. Two marks on a WC Wagyu label clear that up: the tier and the marble score.'],
+      ['p', 'Wagyu is one of the most confusing beefs to buy. The same word is used for an animal that\'s half wagyu and one that\'s 100% wagyu. Two marks on a WC Wagyu label clear that up: the tier and the marble score.'],
       ['h2', 'The tier is the bloodline'],
       ['p', 'Black is fullblood, 100% wagyu. Gold is purebred, at least 93% wagyu. White is an F1 cross, about half wagyu. The more wagyu in the bloodline, the more marbling the animal can build, and the finer that marbling becomes.'],
       ['h2', 'The score is the marbling'],
@@ -67,10 +65,4 @@ SH.articles = [
 ];
 
 SH.article = function (id) { return SH.articles.find(function (a) { return a.id === id; }); };
-SH.articleCard = function (a) {
-  return '<a class="post" href="article.html?id=' + a.id + '" data-reveal>' +
-    '<span class="post-img"><img src="' + a.image + '" alt="" loading="lazy"></span>' +
-    '<span class="card-brand">' + SH.esc(a.kicker) + ' · ' + a.minutes + ' min read</span>' +
-    '<span class="post-title">' + SH.esc(a.title) + '</span>' +
-    '<span class="post-ex">' + SH.esc(a.excerpt) + '</span></a>';
-};
+
