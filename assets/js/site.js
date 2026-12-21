@@ -121,8 +121,8 @@
       '<div class="pcard-inner">' +
       '<div class="pcard-face pcard-front" aria-hidden="false"><p class="pcard-label">' + (opts.label || 'For the table') + '</p>' +
       '<p class="pcard-q">' + S.txt(opts.q || 'What\'s the best thing you ever burned, dropped or completely ruined in the kitchen?') + '</p>' +
-      '<p class="pcard-foot"><span class="wm">Stock\'d<i>Haus</i></span><span>' + S.esc(opts.ritual || 'Sunday Supper') + '</span></p></div>' +
-      '<div class="pcard-face pcard-back" aria-hidden="true"><p class="pcard-label">On the back</p>' +
+      '<p class="pcard-foot"><span class="wm">Stock\'d<i>Haus</i></span></p></div>' +
+      '<div class="pcard-face pcard-back" aria-hidden="true"><p class="pcard-label">' + (opts.label || 'For the table') + '</p>' +
       '<p class="pcard-q">' + S.txt(opts.back || 'What\'s a moment at a table that you\'ve never forgotten?') + '</p>' +
       '<p class="pcard-foot"><span class="wm">Stock\'d<i>Haus</i></span>' + (opts.backFoot ? '<span>' + S.esc(opts.backFoot) + '</span>' : '') + '</p></div>' +
       '</div></div>' +
