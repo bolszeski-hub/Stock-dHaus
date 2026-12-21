@@ -132,8 +132,8 @@
   document.getElementById('kit-cards').innerHTML = ['host-kit-6', 'host-kit-8', 'host-kit-12'].map(function (id) { return S.card(S.product(id)); }).join('');
   document.getElementById('pass-card').innerHTML = S.passCard();
   document.getElementById('table-card').innerHTML = S.promptCard({
-    q: 'Who taught you to cook the thing you\'re proudest of?',
-    back: '[placeholder: the second question]',
+    q: 'What\'s the best thing you ever burned, dropped or completely ruined in the kitchen?',
+    back: 'What\'s a moment at a table that you\'ve never forgotten?',
     ritual: 'Long Table', cut: 'Host Kit, feeds 8'
   });
   document.getElementById('notes-list').innerHTML = S.articles.map(function (a) {

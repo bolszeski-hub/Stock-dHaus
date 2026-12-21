@@ -120,10 +120,10 @@
     return '<div class="pcard-wrap" data-reveal><div class="pcard" id="' + id + '">' +
       '<div class="pcard-inner">' +
       '<div class="pcard-face pcard-front" aria-hidden="false"><p class="pcard-label">' + (opts.label || 'For the table') + '</p>' +
-      '<p class="pcard-q">' + S.txt(opts.q || 'What\'s a meal you still think about, and who was there?') + '</p>' +
+      '<p class="pcard-q">' + S.txt(opts.q || 'What\'s the best thing you ever burned, dropped or completely ruined in the kitchen?') + '</p>' +
       '<p class="pcard-foot"><span class="wm">Stock\'d<i>Haus</i></span><span>' + S.esc(opts.ritual || 'Sunday Supper') + '</span></p></div>' +
       '<div class="pcard-face pcard-back" aria-hidden="true"><p class="pcard-label">On the back</p>' +
-      '<p class="pcard-q">' + S.txt(opts.back || '[placeholder: the second question]') + '</p>' +
+      '<p class="pcard-q">' + S.txt(opts.back || 'What\'s a moment at a table that you\'ve never forgotten?') + '</p>' +
       '<p class="pcard-foot"><span class="wm">Stock\'d<i>Haus</i></span><span>' + S.esc(opts.cut || '') + '</span></p></div>' +
       '</div></div>' +
       '<div class="pcard-turn"><button class="btn btn--ghost btn--sm" type="button" data-turn="' + id + '" aria-pressed="false">Turn the card over</button></div>' +

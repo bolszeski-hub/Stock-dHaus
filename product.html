@@ -140,8 +140,8 @@
   var occ = S.occasions.find(function (o) { return (p.occasions || []).indexOf(o.id) >= 0; });
   if (p.giftCard) document.getElementById('for-table').remove();
   else document.getElementById('pdp-card').innerHTML = S.promptCard({
-    q: p.kit ? 'Who here would you call at two in the morning?' : 'What\'s a meal you still think about, and who was there?',
-    back: '[placeholder: the second question]',
+    q: 'What\'s the best thing you ever burned, dropped or completely ruined in the kitchen?',
+    back: 'What\'s a moment at a table that you\'ve never forgotten?',
     ritual: occ ? occ.name : 'Sunday Supper', cut: (brand + ' ' + (p.cut || p.name)).replace(/\[|\]/g, '')
   });
 
