@@ -12,7 +12,7 @@ The lead member is the Host Cook: 35 to 55, household income of $150K or more, a
 |---|---|
 | **Proof.** Grade and provenance are what separate buyers. | The label section on Home, The Label in the main menu, one grading chart used on Home, The Label and product pages. |
 | **A visible payback.** The fee works only if the saving can be seen. | The member price sits next to the list price on every card, product page and in the cart. Home has one example. The three fees and the point where each is covered stay on the Membership page. No calculator. |
-| **It arrives frozen.** Thawed or late boxes are the category's top complaint. | The guarantee and the ship days are in the bar at the top, the facts row on Home, the ZIP check on Home, on product pages and in the cart. |
+| **It arrives frozen.** Thawed or late boxes are the category's top complaint. | The guarantee and two-day shipping are in the bar at the top, the facts row on Home, the ZIP check on Home, on product pages and in the cart. |
 | **Fewer errands, and confidence before guests arrive.** | How membership works in three steps; cooking notes; Host Kits with quantities and a timeline. |
 | **The dinners they're proud of.** | The prompt card, the Pass It On card, Host Kits, and shop by occasion. These support the story and don't lead it. |
 
@@ -56,6 +56,7 @@ These are settled. Don't reintroduce what they removed.
 - The site never says where we ship from (no Atlanta, no warehouse). It says we currently ship to the Southeast, with more regions coming soon.
 - Home has no row of product cards. Bands alternate cream and bone down the page.
 - No weekly email is promised. "The Thursday note" is gone; the footer sign-up only says we'll write when the shop opens.
+- No ship days or weekdays are named anywhere. The site says two-day shipping, and that we currently ship to the Southeast with more regions coming soon. The ZIP check says whether we reach an address; it gives no ship date and no order cutoff.
 - Tier names, fees and discounts are NOT final. The Membership page marks them as still being decided.
 
 ## Home, in order
@@ -239,7 +240,7 @@ The deck's family colors, with no red and no green. Pages are cream; sections al
   - The join form keeps the auto-renew terms directly above a separate consent box.
 - **Shipping page.** One narrow column in a plain FAQ voice, after White Oak Pastures, with the guarantee in a cognac callout.
 - **Accordions.** Native `details`, with a Cormorant summary and a plus that turns.
-- **Cart drawer.** The subtotal at list price, one line saying what members would pay for the same order, ship day, ZIP check, gift note, and the guarantee.
+- **Cart drawer.** The subtotal at list price, one line saying what members would pay for the same order, the free-shipping line, ZIP check, gift note, and the guarantee.
 - **Facts row.** Four short facts under the Home hero, in small capitals with one line each.
 - **Menu.** Shop, Membership, The Label, The Table, Our Story. There are no events on the site: Lindsey removed the Gatherings page and the Long Table dinners in December 2026, and `/gatherings.html` redirects to The Table. "Long Table" is still a shopping occasion. The Label is in the main menu because the report calls it the brand's anchor page.
 - **Photo credits.** Plain text ("Stand-in photo: Name / Unsplash"), not links, so they don't add tab stops. The footer links the full list.

@@ -191,21 +191,6 @@
   };
 
   // ---------- shipping ----------
-  var DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  S.shipDayNames = 'Monday to Wednesday';
-  S.nextShip = function (from) {
-    var d = new Date(from || Date.now());
-    for (var i = 0; i < 8; i++) {
-      if (set.shipDays.indexOf(d.getDay()) >= 0) return { date: d, today: i === 0 };
-      d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
-    }
-  };
-  S.shipText = function () {
-    var n = S.nextShip();
-    var when = n.today ? 'today, if you order by ' + set.cutoff : DAY[n.date.getDay()] + ', ' + MON[n.date.getMonth()] + ' ' + n.date.getDate();
-    return 'Next ship day: ' + when + '.';
-  };
   var STATES = { GA: 'Georgia', AL: 'Alabama', FL: 'Florida', SC: 'South Carolina', NC: 'North Carolina', TN: 'Tennessee' };
   var ZIP3 = [[300, 319, 'GA'], [398, 399, 'GA'], [350, 369, 'AL'], [320, 349, 'FL'], [290, 299, 'SC'], [270, 289, 'NC'], [370, 385, 'TN']];
   S.zipState = function (zip) {
@@ -218,8 +203,7 @@
     var st = S.zipState(zip);
     if (!st) return '<span class="no"><b>We don\'t ship to ' + S.esc(zip) + ' yet.</b></span> We\'re starting in the Southeast (' +
       set.serviceStates.map(function (s) { return STATES[s]; }).join(', ') + '). More states will follow. <a href="faq.html#shipping">Where we ship</a>.';
-    return '<span class="ok"><b>We ship to ' + S.esc(zip) + ', ' + STATES[st] + '.</b></span> ' + S.txt(S.shipText()) +
-      ' ' + S.txt(set.transit) + '. ' + S.esc(S.GUARANTEE);
+    return '<span class="ok"><b>We ship to ' + S.esc(zip) + ', ' + STATES[st] + '.</b></span> ' + S.txt(set.transit) + '. ' + S.esc(S.GUARANTEE);
   };
   S.zipCheck = function (el, opts) {
     opts = opts || {};
@@ -230,15 +214,12 @@
       '<form class="inline-form" novalidate><label class="visually-hidden" for="' + id + '">ZIP code</label>' +
       '<input class="input" id="' + id + '" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Your ZIP code" value="' + S.esc(saved) + '">' +
       '<button class="btn' + (opts.ghost ? ' btn--ghost' : '') + '" type="submit">Check</button></form>' +
-      (opts.days === false ? '' : '<div class="shipdays" aria-label="Ship days: Monday to Wednesday">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map(function (d, i) {
-        return '<span class="' + (i < 3 ? 'on' : '') + '">' + d + '</span>';
-      }).join('') + '</div>') +
       '<p class="zip-out" aria-live="polite"></p>';
     var form = el.querySelector('form'), input = el.querySelector('input'), out = el.querySelector('.zip-out');
     function run() { var z = input.value.trim(); out.innerHTML = S.zipMessage(z); if (/^\d{5}$/.test(z)) store('sh-zip', z); }
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
     if (saved) out.innerHTML = S.zipMessage(saved);
-    else out.textContent = 'We ship ' + S.shipDayNames + ', so nothing sits in transit over the weekend.';
+    else out.textContent = 'We currently ship to the Southeast, with more regions coming soon.';
   };
 
   // ---------- membership (Membership page only shows fees) ----------
@@ -509,11 +490,11 @@
       ? 'Members would pay ' + S.price(m.lo) + ' to ' + S.price(m.hi) + ' for this order. <a href="membership.html">About membership</a>'
       : 'Members save on every order. <a href="membership.html">About membership</a>';
     var left = set.freeShippingCents - t.sub;
-    drawer.querySelector('.t-ship').innerHTML = S.esc(S.shipText()) + ' ' + (left > 0 ? S.money(left) + ' more and it ships free <em class="ph">[sample threshold]</em>.' : 'This order ships free <em class="ph">[sample threshold]</em>.');
+    drawer.querySelector('.t-ship').innerHTML = (left > 0 ? S.money(left) + ' more and it ships free <em class="ph">[sample threshold]</em>.' : 'This order ships free <em class="ph">[sample threshold]</em>.');
     drawer.querySelector('.drawer-lines').innerHTML = S.cart.length ? S.cart.map(lineHtml).join('') :
       '<div class="empty"><p class="serif">Nothing on the table yet.</p><a class="btn btn--ghost btn--sm" href="shop.html">Find something to cook</a></div>';
     drawer.querySelector('.drawer-foot').hidden = S.cart.length === 0;
-    if (S.cart.length && !cartZipDone) { S.zipCheck(drawer.querySelector('.cart-zip'), { ghost: true, days: false }); cartZipDone = true; }
+    if (S.cart.length && !cartZipDone) { S.zipCheck(drawer.querySelector('.cart-zip'), { ghost: true }); cartZipDone = true; }
     document.dispatchEvent(new CustomEvent('cart:change'));
   }
   drawer.addEventListener('click', function (e) {
