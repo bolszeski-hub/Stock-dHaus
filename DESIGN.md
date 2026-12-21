@@ -80,6 +80,15 @@ These are settled. Don't reintroduce what they removed.
 | Serenbe | Centered wordmark with the menu underneath. A panel laid over the edge of a photo. | The wellness positioning. We make no health or wellness claims. |
 | White Oak Pastures | Photo tiles with a small black label. A plain FAQ voice for shipping. Provenance said once, simply. | Farm and pasture imagery. Our beef isn't raised on a farm we can show, and WC Wagyu is Australian. **For us, the place is the table, not a farm.** |
 
+## Closest competitor: The Standard Meat Club
+
+Lindsey named it as the biggest competitor (thestandardmeatclub.com, read December 2026). We match what it offers with our own version, and we must not look like it.
+
+- **What it offers:** a $19.99 monthly membership returned as store credit, 10% off with a code, members-only drops and partner perks. Australian wagyu in three bloodline lines with marble scores, plus Japanese A5. An award ("World's Best Steak 2026") and star ratings.
+- **Our version:** one annual fee across three memberships (the structure stays), a savings promise, the member price printed on every product with no code, first word on limited cuts, two brands exclusive to us in the U.S., a range beyond wagyu (prime beef, seafood, Host Kits), and a stated delivery guarantee.
+- **How it looks:** white pages, a geometric sans-serif, gold pill buttons, a raw-meat close-up as the hero, a "VIP" card graphic, star ratings, a savings slider and a member-versus-guest table.
+- **So we don't:** use a raw-meat hero, pill buttons, a VIP or club card graphic, medals, star-rating badges, a savings slider or a member-versus-guest comparison table. Gold stays a small accent, because cream, black and gold is their family too. Serif capitals, cognac, people at tables and cuts shown as labels are what keep us apart.
+
 ## What this is not
 
 - **Not a price sheet.**
