@@ -68,8 +68,8 @@
 <div class="wrap cols cols--center">
 <div id="table-card"></div>
 <div data-reveal>
-<h2 id="cards-title" class="h2">The method on one side, a question on the other.</h2>
-<p class="muted" style="margin-top: 20px">Every box carries a card. One side is how to cook what's in the box, in one line. The other is a question, printed on heavy stock and meant to be read out loud once the plates are down. It's there to start the kind of conversation people remember.</p>
+<h2 id="cards-title" class="h2">A question on each side.</h2>
+<p class="muted" style="margin-top: 20px">Every box comes with a card for the table. One side holds a question that helps everyone get to know each other a little better. The other holds one that goes a little deeper. We hope you'll read them out loud once the plates are down, and see where the conversation goes.</p>
 </div>
 </div>
 </section>
@@ -133,7 +133,7 @@
   document.getElementById('pass-card').innerHTML = S.passCard();
   document.getElementById('table-card').innerHTML = S.promptCard({
     q: 'Who taught you to cook the thing you\'re proudest of?',
-    back: 'Salt it an hour ahead. Sear it hard. Rest it longer than you think.',
+    back: '[placeholder: the second question]',
     ritual: 'Long Table', cut: 'Host Kit, feeds 8'
   });
   document.getElementById('notes-list').innerHTML = S.articles.map(function (a) {

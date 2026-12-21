@@ -122,9 +122,9 @@
       '<div class="pcard-face pcard-front" aria-hidden="false"><p class="pcard-label">' + (opts.label || 'For the table') + '</p>' +
       '<p class="pcard-q">' + S.txt(opts.q || 'What\'s a meal you still think about, and who was there?') + '</p>' +
       '<p class="pcard-foot"><span class="wm">Stock\'d<i>Haus</i></span><span>' + S.esc(opts.ritual || 'Sunday Supper') + '</span></p></div>' +
-      '<div class="pcard-face pcard-back" aria-hidden="true"><p class="pcard-label">On the back: the method</p>' +
-      '<p class="pcard-q">' + S.txt(opts.back || 'Salt it early. Sear it hot. Rest it longer than you think.') + '</p>' +
-      '<p class="pcard-foot"><span class="wm">Stock\'d<i>Haus</i></span><span>' + S.esc(opts.cut || 'WC Wagyu Gold Ribeye') + '</span></p></div>' +
+      '<div class="pcard-face pcard-back" aria-hidden="true"><p class="pcard-label">On the back</p>' +
+      '<p class="pcard-q">' + S.txt(opts.back || '[placeholder: the second question]') + '</p>' +
+      '<p class="pcard-foot"><span class="wm">Stock\'d<i>Haus</i></span><span>' + S.esc(opts.cut || '') + '</span></p></div>' +
       '</div></div>' +
       '<div class="pcard-turn"><button class="btn btn--ghost btn--sm" type="button" data-turn="' + id + '" aria-pressed="false">Turn the card over</button></div>' +
       '<p class="fine">Draft wording. <em class="ph">[placeholder: final prompt-card set]</em></p></div>';

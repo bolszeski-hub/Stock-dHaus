@@ -42,8 +42,8 @@
 <div class="wrap cols cols--center">
 <div data-reveal>
 <p class="kicker">In every box</p>
-<h2 id="table-title" class="h2">It comes with the method, and a question for the table.</h2>
-<p class="muted" style="margin-top: 20px">Every box carries a card. One side is how to cook what's in the box, in one line. The other is a question to read out once the plates are down.</p>
+<h2 id="table-title" class="h2">It comes with a card for the table.</h2>
+<p class="muted" style="margin-top: 20px">Every box carries a card with a question on each side. One helps everyone get to know each other a little better, and the other goes a little deeper. We hope you'll read them out loud once the plates are down.</p>
 </div>
 <div id="pdp-card"></div>
 </div>
@@ -89,12 +89,6 @@
       '<p><b>Fish fillets.</b> Season, then pan-sear or bake until the flesh is opaque and flakes easily with a fork.</p>' +
       '<p><b>Shrimp, scallops and lobster.</b> A hot pan, grill or broiler for a few minutes, until the flesh turns pearly white and opaque.</p>' +
       '<p class="fine">The USDA\'s safe minimum for fish is 145°F.</p>'
-  };
-  var BACK = {
-    wagyu: 'Salt it an hour ahead. Sear it hard. Rest it longer than you think.',
-    steak: 'Pat it dry. Sear it hard. Rest it five minutes.',
-    ground: 'Medium-high heat. Turn it once. Cook it through.',
-    seafood: 'Pat it dry. Hot pan. Off the heat when it turns opaque.'
   };
   var cook = p.kit ? '<p><em class="ph">[placeholder: the cook\'s timeline for this kit, from thaw to table]</em></p>'
     : p.giftCard ? '<p>They choose the cuts. Every cut comes with its papers and a note on how to cook it.</p>'
@@ -147,7 +141,7 @@
   if (p.giftCard) document.getElementById('for-table').remove();
   else document.getElementById('pdp-card').innerHTML = S.promptCard({
     q: p.kit ? 'Who here would you call at two in the morning?' : 'What\'s a meal you still think about, and who was there?',
-    back: p.kit ? '[placeholder: the method for this kit, in one line]' : (BACK[kind] || BACK.steak),
+    back: '[placeholder: the second question]',
     ritual: occ ? occ.name : 'Sunday Supper', cut: (brand + ' ' + (p.cut || p.name)).replace(/\[|\]/g, '')
   });
 
