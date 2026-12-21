@@ -18,7 +18,7 @@ SH.settings = {
 SH.tiers = [
   { id: 'porch', name: 'Porch', feeCents: 7900, pct: 10, photo: 'porch-table', alt: 'Friends eating together at a long table on a screened porch',
     for: 'For the cook who has people over now and then.',
-    perks: ['First word on limited cuts', 'A prompt card in every box, and a Pass It On card in your first', 'The Table Book welcome guide when you join'] },
+    perks: ['First word on limited cuts', 'A prompt card in every box, and a Pass It On card in your first', '[placeholder: the shipping benefit, still being decided]'] },
   { id: 'table', name: 'Table', feeCents: 19900, pct: 15, core: true, photo: 'long-table-indoor', alt: 'A long, crowded dinner table, everyone mid-conversation',
     for: 'For the house that does Sunday supper most weeks.',
     perks: ['Everything in Porch', 'Host Kits at your member price', '[placeholder: the Table-only benefit, still being decided]'] },

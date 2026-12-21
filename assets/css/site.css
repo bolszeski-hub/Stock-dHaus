@@ -492,6 +492,8 @@ button { cursor: pointer; }
 .promises { display: grid; border-top: 1px solid var(--line); }
 @media (min-width: 800px) { .promises { grid-template-columns: repeat(2, 1fr); column-gap: 56px; } }
 .promise { padding: 26px 0; border-bottom: 1px solid var(--line); }
+.promises--row { margin-top: clamp(28px, 4vw, 48px); }
+@media (min-width: 900px) { .promises--row { grid-template-columns: repeat(3, 1fr); column-gap: 48px; } }
 .promise .h3 { margin-bottom: 8px; }
 .promise p { color: var(--fg-2); margin: 0; }
 
