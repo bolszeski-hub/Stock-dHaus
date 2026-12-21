@@ -98,17 +98,6 @@
 </div>
 </section>
 
-<section class="band" aria-labelledby="scale-title">
-<div class="wrap wrap--narrow">
-<div class="center-head">
-<p class="eyebrow">The scale</p>
-<h2 id="scale-title" class="h2 caps">Three tiers, <em>one</em> scale</h2>
-<p class="muted">The tier tells you the bloodline. The score tells you the marbling. This chart is the same on every page of the site.</p>
-</div>
-<div id="home-grade" data-reveal></div>
-</div>
-</section>
-
 <section class="band band--bone" aria-labelledby="how-title">
 <div class="wrap">
 <div class="center-head">
@@ -170,7 +159,6 @@
   var S = window.SH;
   var eg = S.product('wc-gold-ribeye');
   document.getElementById('home-label').innerHTML = S.bigLabel(eg);
-  document.getElementById('home-grade').innerHTML = S.gradeChart();
   document.getElementById('cats').innerHTML = S.categories.filter(function (c) { return c.home !== false; }).map(S.catTile).join('');
   // one member-and-list example, taken from the catalog so it always matches the shop
   var list = S.fromPrice(eg), r = S.memberRange(list);
