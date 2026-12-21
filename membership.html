@@ -114,16 +114,16 @@
   var S = window.SH;
   // the tiers: the only place on the site where fees appear
   document.getElementById('tiers').innerHTML = S.tiers.map(function (t) {
-    return '<section class="tier' + (t.core ? ' tier--core' : '') + '" aria-labelledby="tier-' + t.id + '" data-reveal>' +
+    return '<section class="tier" aria-labelledby="tier-' + t.id + '" data-reveal>' +
       '<div class="fig fig--land"><div class="fig-img">' + S.img(t.photo, t.alt) + '</div></div>' +
       '<div class="tier-body">' +
-      '<h3 class="h2" id="tier-' + t.id + '">' + t.name + (t.core ? ' <span class="tier-flag">Our pick</span>' : '') + '</h3>' +
+      '<h3 class="h2" id="tier-' + t.id + '">' + t.name + '</h3>' +
       '<p class="tier-for">' + S.esc(t.for) + '</p>' +
       '<p class="tier-fee"><b class="num">' + S.money(t.feeCents) + '</b> a year</p>' +
       '<p class="tier-pct">' + t.pct + '% off every order</p>' +
       '<p class="tier-payback">The fee is covered at about ' + S.money(Math.round(t.feeCents / t.pct)  * 100) + ' a year in orders.</p>' +
       '<ul>' + t.perks.map(function (x) { return '<li>' + S.txt(x) + '</li>'; }).join('') + '</ul>' +
-      '<button class="btn btn--block' + (t.core ? '' : ' btn--ghost') + '" type="button" data-join="' + t.id + '">Join ' + t.name + '</button>' +
+      '<button class="btn btn--block" type="button" data-join="' + t.id + '">Join ' + t.name + '</button>' +
       '<p class="credit">' + S.credit(t.photo) + '</p>' +
       '</div></section>';
   }).join('');
