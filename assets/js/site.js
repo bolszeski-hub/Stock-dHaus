@@ -124,10 +124,10 @@
       '<p class="pcard-foot"><span class="wm">Stock\'d<i>Haus</i></span><span>' + S.esc(opts.ritual || 'Sunday Supper') + '</span></p></div>' +
       '<div class="pcard-face pcard-back" aria-hidden="true"><p class="pcard-label">On the back</p>' +
       '<p class="pcard-q">' + S.txt(opts.back || 'What\'s a moment at a table that you\'ve never forgotten?') + '</p>' +
-      '<p class="pcard-foot"><span class="wm">Stock\'d<i>Haus</i></span><span>' + S.esc(opts.cut || '') + '</span></p></div>' +
+      '<p class="pcard-foot"><span class="wm">Stock\'d<i>Haus</i></span>' + (opts.backFoot ? '<span>' + S.esc(opts.backFoot) + '</span>' : '') + '</p></div>' +
       '</div></div>' +
       '<div class="pcard-turn"><button class="btn btn--ghost btn--sm" type="button" data-turn="' + id + '" aria-pressed="false">Turn the card over</button></div>' +
-      '<p class="fine">Draft wording. <em class="ph">[placeholder: final prompt-card set]</em></p></div>';
+      '</div>';
   };
   // The Pass It On card: a note of thanks the member writes by hand. The note shown is an example.
   S.passCard = function () {
